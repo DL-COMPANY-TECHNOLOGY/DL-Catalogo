@@ -13,6 +13,12 @@ App de **DL COMPANY -TECHNOLOGY-** para que negocios y emprendedores tengan su c
 - **Mi tienda:** logo, nombre, WhatsApp, descripción, horario, color del catálogo, domicilio (costo y zonas) y/o recoger (dirección), medios de pago (Nequi, llave Bre-B, otro, efectivo), aviso destacado (PRO), clave para otro celular. Se guarda solo.
 - Todo se publica solo en la nube al cambiarlo (con aviso si no hay internet).
 
+## Para restaurantes y comidas rápidas
+- **Opciones y adiciones por producto:** grupos "Elige 1" o "Elige varias", obligatorios u opcionales, cada opción con precio extra. Plantillas rápidas: Tamaño, Término, Adiciones, Bebida, Quitar. El cliente las elige y el precio se suma solo; en el pedido sale "Hamburguesa doble (Mediana, Extra queso)".
+- **Horario de atención:** por día, con horarios que pasan la medianoche. El catálogo muestra "🟢 Abierto · cierra 10 p. m." o "🔴 Cerrado · abre mañana 8 a. m." y no deja enviar pedidos cuando está cerrado. Botón **Cerrar ahora** (también en Inicio) para pausar pedidos.
+- **Tiempo de entrega/preparación** visible en el catálogo y en el pedido.
+- **Pedidos desde la mesa (QR):** el dueño pone cuántas mesas tiene e imprime una hoja con un QR por mesa (`?t=tienda&mesa=N`). El cliente pide sin dirección ni celular obligatorio y el pedido llega con "🍽️ Mesa N".
+
 ## Para el cliente (catálogo público)
 Cabecera con logo y color de la tienda, buscador, categorías, productos en cuadrícula (agotado, oferta, destacados primero en PRO), detalle con cantidad, carrito guardado, entrega (domicilio/recoger), datos del cliente (se recuerdan), medio de pago y nota. El pedido se guarda (con número) y se abre WhatsApp de la tienda con el mensaje organizado ("Vengo de tu catálogo"). En plan Gratis el catálogo muestra "Catálogo creado con DL CATÁLOGO · Crea el tuyo gratis" (publicidad para la app).
 

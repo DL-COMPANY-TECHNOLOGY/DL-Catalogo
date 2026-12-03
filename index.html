@@ -300,6 +300,34 @@ body.dark .pinfo strong{color:color-mix(in srgb,var(--tc) 60%,#fff)}
 .mv .v{font-weight:900;font-size:14px;flex:none}
 textarea.in{min-height:110px;resize:vertical;line-height:1.4;font-size:14px}
 
+/* Restaurantes: opciones, horario, mesas */
+.opedit{border:1.5px dashed var(--line);border-radius:14px;padding:10px;margin-bottom:8px;background:var(--in)}
+.opg{margin:12px 0 4px}
+.opgh{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:6px}
+.opgh b{font-size:15px}
+.opi{display:flex;align-items:center;gap:10px;width:100%;border:1.5px solid var(--line);background:var(--card);border-radius:12px;padding:11px 12px;margin-top:6px;font:inherit;color:var(--ink);cursor:pointer;text-align:left}
+.opi span{flex:1;font-weight:700}
+.opi b{font-weight:900;color:var(--mid);font-size:13px}
+.opi i{width:20px;height:20px;border:2px solid var(--low);flex:none}
+.opi i.rd{border-radius:50%}.opi i.ck{border-radius:6px}
+.opi.on{border-color:var(--tc);background:color-mix(in srgb,var(--tc) 9%,var(--card))}
+.opi.on i{border-color:var(--tc);background:var(--tc);box-shadow:inset 0 0 0 3px var(--card)}
+.opsl{color:var(--tc)!important;font-weight:800}
+body:not(.tienda) .opsl{color:var(--teal)!important}
+.pops{display:block;font-size:11px;color:var(--mid);font-weight:800;margin-top:2px}
+.pcount{position:absolute;top:8px;right:8px;background:var(--tc);color:#fff;font-style:normal;font-weight:900;font-size:12px;border-radius:999px;min-width:24px;height:24px;display:grid;place-items:center;border:2px solid #fff}
+.smesa{display:inline-block;margin-top:10px;background:#fff;color:var(--tc);border-radius:999px;padding:6px 14px;font-weight:900;font-size:14px}
+.sinfo span.ab{background:rgba(34,197,94,.3)}.sinfo span.ce{background:rgba(239,68,68,.35)}
+.scerrado{background:#fee2e2;color:#991b1b;border:1px solid #fca5a5;border-radius:14px;padding:10px 12px;margin-bottom:12px;text-align:center;font-size:14px}
+body.dark .scerrado{background:#3b1212;color:#fecaca;border-color:#7f1d1d}
+.abtn{display:block;width:100%;margin-top:10px;border:0;border-radius:14px;padding:10px 12px;font:inherit;font-weight:900;font-size:14.5px;cursor:pointer;text-align:left}
+.abtn small{display:block;font-weight:700;font-size:11.5px;opacity:.85}
+.abtn.ab{background:rgba(255,255,255,.95);color:#15803d}.abtn.ce{background:#fee2e2;color:#b91c1c}
+.hrow{display:flex;align-items:center;gap:6px;margin-top:6px}
+.hrow .chip{flex:0 0 58px;justify-content:center}
+.hrow .in{padding:8px;min-width:0}
+.hrow.off{opacity:.75}
+
 </style>
 </head>
 <body>
@@ -326,7 +354,7 @@ textarea.in{min-height:110px;resize:vertical;line-height:1.4;font-size:14px}
   <p class="dlf-slogan">Transformamos problemas reales en <span>soluciones tecnológicas.</span></p>
   <span class="dlf-tag">🇨🇴 Empresa colombiana</span>
   <p class="dlf-desc"><b>DL COMPANY -TECHNOLOGY-</b> nació de un problema real de inventario en una bodega mayorista y hoy crea aplicaciones que resuelven el día a día de negocios y familias. Nuestra visión es llevar tecnología útil, sencilla y a buen precio a cada hogar y empresa de Colombia y Latinoamérica.</p>
-  <p class="dlf-desc"><b>DL CATÁLOGO</b> convierte tu negocio en una tienda en línea sin pagar página web: subes tus <b>productos con foto y precio</b>, compartes <b>un solo enlace</b> en tus estados, grupos e Instagram, y tus clientes arman su pedido solos. El pedido te llega a <b>WhatsApp organizado</b>, con el total, la dirección y cómo te van a pagar. Más ventas, menos mensajes de "¿precio?".</p>
+  <p class="dlf-desc"><b>DL CATÁLOGO</b> convierte tu negocio en una tienda en línea sin pagar página web: subes tus <b>productos con foto y precio</b>, compartes <b>un solo enlace</b> en tus estados, grupos e Instagram, y tus clientes arman su pedido solos. El pedido te llega a <b>WhatsApp organizado</b>, con el total, la dirección y cómo te van a pagar. También es <b>menú digital para restaurantes y comidas rápidas</b>: opciones y adiciones por plato (tamaño, término, extra queso), horario que abre y cierra solo, tiempo de entrega y <b>códigos QR por mesa</b> para pedir desde la mesa. Más ventas, menos mensajes de "¿precio?".</p>
   <div class="dlf-btns">
     <a href="https://wa.me/573218641539?text=Hola%20DL%20Company%20%F0%9F%91%8B%20Vengo%20de%20la%20app%20DL%20CAT%C3%81LOGO.%20Necesito%20ayuda%20con%20DL%20CAT%C3%81LOGO" target="_blank" rel="noopener">💬 Soporte por WhatsApp</a>
     <button type="button" id="fPlans">👑 Planes y precios</button>
@@ -336,7 +364,7 @@ textarea.in{min-height:110px;resize:vertical;line-height:1.4;font-size:14px}
   <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
   <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/DL-fiados/" target="_blank" rel="noopener">DL FIADOS</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a><a href="https://dl-company-technology.github.io/DL---Despensa/" target="_blank" rel="noopener">DL DESPENSA</a></div></div>
   <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
-  <p class="dlf-copy">DL CATÁLOGO v1.0 · Vende más por WhatsApp © <span id="year">2026</span></p>
+  <p class="dlf-copy">DL CATÁLOGO v1.1 · Vende más por WhatsApp © <span id="year">2026</span></p>
 </footer>
 
 <nav class="tabs" id="tabs"><div class="in2">
@@ -409,8 +437,8 @@ const KEY = "dlcatalogo_v1";
 let S = null;
 function datosVacios() {
   return { negocio: "", wa: "", desc: "", logo: "", color: "#9333ea", cats: [], productos: [],
-    entrega: { dom: true, costo: 0, zonas: "", recoger: false, dir: "" },
-    pagos: { nequi: "", llave: "", efectivo: true, otro: "" }, horario: "", aviso: "" };
+    entrega: { dom: true, costo: 0, zonas: "", recoger: false, dir: "", tiempo: "" },
+    pagos: { nequi: "", llave: "", efectivo: true, otro: "" }, horario: "", aviso: "", atencion: atencionVacia(), mesas: 0 };
 }
 function nuevoEstado() {
   return { v: 1, device: "dc-" + uid() + uid(), tienda: null, data: datosVacios(), pro: null, srvPro: false,
@@ -424,6 +452,7 @@ function cargar() {
   S.data = Object.assign(datosVacios(), S.data || {});
   S.data.entrega = Object.assign(datosVacios().entrega, S.data.entrega || {});
   S.data.pagos = Object.assign(datosVacios().pagos, S.data.pagos || {});
+  S.data.atencion = Object.assign(atencionVacia(), S.data.atencion || {});
   S.ajustes = Object.assign(base.ajustes, S.ajustes || {});
 }
 function guardarLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("⚠️ No se pudo guardar en este celular"); } }
@@ -550,12 +579,13 @@ function vistaBienvenida() {
   return `<div class="welcome">
     <img src="icon-512.png" alt="DL CATÁLOGO">
     <h1>Bienvenido a DL CATÁLOGO</h1>
-    <p class="sub">Tu tienda en un enlace: tus clientes ven tus productos y te piden por WhatsApp.</p>
+    <p class="sub">Tu tienda o tu menú en un enlace: tus clientes ven tus productos y te piden por WhatsApp.</p>
     <div class="wsteps">
       <div><span>📸</span>Sube tus productos con foto y precio en segundos</div>
       <div><span>🔗</span>Comparte tu enlace en estados, grupos e Instagram</div>
       <div><span>🛒</span>Tus clientes arman el pedido solos</div>
       <div><span>📲</span>Te llega a WhatsApp organizado, con total y dirección</div>
+      <div><span>🍔</span>Sirve para tiendas, emprendimientos, restaurantes y comidas rápidas</div>
     </div>
     <div class="card" style="text-align:left">
       <label class="fl" for="wNegocio">🏪 Nombre de tu negocio</label>
@@ -653,7 +683,8 @@ function vistaInicio() {
   <div class="card hero" id="cLink"><small>🔗 Tu catálogo</small>
     <div class="lnk">${esc(enlace().replace("https://", ""))}</div>
     <div class="grid3"><button class="btn sm wa" id="iWa">📲 Compartir</button><button class="btn sm ghost2" id="iCp">📋 Copiar</button><a class="btn sm ghost2" href="${esc(enlace())}" target="_blank" rel="noopener" id="iVer">👀 Ver</a></div>
-    <small id="syncTxt" style="display:block;margin-top:8px;opacity:.9"></small></div>
+    <small id="syncTxt" style="display:block;margin-top:8px;opacity:.9"></small>
+    ${(() => { const ab = estadoAbierto(S.data); return `<button class="abtn ${ab.abierto ? "ab" : "ce"}" id="iAbierto" type="button">${ab.abierto ? "🟢 Recibiendo pedidos" : "🔴 " + esc(ab.txt)}<small>${S.data.atencion.pausa ? "Toca para volver a abrir" : "Toca para cerrar por ahora"}</small></button>`; })()}</div>
   <div class="kpis" id="kpis">
     <button class="kpi b" type="button" data-go="pedidos"><div class="n">${nuevos.length}</div><div class="t">🛍️ Pedidos nuevos</div></button>
     <button class="kpi g" type="button" id="kVis"><div class="n">${st.visitas_hoy || 0}</div><div class="t">👀 Visitas hoy · ${st.visitas_7d || 0} en 7 días</div></button>
@@ -671,7 +702,7 @@ function vistaInicio() {
 const ESTADOS = { nuevo: ["🆕", "Nuevo", "o"], confirmado: ["👍", "Confirmado", "b"], entregado: ["✅", "Entregado", "g"], cancelado: ["✖️", "Cancelado", "r"] };
 function filaPedido(p) {
   const d = p.data || {}, e = ESTADOS[p.estado] || ESTADOS.nuevo, n = (d.items || []).reduce((s, x) => s + (x.q || 0), 0);
-  return `<div class="li" data-ped="${p.id}"><div class="em av">${e[0]}</div><div class="tx"><b>#${p.numero} · ${esc(d.cliente || "Cliente")}</b><small>${n} producto${n === 1 ? "" : "s"} · ${hace(p.creado)} <span class="tag ${e[2]}">${e[1]}</span></small></div><div class="mt">${plata(d.total)}</div></div>`;
+  return `<div class="li" data-ped="${p.id}"><div class="em av">${e[0]}</div><div class="tx"><b>#${p.numero} · ${esc(d.cliente || "Cliente")}</b><small>${d.mesa ? `🍽️ Mesa ${d.mesa} · ` : d.entrega === "recoger" ? "🏪 " : "🛵 "}${n} producto${n === 1 ? "" : "s"} · ${hace(p.creado)} <span class="tag ${e[2]}">${e[1]}</span></small></div><div class="mt">${plata(d.total)}</div></div>`;
 }
 
 // ---------- Productos ----------
@@ -699,12 +730,45 @@ function formProducto(id) {
     <div class="grid2"><div><label class="fl" for="pP">Precio</label><input class="in" id="pP" inputmode="numeric" value="${p.p ? "$" + fmt(p.p) : ""}" placeholder="$0"></div>
       <div><label class="fl" for="pA">Precio antes (oferta)</label><input class="in" id="pA" inputmode="numeric" value="${p.antes ? "$" + fmt(p.antes) : ""}" placeholder="Opcional"></div></div>
     <label class="fl" for="pD">Descripción (opcional)</label><textarea class="in" id="pD" maxlength="300" style="min-height:70px" placeholder="Ej: Para 10 personas, con arequipe">${esc(p.d)}</textarea>
+    <label class="fl">➕ Opciones y adiciones <small style="font-weight:700;color:var(--low)">(tamaño, término, extras…)</small></label>
+    <div id="pOps"></div>
+    <div class="chips" id="pPresets">${OPS_PRESETS.map((x, i) => `<button class="chip" type="button" data-pre="${i}">${x.ic} ${esc(x.n)}</button>`).join("")}<button class="chip" type="button" data-pre="-1">➕ Otro grupo</button></div>
     <label class="fl" for="pC">Categoría</label>
     <select class="in" id="pC"><option value="">Sin categoría</option>${cats.map(c => `<option ${c === p.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}<option value="__nueva">➕ Nueva categoría…</option></select>
     <div class="chips" style="margin-top:10px"><button class="chip ${p.ag ? "" : "on"}" id="pAg">${p.ag ? "⛔ Agotado" : "✅ Disponible"}</button><button class="chip ${p.dest ? "on" : ""}" id="pDest">⭐ Destacado${esPro() ? "" : " 👑"}</button></div>
     <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>${p0 ? "Guardar" : "Agregar"}</button></div>
     ${p0 ? `<button class="btn ghost wide sm" data-del style="margin-top:10px;color:var(--red)">🗑️ Borrar producto</button>` : ""}`, sh => {
     const fmtIn = el => el.oninput = () => { const v = num(el.value); el.value = v ? "$" + fmt(v) : ""; };
+    // ---- Opciones y adiciones: grupos editables (ej. Tamaño: elige 1, obligatorio)
+    const ops = JSON.parse(JSON.stringify(p.ops || []));
+    const leerOps = () => sh.querySelectorAll("[data-g]").forEach(el => {
+      const g = ops[+el.dataset.g]; if (!g) return;
+      g.n = el.querySelector("[data-gn]").value.trim();
+      g.items = [...el.querySelectorAll(".oprow")].map(r => ({ n: r.querySelector("[data-in]").value.trim(), p: Math.round(num(r.querySelector("[data-ip]").value)) }));
+    });
+    const pintarOps = () => {
+      const box = sh.querySelector("#pOps");
+      box.innerHTML = ops.map((g, gi) => `<div class="opedit" data-g="${gi}">
+        <div class="row"><input class="in" data-gn maxlength="30" value="${esc(g.n)}" placeholder="Nombre del grupo (ej: Tamaño)"><button class="btn ghost sm" type="button" data-gdel style="flex:none;color:var(--red)">🗑️</button></div>
+        <div class="chips" style="margin:6px 0"><button class="chip ${g.tipo !== "varios" ? "on" : ""}" type="button" data-gt="uno">Elige 1</button><button class="chip ${g.tipo === "varios" ? "on" : ""}" type="button" data-gt="varios">Elige varias</button><button class="chip ${g.req ? "on" : ""}" type="button" data-greq>${g.req ? "✅" : "⬜"} Obligatorio</button></div>
+        ${(g.items || []).map((it, ii) => `<div class="row oprow" style="margin-top:6px"><input class="in" data-in maxlength="30" value="${esc(it.n)}" placeholder="Opción"><input class="in" data-ip inputmode="numeric" value="${num(it.p) ? "+$" + fmt(it.p) : ""}" placeholder="+$0" style="flex:0 0 96px"><button class="btn ghost sm" type="button" data-idel="${ii}" style="flex:none">✕</button></div>`).join("")}
+        <button class="btn ghost sm" type="button" data-iadd style="margin-top:6px">＋ Opción</button></div>`).join("");
+      box.querySelectorAll("[data-ip]").forEach(el => el.oninput = () => { const v = num(el.value); el.value = v ? "+$" + fmt(v) : ""; });
+      box.querySelectorAll("[data-g]").forEach(el => {
+        const gi = +el.dataset.g, g = ops[gi];
+        el.querySelector("[data-gdel]").onclick = () => { leerOps(); ops.splice(gi, 1); pintarOps(); };
+        el.querySelectorAll("[data-gt]").forEach(b => b.onclick = () => { leerOps(); g.tipo = b.dataset.gt; pintarOps(); });
+        el.querySelector("[data-greq]").onclick = () => { leerOps(); g.req = !g.req; pintarOps(); };
+        el.querySelector("[data-iadd]").onclick = () => { leerOps(); g.items.push({ n: "", p: 0 }); pintarOps(); const r = sh.querySelectorAll(`[data-g="${gi}"] [data-in]`); r[r.length - 1].focus(); };
+        el.querySelectorAll("[data-idel]").forEach(b => b.onclick = () => { leerOps(); g.items.splice(+b.dataset.idel, 1); pintarOps(); });
+      });
+    };
+    sh.querySelectorAll("[data-pre]").forEach(b => b.onclick = () => {
+      leerOps(); const i = +b.dataset.pre;
+      ops.push(i < 0 ? { n: "", tipo: "uno", req: false, items: [{ n: "", p: 0 }] } : JSON.parse(JSON.stringify(OPS_PRESETS[i].g)));
+      pintarOps(); toast("Ajusta los nombres y precios a tu gusto");
+    });
+    pintarOps();
     fmtIn(sh.querySelector("#pP")); fmtIn(sh.querySelector("#pA"));
     const fb = sh.querySelector("#pFoto");
     fb.onclick = () => elegirFoto(async f => {
@@ -723,9 +787,11 @@ function formProducto(id) {
       const n = sh.querySelector("#pN").value.trim(), pr = Math.round(num(sh.querySelector("#pP").value)), an = Math.round(num(sh.querySelector("#pA").value));
       if (!n) { toast("Escribe el nombre del producto"); return; }
       if (pr <= 0) { toast("Escribe el precio"); sh.querySelector("#pP").focus(); return; }
+      leerOps();
+      const opsOk = ops.map(g => ({ n: g.n || "Opciones", tipo: g.tipo === "varios" ? "varios" : "uno", req: !!g.req, items: (g.items || []).filter(x => x.n).slice(0, 25) })).filter(g => g.items.length).slice(0, 8);
       const o = p0 || { id: uid() };
       if (p0 && p0.img && p0.img !== img) borrarFotos([p0.img]);
-      Object.assign(o, { n, p: pr, antes: an > pr ? an : 0, d: sh.querySelector("#pD").value.trim(), cat: sc.value === "__nueva" ? "" : sc.value, img, ag: !!p.ag, dest: !!p.dest });
+      Object.assign(o, { n, p: pr, antes: an > pr ? an : 0, d: sh.querySelector("#pD").value.trim(), cat: sc.value === "__nueva" ? "" : sc.value, img, ag: !!p.ag, dest: !!p.dest, ops: opsOk });
       if (!p0) S.data.productos.unshift(o);
       guardar(); closeSheet(); render(); vibrar(15); toast(p0 ? "✅ Producto guardado" : `📸 ${n} ya está en tu catálogo`);
     };
@@ -736,6 +802,13 @@ function formProducto(id) {
     };
   });
 }
+const OPS_PRESETS = [
+  { ic: "📏", n: "Tamaño", g: { n: "Tamaño", tipo: "uno", req: true, items: [{ n: "Personal", p: 0 }, { n: "Mediana", p: 6000 }, { n: "Familiar", p: 14000 }] } },
+  { ic: "🥩", n: "Término", g: { n: "Término de la carne", tipo: "uno", req: true, items: [{ n: "Término medio", p: 0 }, { n: "Tres cuartos", p: 0 }, { n: "Bien asada", p: 0 }] } },
+  { ic: "🧀", n: "Adiciones", g: { n: "Adiciones", tipo: "varios", req: false, items: [{ n: "Extra queso", p: 3000 }, { n: "Tocineta", p: 3500 }, { n: "Huevo", p: 2000 }] } },
+  { ic: "🥤", n: "Bebida", g: { n: "Bebida", tipo: "uno", req: true, items: [{ n: "Gaseosa", p: 0 }, { n: "Agua", p: 0 }, { n: "Jugo natural", p: 2000 }] } },
+  { ic: "🚫", n: "Quitar", g: { n: "¿Le quitamos algo?", tipo: "varios", req: false, items: [{ n: "Sin cebolla", p: 0 }, { n: "Sin salsas", p: 0 }, { n: "Sin verduras", p: 0 }] } }
+];
 function gestionarCats() {
   const cats = S.data.cats || [];
   openSheet(`<h3>🏷️ Categorías</h3><p class="hint">Ayudan a tus clientes a encontrar rápido: Tortas, Postres, Bebidas…</p>
@@ -764,12 +837,12 @@ function verPedido(id) {
   const d = p.data || {}, e = ESTADOS[p.estado] || ESTADOS.nuevo, tel = telWa(d.tel);
   openSheet(`<h3>🧾 Pedido #${p.numero} <span class="tag ${e[2]}" style="margin-left:auto">${e[0]} ${e[1]}</span></h3>
     <p class="hint" style="margin:0 0 8px">${new Date(p.creado).toLocaleString("es-CO", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</p>
-    ${(d.items || []).map(x => `<div class="mv"><div class="tx"><b>${x.q} × ${esc(x.n)}</b><small>${plata(x.p)} c/u</small></div><div class="v">${plata(x.q * x.p)}</div></div>`).join("")}
+    ${(d.items || []).map(x => `<div class="mv"><div class="tx"><b>${x.q} × ${esc(x.n)}</b>${x.ops ? `<small class="opsl">${esc(x.ops)}</small>` : ""}<small>${plata(x.p)} c/u</small></div><div class="v">${plata(x.q * x.p)}</div></div>`).join("")}
     ${d.envio ? `<div class="mv"><div class="tx"><b>🛵 Domicilio</b></div><div class="v">${plata(d.envio)}</div></div>` : ""}
     <div class="tot"><span>Total</span><b>${plata(d.total)}</b></div>
     <div class="infobox">
       <div>👤 <b>${esc(d.cliente || "")}</b>${d.tel ? ` · ${esc(d.tel)}` : ""}</div>
-      <div>${d.entrega === "recoger" ? "🏪 Recoge en el local" : `🛵 Domicilio: ${esc(d.dir || "")}${d.barrio ? ", " + esc(d.barrio) : ""}`}</div>
+      <div>${d.mesa ? `🍽️ <b>Mesa ${d.mesa}</b>` : d.entrega === "recoger" ? "🏪 Recoge en el local" : `🛵 Domicilio: ${esc(d.dir || "")}${d.barrio ? ", " + esc(d.barrio) : ""}`}</div>
       ${d.pago ? `<div>💳 Paga con: <b>${esc(d.pago)}</b></div>` : ""}
       ${d.nota ? `<div>📝 ${esc(d.nota)}</div>` : ""}
     </div>
@@ -827,13 +900,22 @@ function vistaTienda() {
     <label class="fl" for="tN">Nombre</label><input class="in" id="tN" maxlength="40" value="${esc(d.negocio)}">
     <label class="fl" for="tW">WhatsApp donde recibes pedidos</label><input class="in" id="tW" type="tel" inputmode="tel" maxlength="20" value="${esc(d.wa)}">
     <label class="fl" for="tD">Descripción corta</label><input class="in" id="tD" maxlength="120" value="${esc(d.desc)}" placeholder="Ej: Postres caseros por encargo en Medellín">
-    <label class="fl" for="tH">Horario (opcional)</label><input class="in" id="tH" maxlength="60" value="${esc(d.horario)}" placeholder="Ej: Lunes a sábado, 9 a. m. a 7 p. m.">
     <label class="fl">Color de tu catálogo</label><div class="colores">${COLORES.map(c => `<button class="col ${d.color === c ? "on" : ""}" data-col="${c}" style="background:${c}" aria-label="Color"></button>`).join("")}</div></div>
   <div class="card" id="cEntrega"><h3>🛵 Entrega</h3>
     <div class="chips"><button class="chip ${en.dom ? "on" : ""}" id="tDom">🛵 Domicilio</button><button class="chip ${en.recoger ? "on" : ""}" id="tRec">🏪 Recoger en el local</button></div>
     <div class="${en.dom ? "" : "hidden"}" id="boxDom"><label class="fl" for="tCo">Costo del domicilio (0 = gratis o por acordar)</label><input class="in" id="tCo" inputmode="numeric" value="${en.costo ? "$" + fmt(en.costo) : ""}" placeholder="$0">
       <label class="fl" for="tZ">Zonas o nota (opcional)</label><input class="in" id="tZ" maxlength="100" value="${esc(en.zonas)}" placeholder="Ej: Solo Robledo y Castilla"></div>
-    <div class="${en.recoger ? "" : "hidden"}" id="boxRec"><label class="fl" for="tDir">Dirección del local</label><input class="in" id="tDir" maxlength="100" value="${esc(en.dir)}"></div></div>
+    <div class="${en.recoger ? "" : "hidden"}" id="boxRec"><label class="fl" for="tDir">Dirección del local</label><input class="in" id="tDir" maxlength="100" value="${esc(en.dir)}"></div>
+    <label class="fl" for="tTi">⏱️ Tiempo de entrega o preparación (opcional)</label><input class="in" id="tTi" maxlength="30" value="${esc(en.tiempo)}" placeholder="Ej: 30–45 min"></div>
+  <div class="card" id="cHorario"><h3>🕘 Horario de atención</h3>
+    ${(() => { const at = d.atencion, ab = estadoAbierto(d); return `<div class="tot" style="margin:0 0 8px"><span>Ahora</span><b style="font-size:15px;color:${ab.abierto ? "var(--green)" : "var(--red)"}">${ab.abierto ? "🟢 Abierto" : "🔴 " + esc(ab.txt)}</b></div>
+    <div class="chips"><button class="chip ${at.on ? "on" : ""}" id="hOn">${at.on ? "✅" : "⬜"} Abrir y cerrar solo según el horario</button><button class="chip ${at.pausa ? "on" : ""}" id="hPausa" style="${at.pausa ? "background:var(--red);border-color:var(--red)" : ""}">${at.pausa ? "🔴 Cerrado ahora (toca para abrir)" : "⏸️ Cerrar ahora"}</button></div>
+    <p class="hint" style="font-size:12px;margin:6px 0 0">Cuando está cerrado, tus clientes ven el menú pero no pueden enviar pedidos.</p>
+    <div class="${at.on ? "" : "hidden"}" style="margin-top:8px">${ORDEN_DIAS.map(i => { const x = at.dias[i]; return `<div class="hrow ${x.on ? "" : "off"}"><button class="chip ${x.on ? "on" : ""}" data-hd="${i}">${DIAS[i].slice(0, 3)}</button>${x.on ? `<input class="in" type="time" data-ha="${i}" value="${esc(x.a)}"><span>a</span><input class="in" type="time" data-hc="${i}" value="${esc(x.c)}">` : `<span class="hint" style="margin:0">Cerrado</span>`}</div>`; }).join("")}
+      <p class="hint" style="font-size:12px;margin:6px 0 0">Si cierras después de medianoche, pon la hora tal cual (ej: 6:00 p. m. a 2:00 a. m.).</p></div>`; })()}</div>
+  <div class="card" id="cMesas"><h3>🍽️ Pedidos desde la mesa (QR)</h3>
+    <p class="hint" style="margin:0 0 8px">Para restaurantes: imprime un código QR por mesa. El cliente lo escanea, ve tu menú y el pedido te llega con el <b>número de la mesa</b>.</p>
+    <div class="row"><input class="in" id="tMe" inputmode="numeric" maxlength="3" value="${d.mesas || ""}" placeholder="¿Cuántas mesas tienes?"><button class="btn" id="tQr" style="flex:none">🖨️ Imprimir QR</button></div></div>
   <div class="card" id="cPagos"><h3>💳 Cómo te pagan</h3>
     <label class="fl" for="tNq">Nequi</label><input class="in" id="tNq" inputmode="tel" maxlength="20" value="${esc(pg.nequi)}" placeholder="Número de Nequi (opcional)">
     <label class="fl" for="tLl">Llave Bre-B</label><input class="in" id="tLl" maxlength="60" value="${esc(pg.llave)}" placeholder="Ej: @minegocio (opcional)">
@@ -860,8 +942,10 @@ function guardarTienda(silencio) {
   const wa = telWa(v("#tW"));
   if (!v("#tN")) { toast("Escribe el nombre del negocio"); return false; }
   if (!wa) { toast("Revisa tu número de WhatsApp"); return false; }
-  Object.assign(d, { negocio: v("#tN"), wa, desc: v("#tD"), horario: v("#tH"), aviso: esPro() ? v("#tAv") : d.aviso });
-  d.entrega.costo = Math.round(num(v("#tCo"))); d.entrega.zonas = v("#tZ"); d.entrega.dir = v("#tDir");
+  Object.assign(d, { negocio: v("#tN"), wa, desc: v("#tD"), aviso: esPro() ? v("#tAv") : d.aviso, mesas: Math.max(0, Math.min(200, Math.round(num(v("#tMe"))))) });
+  d.entrega.costo = Math.round(num(v("#tCo"))); d.entrega.zonas = v("#tZ"); d.entrega.dir = v("#tDir"); d.entrega.tiempo = v("#tTi");
+  document.querySelectorAll("[data-ha]").forEach(el => { d.atencion.dias[+el.dataset.ha].a = el.value || "08:00"; });
+  document.querySelectorAll("[data-hc]").forEach(el => { d.atencion.dias[+el.dataset.hc].c = el.value || "20:00"; });
   d.pagos.nequi = v("#tNq"); d.pagos.llave = v("#tLl"); d.pagos.otro = v("#tOt");
   S.cfgPagos = true; guardar(); if (!silencio) { toast("💾 Cambios guardados y publicados"); render(); }
   return true;
@@ -910,8 +994,14 @@ function montar() {
   if (q("#tCo")) { const c = q("#tCo"); c.oninput = () => { const v = num(c.value); c.value = v ? "$" + fmt(v) : ""; }; }
   if (q("#tAv") && !esPro()) q("#tAv").onclick = () => pedirPro(PRO_MSG.aviso);
   if (q("#tGuardar")) q("#tGuardar").onclick = () => guardarTienda();
+  V.querySelectorAll("[data-ha],[data-hc]").forEach(el => el.addEventListener("change", () => guardarTienda(true)));
+  V.querySelectorAll("[data-hd]").forEach(b => b.onclick = () => { if (!guardarTienda(true)) return; const x = S.data.atencion.dias[+b.dataset.hd]; x.on = !x.on; guardar(); render(); });
+  if (q("#hOn")) q("#hOn").onclick = () => { if (!guardarTienda(true)) return; S.data.atencion.on = !S.data.atencion.on; guardar(); render(); };
+  if (q("#hPausa")) q("#hPausa").onclick = () => { if (!guardarTienda(true)) return; pausar(); };
+  if (q("#iAbierto")) q("#iAbierto").onclick = pausar;
+  if (q("#tQr")) q("#tQr").onclick = imprimirQR;
   // En "Mi tienda" cada cambio se guarda solo al salir del campo
-  ["#tN", "#tW", "#tD", "#tH", "#tCo", "#tZ", "#tDir", "#tNq", "#tLl", "#tOt", "#tAv"].forEach(s => { const el = q(s); if (el) el.addEventListener("change", () => { if (el.value.trim() || !["#tN", "#tW"].includes(s)) guardarTienda(true); }); });
+  ["#tN", "#tW", "#tD", "#tCo", "#tZ", "#tDir", "#tTi", "#tNq", "#tLl", "#tOt", "#tAv", "#tMe"].forEach(s => { const el = q(s); if (el) el.addEventListener("change", () => { if (el.value.trim() || !["#tN", "#tW"].includes(s)) guardarTienda(true); }); });
   if (q("#kCp")) q("#kCp").onclick = () => copiar(S.tienda.clave, "🔑 Clave copiada");
   if (q("#kWa")) q("#kWa").onclick = () => window.open(`https://wa.me/${S.data.wa}?text=${encodeURIComponent(msgClave())}`, "_blank", "noopener");
   if (q("#aNoti")) q("#aNoti").onclick = activarAvisos;
@@ -921,6 +1011,41 @@ function montar() {
   if (q("#aInstall") && deferredInstall) { q("#aInstall").classList.remove("hidden"); q("#aInstall").onclick = instalar; }
 }
 $("#fab").onclick = () => formProducto();
+function pausar() {
+  const at = S.data.atencion; at.pausa = !at.pausa; guardar(); render();
+  toast(at.pausa ? "🔴 Cerrado: tus clientes no pueden pedir por ahora" : "🟢 Abierto: ya puedes recibir pedidos");
+}
+// Códigos QR para las mesas (hoja lista para imprimir)
+function cargarQR() {
+  return new Promise((ok, mal) => {
+    if (window.qrcode) return ok();
+    const s = document.createElement("script"); s.src = "https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.min.js";
+    s.onload = () => ok(); s.onerror = () => mal(new Error("Sin internet")); document.head.appendChild(s);
+  });
+}
+async function imprimirQR() {
+  const n = Math.max(0, Math.min(200, Math.round(num($("#tMe") ? $("#tMe").value : S.data.mesas))));
+  if (!n) { toast("Escribe cuántas mesas tienes"); $("#tMe") && $("#tMe").focus(); return; }
+  if (!guardarTienda(true)) return;
+  S.data.mesas = n; guardar();
+  const w = window.open("", "_blank");
+  if (!w) { toast("Permite las ventanas emergentes para imprimir"); return; }
+  w.document.write("<p style='font-family:sans-serif;padding:20px'>Preparando los códigos QR…</p>");
+  try { await cargarQR(); } catch (e) { w.close(); toast("📶 Necesitas internet para crear los QR"); return; }
+  const color = S.data.color || "#9333ea";
+  const tarjetas = Array.from({ length: n }, (_, i) => {
+    const q = qrcode(0, "M"); q.addData(enlace() + "&mesa=" + (i + 1)); q.make();
+    return `<div class="t"><div class="n">${esc(S.data.negocio)}</div><div class="m">Mesa ${i + 1}</div>${q.createSvgTag({ cellSize: 5, margin: 2, scalable: true })}<div class="p">📱 Escanea, mira el menú<br>y pide desde tu mesa</div></div>`;
+  }).join("");
+  w.document.open();
+  w.document.write(`<!DOCTYPE html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>QR de mesas · ${esc(S.data.negocio)}</title>
+    <style>body{font-family:Arial,sans-serif;margin:0;padding:12px;color:#111}.bar{text-align:center;margin:6px 0 14px}.bar button{font-size:16px;padding:10px 18px;border:0;border-radius:10px;background:${color};color:#fff;font-weight:700}
+    .g{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}.t{border:3px solid ${color};border-radius:16px;padding:12px;text-align:center;break-inside:avoid;page-break-inside:avoid}
+    .n{font-weight:800;font-size:15px}.m{font-size:26px;font-weight:900;color:${color};margin:2px 0 6px}.t svg{width:72%;height:auto}.p{font-size:13px;margin-top:4px}
+    @media print{.bar{display:none}body{padding:0}.g{gap:8mm}}</style></head><body>
+    <div class="bar"><button onclick="window.print()">🖨️ Imprimir o guardar en PDF</button><p style="font-size:13px;color:#555">Recórtalos y ponlos en cada mesa.</p></div><div class="g">${tarjetas}</div></body></html>`);
+  w.document.close();
+}
 async function activarAvisos() {
   if (!("Notification" in window)) { avisar("🔔 Avisos", "Este celular no permite notificaciones. Los pedidos nuevos te salen en la app y te llegan a tu WhatsApp."); return; }
   let p = Notification.permission; if (p !== "granted") { try { p = await Notification.requestPermission(); } catch (e) {} }
@@ -942,35 +1067,77 @@ function aplicarTema() {
 }
 $("#temaBtn").onclick = () => { S.ajustes.tema = document.body.classList.contains("dark") ? "claro" : "oscuro"; guardarLocal(); aplicarTema(); };
 
+
+// =====================================================================
+// ================= HORARIO DE ATENCIÓN (dueño y cliente) =================
+// =====================================================================
+const DIAS = ["Domingo", "Lunes", "Martes", "Miércoles", "Jueves", "Viernes", "Sábado"];
+const ORDEN_DIAS = [1, 2, 3, 4, 5, 6, 0];
+function atencionVacia() { return { on: false, pausa: false, dias: DIAS.map(() => ({ on: true, a: "08:00", c: "20:00" })) }; }
+const aMin = h => { const [x, y] = String(h || "0:0").split(":").map(Number); return (x || 0) * 60 + (y || 0); };
+const hora12 = h => { const m = aMin(h), hh = Math.floor(m / 60) % 24, mm = m % 60; return `${hh % 12 || 12}${mm ? ":" + String(mm).padStart(2, "0") : ""} ${hh < 12 ? "a. m." : "p. m."}`; };
+// ¿Está abierto ahora? Soporta horarios que pasan la medianoche (ej. 6 p. m. a 2 a. m.)
+function estadoAbierto(d) {
+  const at = d.atencion || atencionVacia();
+  if (at.pausa) return { abierto: false, txt: "Cerrado por ahora", pausa: true };
+  if (!at.on) return { abierto: true, txt: "" };
+  const now = new Date(), dia = now.getDay(), min = now.getHours() * 60 + now.getMinutes();
+  const hoy = at.dias[dia] || {}, ayer = at.dias[(dia + 6) % 7] || {};
+  if (ayer.on && aMin(ayer.c) < aMin(ayer.a) && min < aMin(ayer.c)) return { abierto: true, txt: `Abierto · cierra ${hora12(ayer.c)}` };
+  if (hoy.on) {
+    const a = aMin(hoy.a), c = aMin(hoy.c);
+    if (c > a ? (min >= a && min < c) : (min >= a)) return { abierto: true, txt: `Abierto · cierra ${hora12(hoy.c)}` };
+    if (min < a) return { abierto: false, txt: `Cerrado · abre hoy ${hora12(hoy.a)}` };
+  }
+  for (let k = 1; k <= 7; k++) {
+    const di = (dia + k) % 7, x = at.dias[di];
+    if (x && x.on) return { abierto: false, txt: `Cerrado · abre ${k === 1 ? "mañana" : DIAS[di].toLowerCase()} ${hora12(x.a)}` };
+  }
+  return { abierto: false, txt: "Cerrado" };
+}
+
 // =====================================================================
 // ================= MODO TIENDA (lo que ve el cliente) =================
 // =====================================================================
-const T = { id: "", data: null, pro: false, carro: {}, cat: "", q: "" };
+const T = { id: "", data: null, pro: false, carro: {}, cat: "", q: "", mesa: 0 };
 const keyCarro = () => "dlcat_carro_" + T.id;
-function cargarCarro() { try { T.carro = JSON.parse(localStorage.getItem(keyCarro())) || {}; } catch (e) { T.carro = {}; } }
+// Carro: { clave: { id, q, ops: [{ g, n, p }] } }. Un mismo plato con distintas opciones va en líneas distintas.
+function cargarCarro() {
+  let c = {}; try { c = JSON.parse(localStorage.getItem(keyCarro())) || {}; } catch (e) {}
+  for (const k in c) if (typeof c[k] === "number") c[k] = { id: k, q: c[k], ops: [] };
+  T.carro = c;
+}
 function guardarCarro() { try { localStorage.setItem(keyCarro(), JSON.stringify(T.carro)); } catch (e) {} }
 const tProd = id => (T.data.productos || []).find(p => p.id === id);
-const itemsCarro = () => Object.entries(T.carro).map(([id, q]) => ({ p: tProd(id), q })).filter(x => x.p && !x.p.ag && x.q > 0);
-const subtotal = () => itemsCarro().reduce((s, x) => s + x.q * num(x.p.p), 0);
+const tieneOps = p => (p.ops || []).some(g => (g.items || []).length);
+const precioItem = x => num(x.p.p) + (x.ops || []).reduce((s, o) => s + num(o.p), 0);
+const itemsCarro = () => Object.entries(T.carro).map(([k, v]) => ({ k, p: tProd(v.id), q: v.q, ops: v.ops || [] })).filter(x => x.p && !x.p.ag && x.q > 0);
+const subtotal = () => itemsCarro().reduce((s, x) => s + x.q * precioItem(x), 0);
+const qtyProd = id => Object.values(T.carro).filter(v => v.id === id).reduce((s, v) => s + v.q, 0);
+const opsTxt = ops => (ops || []).map(o => o.n).join(", ");
 async function iniciarTienda(id) {
   document.body.classList.add("tienda");
   T.id = id;
-  $("#view").innerHTML = `<div class="empty" style="padding-top:80px"><div class="big spin">🛍️</div><p>Cargando catálogo…</p></div>`;
+  $("#view").innerHTML = `<div class="empty" style="padding-top:80px"><div class="big spin">🛍️</div><p>Cargando…</p></div>`;
   let r = null;
   try { r = await rpc("catalogo_publico", { p_id: id }); } catch (e) {}
   if (!r || !r.ok) {
     $("#view").innerHTML = `<div class="empty" style="padding-top:60px"><div class="big">🔍</div><p><b>${r ? "Este catálogo no existe o ya no está disponible." : "No pudimos cargar el catálogo. Revisa tu internet."}</b></p>${r ? "" : `<button class="btn" onclick="location.reload()">Reintentar</button>`}</div>`;
     return;
   }
-  T.data = Object.assign(datosVacios(), r.data || {}); T.data.entrega = Object.assign(datosVacios().entrega, T.data.entrega || {}); T.data.pagos = Object.assign(datosVacios().pagos, T.data.pagos || {});
+  const v = datosVacios();
+  T.data = Object.assign(v, r.data || {}); T.data.entrega = Object.assign(datosVacios().entrega, T.data.entrega || {}); T.data.pagos = Object.assign(datosVacios().pagos, T.data.pagos || {});
+  T.data.atencion = Object.assign(atencionVacia(), T.data.atencion || {});
   T.pro = !!r.pro;
-  document.title = `${T.data.negocio} · Catálogo`;
+  try { const m = parseInt(new URLSearchParams(location.search).get("mesa"), 10); if (m > 0 && m <= Math.max(0, num(T.data.mesas))) T.mesa = m; } catch (e) {}
+  document.title = `${T.data.negocio}${T.mesa ? " · Mesa " + T.mesa : ""} · Pide aquí`;
   const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = T.data.color || "#9333ea";
   document.documentElement.style.setProperty("--tc", T.data.color || "#9333ea");
   cargarCarro(); pintarTienda();
+  setInterval(() => { if (!document.hidden && !$("#scrim").classList.contains("on")) pintarTienda(); }, 60000); // el estado abierto/cerrado se actualiza solo
 }
 function pintarTienda() {
-  const d = T.data, q = norm(T.q);
+  const d = T.data, q = norm(T.q), ab = estadoAbierto(d);
   let prods = (d.productos || []).slice();
   if (T.pro) prods.sort((a, b) => (b.dest ? 1 : 0) - (a.dest ? 1 : 0));
   const cats = (d.cats || []).filter(c => prods.some(p => p.cat === c));
@@ -978,28 +1145,35 @@ function pintarTienda() {
   $("#view").innerHTML = `
     <div class="shead"><div class="slogo">${d.logo ? `<img src="${esc(d.logo)}" alt="">` : "🛍️"}</div>
       <h1>${esc(d.negocio)}</h1>${d.desc ? `<p>${esc(d.desc)}</p>` : ""}
-      <div class="sinfo">${d.horario ? `<span>🕘 ${esc(d.horario)}</span>` : ""}${d.entrega.dom ? `<span>🛵 Domicilio${d.entrega.costo ? " " + plata(d.entrega.costo) : ""}</span>` : ""}${d.entrega.recoger ? `<span>🏪 Recoger</span>` : ""}</div></div>
+      ${T.mesa ? `<div class="smesa">🍽️ Estás pidiendo para la <b>Mesa ${T.mesa}</b></div>` : ""}
+      <div class="sinfo">${ab.txt ? `<span class="${ab.abierto ? "ab" : "ce"}">${ab.abierto ? "🟢" : "🔴"} ${esc(ab.txt)}</span>` : ""}${d.entrega.tiempo && !T.mesa ? `<span>⏱️ ${esc(d.entrega.tiempo)}</span>` : ""}${!T.mesa && d.entrega.dom ? `<span>🛵 Domicilio${d.entrega.costo ? " " + plata(d.entrega.costo) : ""}</span>` : ""}${!T.mesa && d.entrega.recoger ? `<span>🏪 Recoger</span>` : ""}${d.horario && !(d.atencion && d.atencion.on) ? `<span>🕘 ${esc(d.horario)}</span>` : ""}</div></div>
+    ${!ab.abierto ? `<div class="scerrado">🔴 <b>${esc(ab.txt)}</b><br><small>Puedes mirar el menú, pero por ahora no estamos recibiendo pedidos.</small></div>` : ""}
     ${T.pro && d.aviso ? `<div class="saviso">📢 ${esc(d.aviso)}</div>` : ""}
     <div class="search"><input class="in" id="tq" placeholder="🔎 ¿Qué estás buscando?" value="${esc(T.q)}" autocomplete="off"></div>
     ${cats.length ? `<div class="chips"><button class="chip ${!T.cat ? "on" : ""}" data-tc="">Todo</button>${cats.map(c => `<button class="chip ${T.cat === c ? "on" : ""}" data-tc="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
-    <div class="grid" id="sGrid">${lista.length ? lista.map(p => { const q = T.carro[p.id] || 0; return `<div class="pc ${p.ag ? "ag" : ""}" data-vp="${p.id}">
-        <div class="pimg">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">` : `<span>🛍️</span>`}${p.ag ? `<em>Agotado</em>` : p.antes ? `<em class="of">Oferta</em>` : p.dest && T.pro ? `<em class="ds">⭐</em>` : ""}</div>
-        <div class="pinfo"><b>${esc(p.n)}</b><div>${p.antes ? `<s>${plata(p.antes)}</s>` : ""}<strong>${plata(p.p)}</strong></div></div>
-        ${p.ag ? "" : q ? `<div class="qty" data-stop><button data-menos="${p.id}">−</button><span>${q}</span><button data-mas="${p.id}">＋</button></div>` : `<button class="padd" data-mas="${p.id}" aria-label="Agregar">＋</button>`}
+    <div class="grid" id="sGrid">${lista.length ? lista.map(p => { const n = qtyProd(p.id), con = tieneOps(p); return `<div class="pc ${p.ag ? "ag" : ""}" data-vp="${p.id}">
+        <div class="pimg">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">` : `<span>🛍️</span>`}${p.ag ? `<em>Agotado</em>` : p.antes ? `<em class="of">Oferta</em>` : p.dest && T.pro ? `<em class="ds">⭐</em>` : ""}${n ? `<i class="pcount">${n}</i>` : ""}</div>
+        <div class="pinfo"><b>${esc(p.n)}</b><div>${p.antes ? `<s>${plata(p.antes)}</s>` : ""}<strong>${con ? "Desde " : ""}${plata(p.p)}</strong></div>${con ? `<small class="pops">Con opciones</small>` : ""}</div>
+        ${p.ag ? "" : !con && n ? `<div class="qty" data-stop><button data-menos="${p.id}">−</button><span>${n}</span><button data-mas="${p.id}">＋</button></div>` : `<button class="padd" data-mas="${p.id}" aria-label="Agregar">＋</button>`}
       </div>`; }).join("") : `<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div><p>${(d.productos || []).length ? "No encontramos productos con esa búsqueda." : "Este catálogo aún no tiene productos."}</p></div>`}</div>
     ${T.pro ? "" : `<a class="dlbrand" href="${URL_PUBLICA}?utm_source=catalogo&utm_medium=${encodeURIComponent(T.id)}" target="_blank" rel="noopener"><img src="icon-192.png" alt=""><span>Catálogo creado con <b>DL CATÁLOGO</b><br><small>¿Tienes negocio? Crea el tuyo gratis →</small></span></a>`}
     <div style="height:90px"></div>`;
   const tq = $("#tq"); tq.oninput = () => { T.q = tq.value; const pos = tq.selectionStart; pintarTienda(); const n = $("#tq"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} };
   document.querySelectorAll("[data-tc]").forEach(b => b.onclick = () => { T.cat = b.dataset.tc; pintarTienda(); });
-  document.querySelectorAll("[data-mas]").forEach(b => b.onclick = e => { e.stopPropagation(); sumar(b.dataset.mas, 1); });
-  document.querySelectorAll("[data-menos]").forEach(b => b.onclick = e => { e.stopPropagation(); sumar(b.dataset.menos, -1); });
+  document.querySelectorAll("#sGrid [data-mas]").forEach(b => b.onclick = e => { e.stopPropagation(); sumar(b.dataset.mas, 1); });
+  document.querySelectorAll("#sGrid [data-menos]").forEach(b => b.onclick = e => { e.stopPropagation(); sumar(b.dataset.menos, -1); });
   document.querySelectorAll("[data-stop]").forEach(b => b.onclick = e => e.stopPropagation());
   document.querySelectorAll("[data-vp]").forEach(b => b.onclick = () => verProductoTienda(b.dataset.vp));
   pintarBarra();
 }
-function sumar(id, n) {
-  const p = tProd(id); if (!p || p.ag) return;
-  T.carro[id] = Math.max(0, Math.min(99, (T.carro[id] || 0) + n)); if (!T.carro[id]) delete T.carro[id];
+// k = clave de la línea del carro (para un producto sin opciones, la clave es su id)
+function sumar(k, n) {
+  if (!T.carro[k]) {
+    const p = tProd(k); if (!p || p.ag || n < 0) return;
+    if (tieneOps(p)) { verProductoTienda(k); return; }
+    T.carro[k] = { id: k, q: 0, ops: [] };
+  }
+  const it = T.carro[k]; it.q = Math.max(0, Math.min(99, it.q + n)); if (!it.q) delete T.carro[k];
   guardarCarro(); vibrar(10);
   if ($("#scrim").classList.contains("on") && $("#cartList")) pintarCarro(); else pintarTienda();
 }
@@ -1011,18 +1185,40 @@ function pintarBarra() {
   b.onclick = abrirCarro;
 }
 function verProductoTienda(id) {
-  const p = tProd(id); if (!p) return; let q = Math.max(1, T.carro[id] || 1);
+  const p = tProd(id); if (!p) return;
+  const grupos = (p.ops || []).filter(g => (g.items || []).length);
+  let q = grupos.length ? 1 : Math.max(1, qtyProd(id) || 1);
+  const sel = grupos.map(g => g.tipo === "uno" && g.req ? new Set([0]) : new Set());
+  const extra = () => grupos.reduce((s, g, gi) => s + [...sel[gi]].reduce((a, ii) => a + num(g.items[ii].p), 0), 0);
   openSheet(`${p.img ? `<img class="pbig" src="${esc(p.img)}" alt="${esc(p.n)}">` : ""}
     <h3 style="margin-top:10px">${esc(p.n)}</h3>
     <div class="pprice">${p.antes ? `<s>${plata(p.antes)}</s>` : ""}<strong>${plata(p.p)}</strong></div>
     ${p.d ? `<p class="hint" style="white-space:pre-line">${esc(p.d)}</p>` : ""}
     ${p.ag ? `<div class="pend">⛔ Este producto está agotado por ahora.</div><button class="btn ghost wide" data-x>Cerrar</button>` : `
+    ${grupos.map((g, gi) => `<div class="opg"><div class="opgh"><b>${esc(g.n)}</b><span class="tag ${g.req ? "o" : "k"}">${g.req ? "Obligatorio" : "Opcional"}${g.tipo === "varios" ? " · elige varias" : " · elige 1"}</span></div>
+      ${g.items.map((it, ii) => `<button type="button" class="opi ${sel[gi].has(ii) ? "on" : ""}" data-op="${gi}|${ii}"><i class="${g.tipo === "uno" ? "rd" : "ck"}"></i><span>${esc(it.n)}</span>${num(it.p) ? `<b>+${plata(it.p)}</b>` : ""}</button>`).join("")}</div>`).join("")}
     <div class="qbig"><button data-q="-1">−</button><span id="qv">${q}</span><button data-q="1">＋</button></div>
-    <button class="btn wide tc" data-ok>Agregar · <span id="qt">${plata(q * p.p)}</span></button>
+    <button class="btn wide tc" data-ok>Agregar · <span id="qt">${plata(q * (num(p.p) + extra()))}</span></button>
     <button class="btn ghost wide" style="margin-top:8px" data-x>Seguir viendo</button>`}`, sh => {
+    const total = () => { sh.querySelector("#qv").textContent = q; sh.querySelector("#qt").textContent = plata(q * (num(p.p) + extra())); };
     sh.querySelectorAll("[data-x]").forEach(b => b.onclick = closeSheet);
-    sh.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { q = Math.max(1, Math.min(99, q + +b.dataset.q)); sh.querySelector("#qv").textContent = q; sh.querySelector("#qt").textContent = plata(q * p.p); });
-    const ok = sh.querySelector("[data-ok]"); if (ok) ok.onclick = () => { T.carro[id] = q; guardarCarro(); closeSheet(); pintarTienda(); toast(`🛒 ${p.n} agregado`); vibrar(15); };
+    sh.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { q = Math.max(1, Math.min(99, q + +b.dataset.q)); total(); });
+    sh.querySelectorAll("[data-op]").forEach(b => b.onclick = () => {
+      const [gi, ii] = b.dataset.op.split("|").map(Number), g = grupos[gi], s = sel[gi];
+      if (g.tipo === "uno") { const ya = s.has(ii); s.clear(); if (!ya || g.req) s.add(ii); }
+      else if (s.has(ii)) s.delete(ii); else s.add(ii);
+      sh.querySelectorAll(`[data-op^="${gi}|"]`).forEach(x => x.classList.toggle("on", s.has(+x.dataset.op.split("|")[1])));
+      vibrar(8); total();
+    });
+    const ok = sh.querySelector("[data-ok]");
+    if (ok) ok.onclick = () => {
+      const falta = grupos.findIndex((g, gi) => g.req && !sel[gi].size);
+      if (falta >= 0) { toast(`Elige: ${grupos[falta].n}`); const el = sh.querySelectorAll(".opg")[falta]; if (el) el.scrollIntoView({ block: "center", behavior: "smooth" }); return; }
+      const ops = []; grupos.forEach((g, gi) => [...sel[gi]].sort((a, b) => a - b).forEach(ii => ops.push({ g: g.n, n: g.items[ii].n, p: num(g.items[ii].p) })));
+      if (!grupos.length) T.carro[id] = { id, q, ops: [] };
+      else { const k = id + "|" + ops.map(o => o.g + ":" + o.n).join(","); if (T.carro[k]) T.carro[k].q = Math.min(99, T.carro[k].q + q); else T.carro[k] = { id, q, ops }; }
+      guardarCarro(); closeSheet(); pintarTienda(); toast(`🛒 ${p.n} agregado`); vibrar(15);
+    };
   });
 }
 function datosCliente() { try { return JSON.parse(localStorage.getItem("dlcat_cliente")) || {}; } catch (e) { return {}; } }
@@ -1033,26 +1229,29 @@ function opcionesPago() {
   return o;
 }
 function abrirCarro() {
-  const d = T.data, cli = datosCliente();
-  if (!entregaSel) entregaSel = d.entrega.dom ? "dom" : "recoger";
+  const d = T.data, cli = datosCliente(), ab = estadoAbierto(d);
+  if (T.mesa) entregaSel = "mesa"; else if (!entregaSel || entregaSel === "mesa") entregaSel = d.entrega.dom ? "dom" : "recoger";
   const pagos = opcionesPago(); if (!pagoSel || !pagos.includes(pagoSel)) pagoSel = pagos[0] || "";
   openSheet(`<h3>🛒 Mi pedido</h3><div id="cartList"></div>
+    ${T.mesa ? `<div class="okbox">🍽️ Pedido para la <b>Mesa ${T.mesa}</b>. Te lo llevamos a la mesa.</div>` : `
     <label class="fl">¿Cómo lo recibes?</label>
     <div class="chips">${d.entrega.dom ? `<button class="chip ${entregaSel === "dom" ? "on" : ""}" data-en="dom">🛵 Domicilio${d.entrega.costo ? " · " + plata(d.entrega.costo) : ""}</button>` : ""}${d.entrega.recoger ? `<button class="chip ${entregaSel === "recoger" ? "on" : ""}" data-en="recoger">🏪 Recoger</button>` : ""}</div>
+    ${d.entrega.tiempo ? `<p class="hint" style="font-size:12px;margin:4px 0 0">⏱️ Tiempo aproximado: ${esc(d.entrega.tiempo)}</p>` : ""}
     ${d.entrega.dom && d.entrega.zonas ? `<p class="hint" style="font-size:12px;margin:4px 0 0">🛵 ${esc(d.entrega.zonas)}</p>` : ""}
-    ${d.entrega.recoger && d.entrega.dir ? `<p class="hint ${entregaSel === "recoger" ? "" : "hidden"}" id="dirLocal" style="font-size:12px;margin:4px 0 0">📍 ${esc(d.entrega.dir)}</p>` : ""}
+    ${d.entrega.recoger && d.entrega.dir ? `<p class="hint ${entregaSel === "recoger" ? "" : "hidden"}" id="dirLocal" style="font-size:12px;margin:4px 0 0">📍 ${esc(d.entrega.dir)}</p>` : ""}`}
     <label class="fl" for="kN">Tu nombre</label><input class="in" id="kN" maxlength="40" value="${esc(cli.n || "")}" autocomplete="name">
-    <label class="fl" for="kT">Tu celular</label><input class="in" id="kT" type="tel" inputmode="tel" maxlength="20" value="${esc(cli.t || "")}" autocomplete="tel">
+    <label class="fl" for="kT">Tu celular${T.mesa ? " (opcional)" : ""}</label><input class="in" id="kT" type="tel" inputmode="tel" maxlength="20" value="${esc(cli.t || "")}" autocomplete="tel">
     <div id="boxDir" class="${entregaSel === "dom" ? "" : "hidden"}"><label class="fl" for="kD">Dirección</label><input class="in" id="kD" maxlength="100" value="${esc(cli.d || "")}" autocomplete="street-address" placeholder="Ej: Cra 80 #45-20, apto 301">
       <label class="fl" for="kB">Barrio</label><input class="in" id="kB" maxlength="50" value="${esc(cli.b || "")}"></div>
     ${pagos.length ? `<label class="fl">¿Cómo vas a pagar?</label><div class="chips">${pagos.map(x => `<button class="chip ${pagoSel === x ? "on" : ""}" data-pg="${esc(x)}">${x === "Efectivo" ? "💵 " : "💳 "}${esc(x)}</button>`).join("")}</div>` : ""}
-    <label class="fl" for="kNo">Nota (opcional)</label><input class="in" id="kNo" maxlength="140" placeholder="Ej: sin cebolla, timbre dañado">
-    <button class="btn wa wide" id="kEnviar" style="margin-top:14px;font-size:16px">📲 Enviar pedido por WhatsApp</button>
+    <label class="fl" for="kNo">Nota (opcional)</label><input class="in" id="kNo" maxlength="140" placeholder="${T.mesa ? "Ej: la gaseosa bien fría" : "Ej: sin cebolla, timbre dañado"}">
+    ${ab.abierto ? `<button class="btn wa wide" id="kEnviar" style="margin-top:14px;font-size:16px">📲 Enviar pedido por WhatsApp</button>`
+      : `<button class="btn wide" id="kEnviar" disabled style="margin-top:14px;background:#64748b">🔴 ${esc(ab.txt)}</button><p class="hint" style="text-align:center;font-size:12.5px;margin:6px 0 0">Tu pedido queda guardado: envíalo cuando abramos.</p>`}
     <button class="btn ghost wide" style="margin-top:8px" data-x>Seguir comprando</button>`, sh => {
     sh.querySelector("[data-x]").onclick = () => { closeSheet(); pintarTienda(); };
     sh.querySelectorAll("[data-en]").forEach(b => b.onclick = () => { entregaSel = b.dataset.en; sh.querySelectorAll("[data-en]").forEach(x => x.classList.toggle("on", x === b)); sh.querySelector("#boxDir").classList.toggle("hidden", entregaSel !== "dom"); const dl = sh.querySelector("#dirLocal"); if (dl) dl.classList.toggle("hidden", entregaSel !== "recoger"); pintarCarro(); });
     sh.querySelectorAll("[data-pg]").forEach(b => b.onclick = () => { pagoSel = b.dataset.pg; sh.querySelectorAll("[data-pg]").forEach(x => x.classList.toggle("on", x === b)); });
-    sh.querySelector("#kEnviar").onclick = enviarPedido;
+    if (ab.abierto) sh.querySelector("#kEnviar").onclick = enviarPedido;
     pintarCarro();
   }, () => pintarTienda());
 }
@@ -1060,8 +1259,8 @@ function pintarCarro() {
   const box = $("#cartList"); if (!box) return;
   const it = itemsCarro(), env = entregaSel === "dom" ? num(T.data.entrega.costo) : 0;
   if (!it.length) { closeSheet(); pintarTienda(); return; }
-  box.innerHTML = it.map(x => `<div class="mv"><div class="th sm2">${x.p.img ? `<img src="${esc(x.p.img)}" alt="">` : "🛍️"}</div><div class="tx"><b>${esc(x.p.n)}</b><small>${plata(x.p.p)} c/u</small></div>
-      <div class="qty sm"><button data-menos="${x.p.id}">−</button><span>${x.q}</span><button data-mas="${x.p.id}">＋</button></div></div>`).join("")
+  box.innerHTML = it.map(x => `<div class="mv"><div class="th sm2">${x.p.img ? `<img src="${esc(x.p.img)}" alt="">` : "🛍️"}</div><div class="tx"><b>${esc(x.p.n)}</b>${x.ops.length ? `<small class="opsl">${esc(opsTxt(x.ops))}</small>` : ""}<small>${plata(precioItem(x))} c/u</small></div>
+      <div class="qty sm"><button data-menos="${esc(x.k)}">−</button><span>${x.q}</span><button data-mas="${esc(x.k)}">＋</button></div></div>`).join("")
     + `${env ? `<div class="mv"><div class="tx"><b>🛵 Domicilio</b></div><div class="v">${plata(env)}</div></div>` : ""}<div class="tot"><span>Total</span><b>${plata(subtotal() + env)}</b></div>`;
   box.querySelectorAll("[data-mas]").forEach(b => b.onclick = () => sumar(b.dataset.mas, 1));
   box.querySelectorAll("[data-menos]").forEach(b => b.onclick = () => sumar(b.dataset.menos, -1));
@@ -1069,29 +1268,31 @@ function pintarCarro() {
 async function enviarPedido() {
   const v = s => ($(s) ? $(s).value.trim() : "");
   const nombre = v("#kN"), tel = v("#kT"), dir = v("#kD"), barrio = v("#kB"), nota = v("#kNo");
+  if (!estadoAbierto(T.data).abierto) { toast("🔴 En este momento no estamos recibiendo pedidos"); return; }
   if (!nombre) { toast("Escribe tu nombre"); $("#kN").focus(); return; }
-  if (!telWa(tel)) { toast("Escribe tu celular"); $("#kT").focus(); return; }
+  if (!T.mesa && !telWa(tel)) { toast("Escribe tu celular"); $("#kT").focus(); return; }
   if (entregaSel === "dom" && !dir) { toast("Escribe la dirección de entrega"); $("#kD").focus(); return; }
-  try { localStorage.setItem("dlcat_cliente", JSON.stringify({ n: nombre, t: tel, d: dir, b: barrio })); } catch (e) {}
+  try { localStorage.setItem("dlcat_cliente", JSON.stringify(Object.assign(datosCliente(), { n: nombre, t: tel || datosCliente().t || "" }, T.mesa ? {} : { d: dir, b: barrio }))); } catch (e) {}
   const it = itemsCarro(), env = entregaSel === "dom" ? num(T.data.entrega.costo) : 0, total = subtotal() + env;
-  const pedido = { cliente: nombre, tel, entrega: entregaSel === "dom" ? "domicilio" : "recoger", dir, barrio, pago: pagoSel, nota, envio: env, total,
-    items: it.map(x => ({ id: x.p.id, n: x.p.n, p: num(x.p.p), q: x.q })) };
+  const pedido = { cliente: nombre, tel, entrega: T.mesa ? "mesa" : entregaSel === "dom" ? "domicilio" : "recoger", mesa: T.mesa || 0, dir: T.mesa ? "" : dir, barrio: T.mesa ? "" : barrio, pago: pagoSel, nota, envio: env, total,
+    items: it.map(x => ({ id: x.p.id, n: x.p.n, p: precioItem(x), q: x.q, ops: opsTxt(x.ops) })) };
   const b = $("#kEnviar"); b.disabled = true; b.textContent = "Enviando…";
   // Se abre WhatsApp en el mismo toque (los celulares bloquean ventanas abiertas después de esperar)
   const w = window.open("", "_blank");
   let numero = null;
   try { const r = await rpc("catalogo_pedir", { p_id: T.id, p_data: pedido }); if (r && r.ok) numero = r.numero; } catch (e) {}
   const d = T.data, pg = d.pagos;
-  const lineas = it.map(x => `• ${x.q} x ${x.p.n} — ${plata(x.q * num(x.p.p))}`).join("\n");
+  const lineas = it.map(x => `• ${x.q} x ${x.p.n}${x.ops.length ? ` (${opsTxt(x.ops)})` : ""} — ${plata(x.q * precioItem(x))}`).join("\n");
   const pagoInfo = pagoSel === "Nequi" && pg.nequi ? ` (Nequi ${pg.nequi})` : pagoSel === "Bre-B" && pg.llave ? ` (llave ${pg.llave})` : "";
-  const msg = `Hola ${d.negocio} 👋 Vengo de tu catálogo. Quiero hacer este pedido:\n\n🧾 *Pedido${numero ? " #" + numero : ""}*\n${lineas}\n${env ? `\nSubtotal: ${plata(subtotal())}\n🛵 Domicilio: ${plata(env)}` : ""}\n*Total: ${plata(total)}*\n\n👤 ${nombre} · ${tel}\n${entregaSel === "dom" ? `🛵 Domicilio: ${dir}${barrio ? ", " + barrio : ""}` : "🏪 Paso a recogerlo"}${pagoSel ? `\n💳 Pago: ${pagoSel}${pagoInfo}` : ""}${nota ? `\n📝 ${nota}` : ""}`;
+  const entregaTxt = T.mesa ? `🍽️ *Mesa ${T.mesa}*` : entregaSel === "dom" ? `🛵 Domicilio: ${dir}${barrio ? ", " + barrio : ""}` : "🏪 Paso a recogerlo";
+  const msg = `Hola ${d.negocio} 👋 ${T.mesa ? `Estoy en la *mesa ${T.mesa}* y quiero pedir` : "Vengo de tu catálogo. Quiero hacer este pedido"}:\n\n🧾 *Pedido${numero ? " #" + numero : ""}*\n${lineas}\n${env ? `\nSubtotal: ${plata(subtotal())}\n🛵 Domicilio: ${plata(env)}` : ""}\n*Total: ${plata(total)}*\n\n👤 ${nombre}${tel ? " · " + tel : ""}\n${entregaTxt}${pagoSel ? `\n💳 Pago: ${pagoSel}${pagoInfo}` : ""}${nota ? `\n📝 ${nota}` : ""}`;
   const url = `https://wa.me/${telWa(d.wa)}?text=${encodeURIComponent(msg)}`;
   if (w) w.location.href = url; else location.href = url;
   T.carro = {}; guardarCarro(); closeSheet(); pintarTienda();
   openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Pedido listo!</h3>
-    <p class="hint" style="text-align:center">Se abrió WhatsApp con tu pedido${numero ? ` <b>#${numero}</b>` : ""}. <b>Toca enviar</b> en WhatsApp para que ${esc(d.negocio)} lo reciba.</p>
+    <p class="hint" style="text-align:center">Se abrió WhatsApp con tu pedido${numero ? ` <b>#${numero}</b>` : ""}. <b>Toca enviar</b> en WhatsApp para que ${esc(d.negocio)} lo reciba.${!T.mesa && d.entrega.tiempo ? `<br>⏱️ Tiempo aproximado: <b>${esc(d.entrega.tiempo)}</b>` : ""}</p>
     <a class="btn wa wide" href="${esc(url)}" target="_blank" rel="noopener">📲 Abrir WhatsApp otra vez</a>
-    <button class="btn ghost wide" style="margin-top:8px" data-x>Volver al catálogo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+    <button class="btn ghost wide" style="margin-top:8px" data-x>Volver al menú</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
 }
 
 // ================= PLANES Y CÓDIGOS PRO =================
@@ -1470,6 +1671,8 @@ const GUIAS = {
     { el: "#fab", t: "➕ Agregar producto", p: "Toma la foto con la cámara o elígela de la galería, pon el nombre y el precio. Si está en oferta, pon el precio de antes." },
     { el: "#tabPedidos", before: () => go("pedidos"), t: "📦 Pedidos", p: "Cada pedido te llega a <b>WhatsApp</b> y también queda aquí. Márcalo como <b>confirmado</b> y <b>entregado</b> para no perder ninguno." },
     { el: "#cEntrega", before: () => go("tienda"), t: "🛵 Entrega y pagos", p: "En <b>Mi tienda</b> pones si haces domicilio y cuánto cuesta, y si te pagan por <b>Nequi</b>, <b>Bre-B</b> o efectivo." },
+    { el: "#cHorario", t: "🕘 Horario", p: "Pon tu horario y el catálogo <b>abre y cierra solo</b>. Con <b>Cerrar ahora</b> pausas los pedidos cuando estés lleno." },
+    { el: "#cMesas", t: "🍽️ ¿Tienes restaurante?", p: "Imprime un <b>código QR por mesa</b>: el cliente lo escanea, pide desde la mesa y te llega con el número de la mesa. En cada producto puedes poner <b>opciones y adiciones</b>, como tamaño, término o extra queso." },
     { el: "#cRecup", t: "🔑 Tu clave", p: "Con tu enlace y esta clave entras a tu catálogo desde otro celular. Envíatela a tu WhatsApp para no perderla." },
     { el: "#planBar", t: "👑 Planes", p: `Con <b>Gratis</b> muestras hasta ${CFG.GRATIS.productos} productos. Con <b>PRO</b> subes hasta ${CFG.PRO_MAX}, quitas el anuncio de DL y pones avisos destacados, por un pago único de <b>${precioTxt()}</b>.`, fin: "Ver planes", finAct: () => { go("inicio"); abrirPlanes(); } }
   ]
