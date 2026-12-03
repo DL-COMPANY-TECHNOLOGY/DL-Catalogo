@@ -1,0 +1,1585 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>DL CATÁLOGO · Vende más por WhatsApp</title>
+<meta name="description" content="DL CATÁLOGO: crea el catálogo de tu negocio, compártelo con un enlace y recibe los pedidos organizados por WhatsApp. Una app de DL COMPANY -TECHNOLOGY-.">
+<meta name="theme-color" content="#9333ea">
+<link rel="manifest" href="manifest.json">
+<link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="apple-touch-icon.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="DL CATÁLOGO">
+<meta property="og:title" content="Catálogo · Haz tu pedido por WhatsApp">
+<meta property="og:description" content="Mira los productos, arma tu pedido y envíalo por WhatsApp en segundos.">
+<meta property="og:image" content="icon-512.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@500;700;800;900&display=swap" rel="stylesheet">
+<style>
+
+:root{--bg:#f7f5fb;--card:#ffffff;--ink:#0f2419;--mid:#4d6157;--low:#7b8d84;--line:#ebe4f3;--soft:#faf5ff;--green:#16a34a;--teal:#9333ea;--amber:#f59e0b;--red:#dc2626;--orange:#ea580c;--shadow:0 6px 20px rgba(15,36,25,.07);--in:#faf8fd}
+body.dark{--bg:#0d0a14;--card:#181224;--ink:#f5f0ff;--mid:#b3a6c9;--low:#7f7394;--line:#2a2140;--soft:#251a3a;--shadow:0 6px 20px rgba(0,0,0,.35);--in:#120d1c}
+*{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Nunito,system-ui,-apple-system,Segoe UI,Roboto,sans-serif;font-size:15px;line-height:1.45;padding-bottom:calc(78px + env(safe-area-inset-bottom));transition:background .25s}
+button,input,select{font:inherit;color:inherit}
+.hidden{display:none!important}
+/* Encabezado */
+header.top{position:sticky;top:0;z-index:30;background:linear-gradient(135deg,#9333ea,#db2777);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 14px 10px;box-shadow:0 4px 18px rgba(147,51,234,.25)}
+.topin{max-width:620px;margin:0 auto;display:flex;align-items:center;gap:10px}
+.topin img{width:38px;height:38px;border-radius:11px;background:#fff2}
+.brand{flex:1;min-width:0}
+.brand b{display:block;font-size:16px;font-weight:900;letter-spacing:.6px;line-height:1.1}
+.brand small{display:block;font-size:11.5px;opacity:.88;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hpill{border:1px solid rgba(255,255,255,.45);background:rgba(255,255,255,.14);color:#fff;border-radius:999px;padding:6px 10px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap}
+.hpill.ic{padding:6px 9px}
+.sync{font-size:10.5px;font-weight:800;background:rgba(255,255,255,.18);border-radius:999px;padding:2px 7px;margin-left:4px;vertical-align:middle}
+main{max-width:620px;margin:0 auto;padding:14px 14px 6px}
+/* Tarjetas */
+.card{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:14px;margin:0 0 12px;box-shadow:var(--shadow)}
+.card h3{margin:0 0 8px;font-size:16px;font-weight:900;display:flex;align-items:center;gap:6px}
+.card h3 .more{margin-left:auto;font-size:12px;color:var(--teal);font-weight:800;background:none;border:0;cursor:pointer;padding:0}
+body.dark .card h3 .more{color:#d8b4fe}
+.hello{margin:2px 2px 12px}
+.hello h2{margin:0;font-size:21px;font-weight:900}
+.hello p{margin:2px 0 0;color:var(--mid);font-size:13.5px}
+.kpis{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:12px}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:12px;box-shadow:var(--shadow);cursor:pointer;text-align:left}
+.kpi .n{font-size:26px;font-weight:900;line-height:1}
+.kpi .t{font-size:12.5px;color:var(--mid);font-weight:800;margin-top:4px}
+.kpi.r .n{color:var(--red)} .kpi.o .n{color:var(--orange)} .kpi.g .n{color:var(--green)} .kpi.b .n{color:var(--teal)}
+body.dark .kpi.b .n{color:#d8b4fe}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-bottom:12px}
+.qb{border:0;border-radius:16px;padding:12px 6px;background:var(--card);border:1px solid var(--line);box-shadow:var(--shadow);font-weight:800;font-size:12.5px;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:4px}
+.qb span{font-size:24px}
+/* Botones */
+.btn{border:0;border-radius:14px;padding:12px 14px;font-weight:900;font-size:14.5px;background:var(--teal);color:#fff;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-decoration:none}
+.btn:disabled{opacity:.55}
+.btn.wide{width:100%}
+.btn.sm{padding:8px 11px;font-size:13px;border-radius:11px}
+.btn.ghost{background:var(--in);color:var(--ink);border:1px solid var(--line)}
+.btn.teal{background:var(--teal)}
+.btn.gold{background:linear-gradient(135deg,#f59e0b,#ea580c)}
+.btn.wa{background:#22c55e}
+.btn.red{background:var(--red)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+/* Listas */
+.li{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
+.li:first-of-type{border-top:0}
+.li .em{width:42px;height:42px;border-radius:13px;background:var(--soft);display:grid;place-items:center;font-size:23px;flex:none}
+.li .tx{flex:1;min-width:0;cursor:pointer}
+.li .tx b{display:block;font-size:15px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.li .tx small{display:block;color:var(--mid);font-size:12.5px}
+.qty{display:flex;align-items:center;gap:4px;flex:none}
+.qty button{width:32px;height:32px;border-radius:10px;border:1px solid var(--line);background:var(--in);font-size:18px;font-weight:900;cursor:pointer;line-height:1}
+.qty .v{min-width:44px;text-align:center;font-weight:900;font-size:14px}
+.qty .v small{display:block;font-size:10.5px;color:var(--low);font-weight:800}
+.tag{display:inline-block;border-radius:999px;padding:1px 8px;font-size:11px;font-weight:900;margin-right:4px}
+.tag.r{background:#fee2e2;color:#b91c1c}.tag.o{background:#ffedd5;color:#c2410c}.tag.y{background:#fef3c7;color:#a16207}.tag.g{background:#dcfce7;color:#15803d}.tag.b{background:#ccfbf1;color:#0f766e}.tag.k{background:var(--in);color:var(--mid);border:1px solid var(--line)}
+.empty{text-align:center;color:var(--mid);padding:18px 8px}
+.empty .big{font-size:46px}
+.search{display:flex;gap:8px;margin-bottom:10px}
+.in{width:100%;border:1px solid var(--line);background:var(--in);border-radius:13px;padding:11px 12px;font-size:15px;outline:none}
+.in:focus{border-color:var(--teal)}
+.fl{display:block;font-size:12.5px;font-weight:900;color:var(--mid);margin:10px 2px 5px}
+.row{display:flex;gap:8px}
+.row>*{flex:1}
+.chips{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;margin-bottom:6px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:none;border:1px solid var(--line);background:var(--card);border-radius:999px;padding:7px 12px;font-size:13px;font-weight:800;cursor:pointer}
+.chip.on{background:var(--teal);border-color:var(--teal);color:#fff}
+.hint{color:var(--mid);font-size:13.5px;margin:4px 0 10px}
+.fab{position:fixed;right:max(16px,calc(50% - 294px));bottom:calc(88px + env(safe-area-inset-bottom));z-index:25;width:58px;height:58px;border-radius:20px;border:0;background:linear-gradient(135deg,#9333ea,#db2777);color:#fff;font-size:30px;font-weight:900;box-shadow:0 10px 24px rgba(147,51,234,.4);cursor:pointer}
+/* Mercado */
+.mk{display:flex;align-items:center;gap:10px;padding:10px 2px;border-top:1px solid var(--line)}
+.mk:first-of-type{border-top:0}
+.ck{width:30px;height:30px;border-radius:10px;border:2px solid var(--green);background:transparent;flex:none;cursor:pointer;font-size:17px;color:#fff;font-weight:900}
+.mk.ok .ck{background:var(--green)}
+.mk.ok .tx b{text-decoration:line-through;opacity:.6}
+.mk .tx{flex:1;min-width:0;cursor:pointer}
+.mk .tx b{display:block;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk .tx small{color:var(--mid);font-size:12.5px}
+.mk .pr{font-weight:900;font-size:13.5px;color:var(--teal);flex:none}
+body.dark .mk .pr{color:#d8b4fe}
+.tot{display:flex;justify-content:space-between;align-items:center;background:var(--soft);border-radius:14px;padding:10px 12px;margin:8px 0;font-weight:800;font-size:13.5px}
+.tot b{font-size:18px}
+.addrow{display:flex;gap:8px;margin-bottom:10px}
+/* Barra de planes */
+.planbar{display:flex;align-items:center;gap:10px;background:linear-gradient(135deg,#fff7ed,#fef3c7);border:1px solid #fde68a;border-radius:18px;padding:12px 14px;margin:6px 0 14px;color:#7c2d12}
+body.dark .planbar{background:linear-gradient(135deg,#2a1a07,#2b2008);border-color:#5b4310;color:#fde68a}
+.planbar div{flex:1}.planbar b{display:block;font-weight:900}.planbar span{font-size:12.5px;opacity:.85}
+.pend{background:#fef3c7;border:1px solid #fde68a;color:#92400e;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+.okbox{background:#dcfce7;border:1px solid #86efac;color:#166534;border-radius:12px;padding:10px 12px;font-size:13.5px;margin:8px 0}
+body.dark .pend{background:#2b2008;border-color:#5b4310;color:#fde68a}
+body.dark .okbox{background:#0f2a1f;border-color:#166534;color:#bbf7d0}
+/* Navegación inferior */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:30;background:var(--card);border-top:1px solid var(--line);padding:6px 6px calc(6px + env(safe-area-inset-bottom));box-shadow:0 -6px 18px rgba(0,0,0,.06)}
+nav.tabs .in2{max-width:620px;margin:0 auto;display:grid;grid-template-columns:repeat(5,1fr)}
+nav.tabs button{border:0;background:none;padding:5px 2px;border-radius:12px;font-size:11px;font-weight:800;color:var(--low);cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:1px;position:relative}
+nav.tabs button span{font-size:21px;filter:grayscale(.6);opacity:.75}
+nav.tabs button.on{color:var(--teal);background:var(--soft)}
+body.dark nav.tabs button.on{color:#d8b4fe}
+nav.tabs button.on span{filter:none;opacity:1}
+nav.tabs i{position:absolute;top:1px;right:calc(50% - 22px);background:var(--red);color:#fff;font-style:normal;font-size:10px;font-weight:900;border-radius:999px;padding:0 5px;min-width:16px;line-height:16px}
+/* Bienvenida */
+.welcome{text-align:center;padding:10px 4px}
+.welcome img{width:96px;height:96px;border-radius:26px;box-shadow:0 12px 30px rgba(147,51,234,.3);margin:8px auto 10px;display:block}
+.welcome h1{margin:0;font-size:25px;font-weight:900}
+.welcome .sub{color:var(--mid);margin:6px auto 16px;max-width:420px}
+.wsteps{display:grid;gap:8px;text-align:left;margin:0 0 16px}
+.wsteps div{display:flex;gap:10px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:10px 12px;font-size:13.5px;font-weight:700}
+.wsteps span{font-size:22px}
+/* Hoja inferior */
+.scrim{position:fixed;inset:0;background:rgba(3,10,7,.55);z-index:60;display:none;align-items:flex-end;justify-content:center}
+.scrim.on{display:flex}
+.sheet{background:var(--card);width:100%;max-width:560px;border-radius:24px 24px 0 0;padding:18px 16px calc(18px + env(safe-area-inset-bottom));max-height:92vh;overflow:auto;animation:up .22s ease}
+.sheet h3{margin:0 0 6px;font-size:19px;font-weight:900}
+@keyframes up{from{transform:translateY(40px);opacity:.4}to{transform:none;opacity:1}}
+.acts{display:flex;gap:8px;margin-top:14px}.acts>*{flex:1}
+.cgrid{display:grid;grid-template-columns:repeat(3,1fr);gap:7px;margin:8px 0}
+.cg{border:1px solid var(--line);background:var(--in);border-radius:13px;padding:8px 4px;font-size:12px;font-weight:800;cursor:pointer;display:flex;flex-direction:column;align-items:center;gap:2px;line-height:1.15;text-align:center}
+.cg span{font-size:24px}
+.cg.on{border-color:var(--green);background:var(--soft);box-shadow:inset 0 0 0 2px var(--green)}
+.plans{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.plan{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--in)}
+.plan.pro{border:2px solid var(--amber);background:linear-gradient(180deg,#fffbeb,var(--in))}
+body.dark .plan.pro{background:linear-gradient(180deg,#2a1d07,var(--in))}
+.plan h5{margin:0;font-size:15px;font-weight:900}
+.plan .pr{font-size:21px;font-weight:900;margin:4px 0 6px}
+.plan .pr small{display:block;font-size:11px;color:var(--mid);font-weight:800}
+.plan ul{margin:0;padding:0;list-style:none;font-size:12.5px}
+.plan li{padding:2px 0}
+.code{font-family:ui-monospace,Menlo,monospace;font-size:21px;font-weight:900;letter-spacing:2px;text-align:center;background:var(--soft);border:2px dashed var(--teal);border-radius:14px;padding:12px;margin:8px 0}
+.toast{position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%) translateY(20px);background:#0f172a;color:#fff;padding:10px 16px;border-radius:999px;font-weight:800;font-size:13.5px;opacity:0;pointer-events:none;transition:.25s;z-index:90;max-width:90vw;text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%)}
+.bar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin-top:6px}
+.bar i{display:block;height:100%;background:linear-gradient(90deg,#9333ea,#db2777)}
+/* Panel de administrador */
+.adm{position:fixed;inset:0;z-index:55;background:var(--bg);display:none;flex-direction:column}
+.adm.on{display:flex}
+.admhead{background:linear-gradient(135deg,#0b0d11,#1f2937);color:#fff;padding:calc(10px + env(safe-area-inset-top)) 0 4px}
+.admin2{max-width:620px;margin:0 auto;padding:0 14px;display:flex;align-items:center;gap:10px}
+.admin2 b{flex:1;font-size:16px;font-weight:900}
+.admhead .chip{background:rgba(255,255,255,.08);border-color:rgba(255,255,255,.2);color:#e2e8f0}
+.admhead .chip.on{background:#fbbf24;border-color:#fbbf24;color:#1f2937}
+.admbody{flex:1;overflow:auto;width:100%;max-width:620px;margin:0 auto;padding:14px 14px calc(30px + env(safe-area-inset-bottom))}
+/* Guía */
+.tour{position:fixed;inset:0;z-index:100;display:none}
+.tour.on{display:block}
+.tblock{position:absolute;inset:0}
+.tspot{position:absolute;border-radius:16px;box-shadow:0 0 0 9999px rgba(3,12,8,.74);border:2px solid #fbbf24;transition:all .3s;pointer-events:none}
+.tspot.none{width:0;height:0;left:50%;top:40%;border:0}
+.tvoz{position:absolute;right:12px;top:12px;border:0;background:#f3e8ff;border-radius:10px;width:34px;height:34px;font-size:16px;cursor:pointer}
+.tbar{height:3px;background:#e6efe9;border-radius:2px;margin-top:10px;overflow:hidden}.tbar i{display:block;height:100%;width:0;background:#9333ea}
+.ttip{position:absolute;left:12px;right:12px;max-width:420px;margin:0 auto;background:#fff;color:#0f2419;border-radius:20px;padding:16px 16px 14px;box-shadow:0 18px 40px rgba(0,0,0,.45);transition:top .3s}
+.ttip .tstep{font-size:11px;font-weight:900;color:#9333ea;letter-spacing:1px;text-transform:uppercase}
+.ttip h5{margin:4px 0 6px;font-size:18px;font-weight:900}
+.ttip .big{font-size:42px;text-align:center;margin:4px 0}
+.ttip p{margin:0;font-size:14.5px;line-height:1.5;color:#3d5148}
+.tacts{display:flex;align-items:center;gap:8px;margin-top:14px}
+.tskip{margin-right:auto;background:none;border:0;color:#7b8d84;font-weight:800;font-size:13px;cursor:pointer;padding:6px 0}
+.tb{border:0;border-radius:12px;padding:10px 14px;font-weight:900;background:#eff6ff;color:#9333ea;cursor:pointer}
+.tb.tn{background:#9333ea;color:#fff;margin-left:auto}
+.tdots{display:flex;justify-content:center;gap:5px;margin-top:10px}
+.tdots i{width:6px;height:6px;border-radius:50%;background:#d1e0d6}
+.tdots i.on{background:#9333ea;width:16px;border-radius:9px}
+/* Pie de página DL COMPANY */
+footer.dlf{background:#0b0d11!important;color:#cbd5e1!important;text-align:center!important;padding:34px 20px 30px!important;border-top:1px solid #1f2937!important;margin-top:28px!important;display:block!important}
+footer.dlf .dlf-logo{width:120px;height:120px;border-radius:18px;object-fit:cover;display:block;margin:0 auto 16px;box-shadow:0 10px 30px rgba(0,0,0,.6);border:1px solid #1f2937;cursor:pointer}
+footer.dlf .dlf-by{font-size:12px;letter-spacing:1.6px;text-transform:uppercase;color:#94a3b8;margin:0 0 10px;line-height:1.6}
+footer.dlf .dlf-by strong{color:#fff;font-weight:900;letter-spacing:1.2px;display:inline-block;white-space:nowrap}
+footer.dlf .dlf-tag{display:inline-block;margin:0 0 12px;padding:6px 12px;border-radius:999px;font-size:10.5px;font-weight:800;letter-spacing:1.2px;text-transform:uppercase;color:#fde68a;background:rgba(250,204,21,.08);border:1px solid rgba(250,204,21,.3)}
+footer.dlf .dlf-slogan{margin:4px auto 12px;max-width:520px;font-size:17px;font-weight:900;line-height:1.3;color:#fff;letter-spacing:-.2px}
+footer.dlf .dlf-slogan span{background:linear-gradient(90deg,#7dd3fc,#a78bfa);-webkit-background-clip:text;background-clip:text;color:transparent}
+footer.dlf .dlf-desc{font-size:12.5px;line-height:1.65;color:#94a3b8;max-width:620px;margin:0 auto 16px}
+footer.dlf .dlf-desc b{color:#e2e8f0}
+footer.dlf .dlf-btns{display:flex;justify-content:center;flex-wrap:wrap;gap:10px;margin:0 0 18px}
+footer.dlf .dlf-btns a,footer.dlf .dlf-btns button{display:inline-flex;align-items:center;gap:6px;padding:10px 16px;border-radius:999px;border:1.5px solid #38bdf8;background:rgba(56,189,248,.1);color:#38bdf8!important;font:inherit;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:none!important;line-height:1;cursor:pointer}
+footer.dlf .dlf-btns a.dlf-site{border-color:#a78bfa;color:#c4b5fd!important;background:rgba(167,139,250,.1)}
+footer.dlf .dlf-social{margin:0 0 18px}
+footer.dlf .dlf-social p,footer.dlf .dlf-apps p{margin:0 0 10px;font-size:10.5px;font-weight:800;letter-spacing:1.6px;text-transform:uppercase;color:#64748b}
+footer.dlf .dlf-social div{display:flex;justify-content:center;gap:12px}
+footer.dlf .dlf-social a{width:42px;height:42px;border-radius:50%;display:grid;place-items:center;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important}
+footer.dlf .dlf-social svg{width:19px;height:19px}
+footer.dlf .dlf-apps{max-width:620px;margin:0 auto 18px;padding:14px 12px;border-radius:16px;background:rgba(255,255,255,.03);border:1px solid #1f2937}
+footer.dlf .dlf-apps div{display:flex;justify-content:center;flex-wrap:wrap;gap:8px}
+footer.dlf .dlf-apps a{padding:7px 12px;border-radius:10px;background:#111827;border:1px solid #1f2937;color:#e2e8f0!important;font-size:11px;font-weight:800;letter-spacing:.6px;text-decoration:none!important}
+footer.dlf .dlf-legal{display:flex;justify-content:center;flex-wrap:wrap;gap:8px 18px;margin:0 0 16px}
+footer.dlf .dlf-legal a{color:#38bdf8!important;font-size:11px;font-weight:800;letter-spacing:1px;text-transform:uppercase;text-decoration:underline!important;text-underline-offset:3px}
+footer.dlf .dlf-copy{font-size:10.5px;letter-spacing:1.2px;text-transform:uppercase;color:#64748b;margin:0;line-height:1.6}
+
+/* ===== DL CATÁLOGO ===== */
+:root{--tc:#9333ea}
+.btn.ok{background:var(--green)}
+.li .em.av{font-size:17px;font-weight:900;color:var(--teal);background:var(--soft)}
+.mt{font-weight:900;font-size:15px;flex:none;text-align:right}
+.hero{background:linear-gradient(135deg,#9333ea,#db2777);color:#fff;border:0}
+.hero small{opacity:.92;font-weight:800;font-size:12.5px}
+.hero .n{font-size:32px;font-weight:900;line-height:1.1;margin:2px 0}
+.hero .lnk{font-size:15px;font-weight:900;margin:4px 0 10px;word-break:break-all;background:rgba(255,255,255,.16);border-radius:12px;padding:8px 10px}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:7px}
+.btn.ghost2{background:rgba(255,255,255,.2);color:#fff;border:1px solid rgba(255,255,255,.35)}
+.slugbox{display:flex;align-items:center;border:1.5px solid var(--line);border-radius:14px;background:var(--in);overflow:hidden}
+.slugbox span{padding:0 0 0 12px;color:var(--low);font-size:13px;font-weight:800;white-space:nowrap}
+.slugbox input{flex:1;min-width:0;border:0;background:transparent;padding:12px 12px 12px 2px;font:inherit;font-weight:900;color:var(--ink);outline:0}
+.li .th{width:54px;height:54px;border-radius:12px;overflow:hidden;flex:none;display:grid;place-items:center;background:var(--soft);font-size:24px;cursor:pointer}
+.th img{width:100%;height:100%;object-fit:cover}
+.th.sm2{width:40px;height:40px;border-radius:10px;font-size:18px}
+.mv .th{flex:none}
+.sw{width:46px;height:28px;border-radius:999px;border:0;background:#cbd5e1;position:relative;flex:none;cursor:pointer;transition:.2s}
+.sw i{position:absolute;top:3px;left:3px;width:22px;height:22px;border-radius:50%;background:#fff;transition:.2s;box-shadow:0 1px 3px rgba(0,0,0,.25)}
+.sw.on{background:var(--green)}.sw.on i{left:21px}
+.fotobox{border:2px dashed var(--line);border-radius:18px;aspect-ratio:4/3;display:grid;place-items:center;overflow:hidden;cursor:pointer;background:var(--in);text-align:center}
+.fotobox img{width:100%;height:100%;object-fit:cover}
+.fotobox span{font-size:40px;display:block}
+.fotobox b{display:block;font-size:14px}.fotobox small{color:var(--mid);font-size:12px}
+.logorow{display:flex;align-items:center;gap:12px;margin-bottom:4px}
+.logo{width:64px;height:64px;border-radius:50%;overflow:hidden;display:grid;place-items:center;background:var(--soft);font-size:28px;cursor:pointer;border:2px solid var(--line);flex:none}
+.logo img{width:100%;height:100%;object-fit:cover}
+.colores{display:flex;gap:8px;flex-wrap:wrap}
+.col{width:34px;height:34px;border-radius:50%;border:3px solid transparent;cursor:pointer;box-shadow:0 0 0 1px var(--line)}
+.col.on{border-color:var(--card);box-shadow:0 0 0 3px var(--ink)}
+.infobox{background:var(--in);border:1px solid var(--line);border-radius:14px;padding:10px 12px;margin:10px 0;font-size:13.5px;line-height:1.6}
+.paso.ok b{color:var(--mid);text-decoration:line-through}
+.paso{cursor:pointer}
+.spin{display:inline-block;animation:spin 1.2s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+/* ===== Modo tienda (cliente) ===== */
+body.tienda .top,body.tienda .dlf,body.tienda .tabs,body.tienda .planbar,body.tienda .fab,body.tienda #guiaBtn{display:none!important}
+body.tienda main{padding-top:0}
+.shead{text-align:center;padding:26px 16px 18px;margin:0 -14px 12px;background:linear-gradient(160deg,var(--tc),color-mix(in srgb,var(--tc) 55%,#000));color:#fff;border-radius:0 0 28px 28px}
+.slogo{width:86px;height:86px;border-radius:50%;margin:0 auto 10px;overflow:hidden;background:#fff;display:grid;place-items:center;font-size:40px;border:3px solid rgba(255,255,255,.7)}
+.slogo img{width:100%;height:100%;object-fit:cover}
+.shead h1{margin:0;font-size:24px;font-weight:900;line-height:1.15}
+.shead p{margin:6px 0 0;opacity:.92;font-size:14px}
+.sinfo{display:flex;flex-wrap:wrap;gap:6px;justify-content:center;margin-top:10px}
+.sinfo span{background:rgba(255,255,255,.18);border-radius:999px;padding:4px 10px;font-size:12px;font-weight:800}
+.saviso{background:#fef3c7;color:#92400e;border:1px solid #fcd34d;border-radius:14px;padding:10px 12px;font-weight:800;font-size:14px;margin-bottom:12px;text-align:center}
+body.dark .saviso{background:#3a2a07;color:#fcd34d;border-color:#7c5a10}
+.tienda .chip.on{background:var(--tc);border-color:var(--tc);color:#fff}
+.grid{display:grid;grid-template-columns:repeat(2,1fr);gap:10px}
+@media(min-width:620px){.grid{grid-template-columns:repeat(3,1fr)}}
+.pc{background:var(--card);border:1px solid var(--line);border-radius:18px;overflow:hidden;position:relative;cursor:pointer;display:flex;flex-direction:column}
+.pc.ag{opacity:.6}
+.pimg{aspect-ratio:1/1;background:var(--soft);display:grid;place-items:center;position:relative;overflow:hidden}
+.pimg img{width:100%;height:100%;object-fit:cover}
+.pimg span{font-size:42px}
+.pimg em{position:absolute;top:8px;left:8px;background:#111827;color:#fff;font-style:normal;font-size:11px;font-weight:900;border-radius:999px;padding:3px 9px}
+.pimg em.of{background:#e11d48}.pimg em.ds{background:#f59e0b}
+.pinfo{padding:8px 10px 44px;flex:1}
+.pinfo b{display:block;font-size:14px;font-weight:800;line-height:1.25;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.pinfo div{margin-top:4px}
+.pinfo s,.pprice s{color:var(--low);font-size:12px;margin-right:5px}
+.pinfo strong{font-size:16px;font-weight:900;color:var(--tc)}
+body.dark .pinfo strong{color:color-mix(in srgb,var(--tc) 60%,#fff)}
+.padd{position:absolute;right:8px;bottom:8px;width:36px;height:36px;border-radius:50%;border:0;background:var(--tc);color:#fff;font-size:22px;font-weight:900;cursor:pointer;box-shadow:0 4px 10px rgba(0,0,0,.18)}
+.qty{position:absolute;right:8px;bottom:8px;left:8px;display:flex;align-items:center;justify-content:space-between;background:var(--tc);color:#fff;border-radius:999px;padding:3px}
+.qty button{width:30px;height:30px;border-radius:50%;border:0;background:rgba(255,255,255,.22);color:#fff;font-size:18px;font-weight:900;cursor:pointer}
+.qty span{font-weight:900}
+.qty.sm{position:static;width:108px;flex:none}
+.cartbar{position:fixed;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:40;border:0;border-radius:18px;background:var(--tc);color:#fff;display:flex;align-items:center;gap:10px;padding:14px 16px;font:inherit;font-size:16px;cursor:pointer;box-shadow:0 10px 30px rgba(0,0,0,.25);max-width:620px;margin:0 auto}
+.cartbar b{flex:1;text-align:left;font-weight:900}
+.cartbar span:last-child{font-weight:900}
+.cb-n{background:#fff;color:var(--tc);border-radius:999px;min-width:26px;height:26px;display:grid;place-items:center;font-weight:900;font-size:14px;padding:0 6px}
+.dlbrand{display:flex;align-items:center;gap:10px;justify-content:center;margin:22px auto 0;padding:10px 14px;border:1px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);text-decoration:none;font-size:13px;max-width:360px}
+.dlbrand img{width:34px;height:34px;border-radius:10px}
+.dlbrand small{color:var(--teal);font-weight:900}
+.pbig{width:100%;max-height:340px;object-fit:cover;border-radius:18px;display:block}
+.pprice{margin:2px 0 8px}.pprice strong{font-size:22px;font-weight:900;color:var(--tc)}
+.qbig{display:flex;align-items:center;justify-content:center;gap:22px;margin:14px 0}
+.qbig button{width:46px;height:46px;border-radius:50%;border:1.5px solid var(--line);background:var(--in);font-size:24px;font-weight:900;color:var(--ink);cursor:pointer}
+.qbig span{font-size:24px;font-weight:900;min-width:30px;text-align:center}
+.btn.tc{background:var(--tc)}
+.mv{display:flex;align-items:center;gap:10px;padding:9px 2px;border-top:1px solid var(--line)}
+.mv:first-of-type{border-top:0}
+.mv .tx{flex:1;min-width:0}
+.mv .tx b{display:block;font-size:14px;font-weight:800;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mv .tx small{display:block;color:var(--mid);font-size:12px}
+.mv .v{font-weight:900;font-size:14px;flex:none}
+textarea.in{min-height:110px;resize:vertical;line-height:1.4;font-size:14px}
+
+</style>
+</head>
+<body>
+<header class="top">
+  <div class="topin">
+    <img src="icon-192.png" alt="" id="topLogo">
+    <div class="brand"><b>DL CATÁLOGO</b><small id="negTxt">Vende más por WhatsApp</small></div>
+    <button class="hpill" id="guiaBtn" type="button" aria-label="Ver la guía">🧭 Guía</button>
+    <button class="hpill ic hidden" id="admBtn" type="button" aria-label="Panel de administrador">🛠️</button>
+    <button class="hpill ic" id="temaBtn" type="button" aria-label="Cambiar tema">🌙</button>
+  </div>
+</header>
+
+<main id="main"><div id="view"></div>
+  <div class="planbar" id="planBar">
+    <div><b id="planBarT">Plan Gratis</b><span id="planBarS"></span></div>
+    <button class="btn gold sm" id="plansBtn" type="button">👑 Ver planes</button>
+  </div>
+</main>
+
+<footer class="dlf">
+  <img class="dlf-logo" id="dlfLogo" src="dl-company.png" alt="DL COMPANY -TECHNOLOGY-" onerror="this.style.display='none'">
+  <p class="dlf-by">Desarrollado y administrado por <strong>DL COMPANY -TECHNOLOGY-</strong></p>
+  <p class="dlf-slogan">Transformamos problemas reales en <span>soluciones tecnológicas.</span></p>
+  <span class="dlf-tag">🇨🇴 Empresa colombiana</span>
+  <p class="dlf-desc"><b>DL COMPANY -TECHNOLOGY-</b> nació de un problema real de inventario en una bodega mayorista y hoy crea aplicaciones que resuelven el día a día de negocios y familias. Nuestra visión es llevar tecnología útil, sencilla y a buen precio a cada hogar y empresa de Colombia y Latinoamérica.</p>
+  <p class="dlf-desc"><b>DL CATÁLOGO</b> convierte tu negocio en una tienda en línea sin pagar página web: subes tus <b>productos con foto y precio</b>, compartes <b>un solo enlace</b> en tus estados, grupos e Instagram, y tus clientes arman su pedido solos. El pedido te llega a <b>WhatsApp organizado</b>, con el total, la dirección y cómo te van a pagar. Más ventas, menos mensajes de "¿precio?".</p>
+  <div class="dlf-btns">
+    <a href="https://wa.me/573218641539?text=Hola%20DL%20Company%20%F0%9F%91%8B%20Vengo%20de%20la%20app%20DL%20CAT%C3%81LOGO.%20Necesito%20ayuda%20con%20DL%20CAT%C3%81LOGO" target="_blank" rel="noopener">💬 Soporte por WhatsApp</a>
+    <button type="button" id="fPlans">👑 Planes y precios</button>
+    <button type="button" id="fInstall" class="hidden">📲 Descargar app</button>
+    <a class="dlf-site" href="https://dl-company-technology.github.io/" target="_blank" rel="noopener">🌐 Conoce DL COMPANY</a>
+  </div>
+  <div class="dlf-social"><p>Síguenos</p><div><a href="https://www.facebook.com/share/1FSyze18PN/" target="_blank" rel="noopener" aria-label="Facebook de DL COMPANY" title="Facebook"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.7V4.4c-.3 0-1.3-.1-2.5-.1-2.5 0-4.1 1.5-4.1 4.2v2.3H7.5V14h2.7v8h3.3z"/></svg></a><a href="https://www.instagram.com/dlcompanytechnology" target="_blank" rel="noopener" aria-label="Instagram de DL COMPANY" title="Instagram"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M12 2.2c3.2 0 3.6 0 4.8.1 3.2.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.8.1s-3.6 0-4.8-.1c-3.3-.1-4.8-1.7-4.9-4.9C2.2 15.6 2.2 15.2 2.2 12s0-3.6.1-4.8C2.4 3.9 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2zm0 4.7a5.1 5.1 0 100 10.2 5.1 5.1 0 000-10.2zm0 8.4a3.3 3.3 0 110-6.6 3.3 3.3 0 010 6.6zm5.3-9.8a1.2 1.2 0 100 2.4 1.2 1.2 0 000-2.4z"/></svg></a><a href="https://www.tiktok.com/@dlcompanytechnology" target="_blank" rel="noopener" aria-label="TikTok de DL COMPANY" title="TikTok"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 2h-3.3v13.2a2.9 2.9 0 11-2.9-2.9c.3 0 .6 0 .8.1V9a6.2 6.2 0 105.4 6.2V8.5a7.6 7.6 0 004.4 1.4V6.6a4.4 4.4 0 01-4.4-4.6z"/></svg></a></div></div>
+  <div class="dlf-apps"><p>Más apps de DL COMPANY</p><div><a href="https://dl-company-technology.github.io/DL-fiados/" target="_blank" rel="noopener">DL FIADOS</a><a href="https://dl-company-technology.github.io/dl-finanzas/" target="_blank" rel="noopener">DL FINANZAS</a><a href="https://dl-company-technology.github.io/dl-cuadra-pro/" target="_blank" rel="noopener">DL CUADRA PRO</a><a href="https://dl-company-technology.github.io/dl-stock-pro/" target="_blank" rel="noopener">DL STOCK PRO</a><a href="https://dl-company-technology.github.io/dl-comanda-pro/" target="_blank" rel="noopener">DL COMANDA PRO</a><a href="https://dl-company-technology.github.io/DL---Despensa/" target="_blank" rel="noopener">DL DESPENSA</a></div></div>
+  <div class="dlf-legal"><a href="legal.html#terminos" target="_blank" rel="noopener">Términos y condiciones</a><a href="legal.html#privacidad" target="_blank" rel="noopener">Política de privacidad</a><a href="legal.html#reembolsos" target="_blank" rel="noopener">Política de reembolsos</a></div>
+  <p class="dlf-copy">DL CATÁLOGO v1.0 · Vende más por WhatsApp © <span id="year">2026</span></p>
+</footer>
+
+<nav class="tabs" id="tabs"><div class="in2">
+  <button type="button" data-tab="inicio" id="tabInicio"><span>🏠</span>Inicio</button>
+  <button type="button" data-tab="productos" id="tabProductos"><span>📸</span>Productos</button>
+  <button type="button" data-tab="pedidos" id="tabPedidos"><span>📦</span>Pedidos<i id="bPed" class="hidden"></i></button>
+  <button type="button" data-tab="tienda" id="tabTienda"><span>🏪</span>Mi tienda</button>
+</div></nav>
+<button class="fab hidden" id="fab" type="button" aria-label="Agregar producto">＋</button>
+<button class="cartbar hidden" id="cartBar" type="button"></button>
+
+<div class="scrim" id="scrim"><div class="sheet" id="sheet" role="dialog" aria-modal="true"></div></div>
+<div class="toast" id="toast"></div>
+<section class="adm" id="adm" aria-label="Panel de administrador">
+  <div class="admhead"><div class="admin2"><button class="hpill" id="admClose" type="button" aria-label="Cerrar panel">✕</button><b>🛠️ Panel DL COMPANY</b><button class="hpill hidden" id="admSalir" type="button">Salir</button></div>
+  <div class="chips" id="admTabs" style="max-width:620px;margin:8px auto 0;padding:0 14px 6px"><button class="chip" data-av="resumen">📊 Resumen</button><button class="chip" data-av="codigos">🎟️ Códigos</button><button class="chip" data-av="tiendas">🏪 Tiendas</button><button class="chip" data-av="visitas">📈 Visitas</button></div></div>
+  <div class="admbody" id="admBody"></div>
+</section>
+<div class="tour" id="tour"><div class="tblock"></div><div class="tspot"></div><div class="ttip" role="dialog" aria-live="polite"></div></div>
+
+<script>
+"use strict";
+const CFG = {
+  SUPABASE_URL: "https://bezuvyjchyyloatnwrad.supabase.co",
+  SUPABASE_KEY: "sb_publishable_r0uZjerEFfWNXmS31rk8Og_96zh-Ub7",
+  WHATSAPP: "573218641539",
+  PRECIO_PRO: 20000,     // Colombia (pesos, pago único)
+  PRECIO_USD: 7,         // Resto de Latinoamérica (dólares, pago único)
+  // Enlace de pago de Dodo Payments para "DL CATÁLOGO PRO". Si está vacío, el botón abre WhatsApp.
+  DODO_LINK: "",
+  GRATIS: { productos: 15 },
+  PRO_MAX: 400,
+  MAX_CEL: 3
+};
+const MODO_TIENDA = (() => { try { return (new URLSearchParams(location.search).get("t") || "").toLowerCase().replace(/[^a-z0-9-]/g, ""); } catch (e) { return ""; } })();
+const APP = "DL CATÁLOGO";
+const URL_PUBLICA = "https://dl-company-technology.github.io/DL-Catalogo/";
+const $ = s => document.querySelector(s);
+const esc = s => String(s == null ? "" : s).replace(/[&<>"']/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
+const uid = () => Math.random().toString(36).slice(2, 9) + Date.now().toString(36).slice(-4);
+const keyDe = d => d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0");
+const hoy = () => keyDe(new Date());
+const masDias = n => { const d = new Date(); d.setHours(12, 0, 0, 0); d.setDate(d.getDate() + n); return keyDe(d); };
+const fmt = n => Number(n || 0).toLocaleString("es-CO");
+const plata = n => (n < 0 ? "-$" : "$") + fmt(Math.round(Math.abs(n || 0)));
+const num = v => { const n = parseFloat(String(v == null ? "" : v).replace(/[$\s.]/g, "").replace(",", ".")); return isFinite(n) ? n : 0; };
+const norm = s => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").trim();
+const EN_CO = (() => { try { const tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ""; return tz === "America/Bogota" || /-CO$/i.test(navigator.language || ""); } catch (e) { return true; } })();
+const precioTxt = () => EN_CO ? `$${fmt(CFG.PRECIO_PRO)} COP` : `US$${CFG.PRECIO_USD}`;
+const PAISES = [
+  ["", [["🇨🇴", "Colombia"], ["🇺🇸", "Estados Unidos"]]],
+  ["Centroamérica", [["🇬🇹", "Guatemala"], ["🇧🇿", "Belice"], ["🇸🇻", "El Salvador"], ["🇭🇳", "Honduras"], ["🇳🇮", "Nicaragua"], ["🇨🇷", "Costa Rica"], ["🇵🇦", "Panamá"]]],
+  ["Norteamérica y Caribe", [["🇲🇽", "México"], ["🇩🇴", "República Dominicana"], ["🇵🇷", "Puerto Rico"]]],
+  ["Suramérica", [["🇻🇪", "Venezuela"], ["🇪🇨", "Ecuador"], ["🇵🇪", "Perú"], ["🇧🇴", "Bolivia"], ["🇨🇱", "Chile"], ["🇦🇷", "Argentina"], ["🇵🇾", "Paraguay"], ["🇺🇾", "Uruguay"]]],
+  ["Otro", [["🌎", "Otro país"]]]
+];
+function paisGuardado() { try { return localStorage.getItem("dlcat_pais") || (EN_CO ? "Colombia" : "Otro país"); } catch (e) { return EN_CO ? "Colombia" : "Otro país"; } }
+function toast(msg) { const t = $("#toast"); t.textContent = msg; t.classList.add("on"); clearTimeout(toast._t); toast._t = setTimeout(() => t.classList.remove("on"), 2600); }
+function vibrar(ms) { try { navigator.vibrate && navigator.vibrate(ms); } catch (e) {} }
+function waLink(msg) { return `https://wa.me/${CFG.WHATSAPP}?text=${encodeURIComponent(msg)}`; }
+// Celular del cliente → formato de WhatsApp (Colombia por defecto)
+function telWa(t) { let d = String(t || "").replace(/\D/g, ""); if (/^3\d{9}$/.test(d)) d = "57" + d; return d.length >= 8 ? d : ""; }
+const fechaC = ts => new Date(ts).toLocaleDateString("es-CO", { day: "numeric", month: "short" });
+const fechaK = k => new Date(k + "T12:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+const fechaL = k => new Date(k + "T12:00").toLocaleDateString("es-CO", { day: "numeric", month: "long" });
+function diasPara(f) { if (!f) return null; const a = new Date(f + "T12:00"), b = new Date(hoy() + "T12:00"); return Math.round((a - b) / 864e5); }
+
+// ================= ESTADO DEL DUEÑO (en este celular; el catálogo vive en la nube) =================
+const KEY = "dlcatalogo_v1";
+let S = null;
+function datosVacios() {
+  return { negocio: "", wa: "", desc: "", logo: "", color: "#9333ea", cats: [], productos: [],
+    entrega: { dom: true, costo: 0, zonas: "", recoger: false, dir: "" },
+    pagos: { nequi: "", llave: "", efectivo: true, otro: "" }, horario: "", aviso: "" };
+}
+function nuevoEstado() {
+  return { v: 1, device: "dc-" + uid() + uid(), tienda: null, data: datosVacios(), pro: null, srvPro: false,
+    pend: false, stats: null, pedidos: [], ultPedido: 0, vistos: 0, ajustes: { tema: "" } };
+}
+function cargar() {
+  try { S = JSON.parse(localStorage.getItem(KEY)); } catch (e) { S = null; }
+  const base = nuevoEstado();
+  if (!S || typeof S !== "object") S = base;
+  for (const k in base) if (S[k] === undefined) S[k] = base[k];
+  S.data = Object.assign(datosVacios(), S.data || {});
+  S.data.entrega = Object.assign(datosVacios().entrega, S.data.entrega || {});
+  S.data.pagos = Object.assign(datosVacios().pagos, S.data.pagos || {});
+  S.ajustes = Object.assign(base.ajustes, S.ajustes || {});
+}
+function guardarLocal() { try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) { toast("⚠️ No se pudo guardar en este celular"); } }
+// Cada cambio del catálogo se publica solo en la nube (con un pequeño retraso para juntar cambios)
+let pubT = null;
+function guardar() { S.pend = true; guardarLocal(); clearTimeout(pubT); pubT = setTimeout(publicar, 1200); }
+const esPro = () => !!S.pro || !!S.srvPro;
+const PR = () => S.data.productos || [];
+const prod = id => PR().find(p => p.id === id);
+const enlace = id => URL_PUBLICA + "?t=" + (id || (S.tienda && S.tienda.id) || "");
+const limiteProd = () => esPro() ? CFG.PRO_MAX : CFG.GRATIS.productos;
+
+async function rpc(fn, args) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify(args) });
+  const t = await r.text(); let j = null; try { j = JSON.parse(t); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  return j;
+}
+let publicando = false;
+async function publicar() {
+  if (!S.tienda || publicando) return false;
+  if (!navigator.onLine) { pintarSync(); return false; }
+  publicando = true; pintarSync();
+  try {
+    const r = await rpc("catalogo_guardar", { p_id: S.tienda.id, p_clave: S.tienda.clave, p_data: S.data, p_pro: S.pro ? S.pro.codigo : null });
+    if (r && r.ok) { S.pend = false; S.srvPro = !!r.pro; S.pubTs = Date.now(); guardarLocal(); return true; }
+    if (r && r.msg === "clave") toast("⚠️ Este celular ya no tiene acceso a la tienda. Recupérala con tu clave.");
+    return false;
+  } catch (e) { return false; } finally { publicando = false; pintarSync(); }
+}
+function pintarSync() {
+  const el = $("#syncTxt"); if (!el) return;
+  el.innerHTML = publicando ? "⏳ Publicando cambios…" : S.pend ? (navigator.onLine ? "⏳ Cambios por publicar" : "📶 Sin internet: tus cambios se publican al volver la conexión") : "✅ Tu catálogo está publicado y al día";
+}
+addEventListener("online", () => { if (S && S.pend) publicar(); });
+
+// ================= HOJAS (ventanas) =================
+let sheetClose = null;
+function openSheet(html, onMount, onClose) {
+  $("#sheet").innerHTML = html; $("#scrim").classList.add("on"); sheetClose = onClose || null; $("#sheet").scrollTop = 0;
+  if (onMount) onMount($("#sheet"));
+}
+function closeSheet() { $("#scrim").classList.remove("on"); const f = sheetClose; sheetClose = null; if (f) f(); }
+$("#scrim").addEventListener("click", e => { if (e.target.id === "scrim") closeSheet(); });
+function confirmar(titulo, msg, si, clase) {
+  return new Promise(res => {
+    openSheet(`<h3>${titulo}</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Cancelar</button><button class="btn ${clase || ""}" data-y>${si || "Sí"}</button></div>`,
+      sh => { sh.querySelector("[data-n]").onclick = () => closeSheet(); sh.querySelector("[data-y]").onclick = () => { sheetClose = null; closeSheet(); res(true); }; },
+      () => res(false));
+  });
+}
+function avisar(titulo, msg) {
+  return new Promise(res => openSheet(`<h3>${titulo}</h3><p class="hint">${msg}</p><button class="btn wide" data-y>Entendido</button>`,
+    sh => sh.querySelector("[data-y]").onclick = () => closeSheet(), () => res()));
+}
+async function copiar(txt, ok) { try { await navigator.clipboard.writeText(txt); toast(ok || "📋 Copiado"); } catch (e) { toast(txt); } }
+const hace = ts => { if (!ts) return "—"; const m = Math.round((Date.now() - new Date(ts)) / 6e4); return m < 1 ? "ahora" : m < 60 ? `hace ${m} min` : m < 1440 ? `hace ${Math.round(m / 60)} h` : `hace ${Math.round(m / 1440)} día${Math.round(m / 1440) === 1 ? "" : "s"}`; };
+const slugDe = s => norm(s).replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "").slice(0, 40);
+
+// ================= FOTOS =================
+// Se achican en el celular (máx. 900 px, WebP) y se suben con un enlace firmado.
+async function achicarFoto(file, max) {
+  const img = await new Promise((ok, mal) => { const i = new Image(); i.onload = () => ok(i); i.onerror = mal; i.src = URL.createObjectURL(file); });
+  const k = Math.min(1, (max || 900) / Math.max(img.width, img.height));
+  const c = document.createElement("canvas"); c.width = Math.round(img.width * k); c.height = Math.round(img.height * k);
+  const x = c.getContext("2d"); x.fillStyle = "#fff"; x.fillRect(0, 0, c.width, c.height); x.drawImage(img, 0, 0, c.width, c.height);
+  URL.revokeObjectURL(img.src);
+  let b = await new Promise(ok => c.toBlob(ok, "image/webp", 0.8));
+  if (!b || b.type !== "image/webp") b = await new Promise(ok => c.toBlob(ok, "image/jpeg", 0.82));
+  return b;
+}
+async function subirFoto(file, max) {
+  if (!S.tienda) throw new Error("Primero crea tu tienda");
+  if (!navigator.onLine) throw new Error("Necesitas internet para subir fotos");
+  const blob = await achicarFoto(file, max);
+  const nombre = (uid() + uid()).replace(/[^a-z0-9]/g, "").slice(0, 20) + (blob.type === "image/webp" ? ".webp" : ".jpg");
+  const r = await fetch(`${CFG.SUPABASE_URL}/functions/v1/catalogo-fotos`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify({ id: S.tienda.id, clave: S.tienda.clave, foto: nombre }) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok || !j.ok) throw new Error(j.msg || "No se pudo subir la foto");
+  const fd = new FormData(); fd.append("cacheControl", "31536000"); fd.append("", blob, nombre);
+  const u = await fetch(j.url, { method: "PUT", headers: { "x-upsert": "true", apikey: CFG.SUPABASE_KEY }, body: fd });
+  if (!u.ok) throw new Error("No se pudo subir la foto (" + u.status + ")");
+  return j.publica;
+}
+function borrarFotos(urls) {
+  const fotos = urls.filter(Boolean).map(u => String(u).split("/").pop()).filter(f => /^[a-z0-9]{6,24}\.(webp|jpg)$/.test(f));
+  if (!fotos.length || !S.tienda) return;
+  fetch(`${CFG.SUPABASE_URL}/functions/v1/catalogo-fotos`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify({ id: S.tienda.id, clave: S.tienda.clave, accion: "borrar", fotos }) }).catch(() => {});
+}
+function elegirFoto(cb) {
+  const i = document.createElement("input"); i.type = "file"; i.accept = "image/*";
+  i.onchange = () => { if (i.files[0]) cb(i.files[0]); };
+  i.click();
+}
+
+// ================= RENDER (dueño) =================
+let tab = "inicio", filtroCat = "", busca = "", filtroPed = "nuevo";
+function go(t) { tab = t; render(); scrollTo({ top: 0, behavior: "smooth" }); }
+document.querySelectorAll("#tabs [data-tab]").forEach(b => b.onclick = () => go(b.dataset.tab));
+function render() {
+  if (MODO_TIENDA) return;
+  aplicarTema();
+  const listo = !!S.tienda;
+  $("#tabs").classList.toggle("hidden", !listo);
+  $("#planBar").classList.toggle("hidden", !listo);
+  $("#fab").classList.toggle("hidden", !listo || tab !== "productos");
+  $("#negTxt").textContent = listo ? (S.data.negocio || "Mi tienda") : "Vende más por WhatsApp";
+  if (!listo) { $("#view").innerHTML = vistaBienvenida(); montarBienvenida(); return; }
+  document.querySelectorAll("#tabs [data-tab]").forEach(b => b.classList.toggle("on", b.dataset.tab === tab));
+  const nn = S.pedidos.filter(p => p.estado === "nuevo").length;
+  $("#bPed").textContent = nn; $("#bPed").classList.toggle("hidden", !nn);
+  const dueno = !!(S.pro && S.pro.dueno);
+  $("#planBarT").textContent = dueno ? "👑 Plan ilimitado · DL COMPANY" : esPro() ? "👑 Plan PRO" : "Plan Gratis";
+  $("#planBarS").textContent = dueno ? "Cuenta del dueño: todo ilimitado, sin costo" : esPro() ? "Productos ilimitados y catálogo sin publicidad" : `${PR().length} de ${CFG.GRATIS.productos} productos`;
+  $("#plansBtn").textContent = esPro() ? "Ver mi plan" : "👑 Ver planes";
+  const v = { inicio: vistaInicio, productos: vistaProductos, pedidos: vistaPedidos, tienda: vistaTienda }[tab] || vistaInicio;
+  $("#view").innerHTML = v();
+  montar(); pintarSync();
+}
+
+// ---------- Bienvenida ----------
+let slugManual = false, slugT = null;
+function vistaBienvenida() {
+  return `<div class="welcome">
+    <img src="icon-512.png" alt="DL CATÁLOGO">
+    <h1>Bienvenido a DL CATÁLOGO</h1>
+    <p class="sub">Tu tienda en un enlace: tus clientes ven tus productos y te piden por WhatsApp.</p>
+    <div class="wsteps">
+      <div><span>📸</span>Sube tus productos con foto y precio en segundos</div>
+      <div><span>🔗</span>Comparte tu enlace en estados, grupos e Instagram</div>
+      <div><span>🛒</span>Tus clientes arman el pedido solos</div>
+      <div><span>📲</span>Te llega a WhatsApp organizado, con total y dirección</div>
+    </div>
+    <div class="card" style="text-align:left">
+      <label class="fl" for="wNegocio">🏪 Nombre de tu negocio</label>
+      <input class="in" id="wNegocio" maxlength="40" placeholder="Ej: Dulces de la Abuela">
+      <label class="fl" for="wWa">📱 Tu WhatsApp (ahí te llegan los pedidos)</label>
+      <input class="in" id="wWa" type="tel" inputmode="tel" maxlength="20" placeholder="Ej: 300 123 4567">
+      <label class="fl" for="wSlug">🔗 Tu enlace</label>
+      <div class="slugbox" id="wSlugBox"><span>…/DL-Catalogo/?t=</span><input id="wSlug" maxlength="40" placeholder="dulces-de-la-abuela" autocapitalize="off" autocomplete="off" spellcheck="false"></div>
+      <small class="hint" id="wSlugMsg" style="display:block;margin-top:5px;font-size:12px">Se arma solo con el nombre de tu negocio.</small>
+      <button class="btn wide" id="wCrear" style="margin-top:12px">🛍️ Crear mi catálogo gratis</button>
+      <button class="btn ghost wide" id="wRecuperar" style="margin-top:8px">🔑 Ya tengo catálogo: entrar con mi clave</button>
+      <p class="hint" style="margin:10px 0 0;font-size:12.5px">Sin crear cuenta ni dar tu correo. Gratis hasta ${CFG.GRATIS.productos} productos.</p>
+    </div>
+  </div>`;
+}
+function montarBienvenida() {
+  const n = $("#wNegocio"), s = $("#wSlug"), msg = $("#wSlugMsg");
+  const revisar = () => {
+    clearTimeout(slugT); const v = slugDe(s.value);
+    if (v.length < 3) { msg.innerHTML = "Mínimo 3 letras o números."; msg.style.color = "var(--mid)"; return; }
+    msg.textContent = "Revisando…"; msg.style.color = "var(--mid)";
+    slugT = setTimeout(async () => {
+      try { const ok = await rpc("catalogo_libre", { p_id: v }); if (slugDe($("#wSlug").value) !== v) return; msg.innerHTML = ok ? `✅ Disponible: <b>${esc(enlace(v).replace("https://", ""))}</b>` : "❌ Ese enlace ya está en uso. Prueba con otro."; msg.style.color = ok ? "var(--green)" : "var(--red)"; }
+      catch (e) { msg.textContent = "📶 Sin internet para revisar el enlace."; }
+    }, 450);
+  };
+  n.oninput = () => { if (!slugManual) { s.value = slugDe(n.value); revisar(); } };
+  s.oninput = () => { slugManual = true; const p = s.selectionStart; s.value = s.value.toLowerCase().replace(/[^a-z0-9-]/g, "-").replace(/-{2,}/g, "-"); try { s.setSelectionRange(p, p); } catch (e) {} revisar(); };
+  $("#wCrear").onclick = crearTienda;
+  $("#wRecuperar").onclick = () => { if (TOUR) endTour(); recuperarTienda(); };
+}
+async function crearTienda() {
+  const neg = $("#wNegocio").value.trim(), wa = telWa($("#wWa").value), id = slugDe($("#wSlug").value || neg);
+  if (!neg) { toast("Escribe el nombre de tu negocio"); $("#wNegocio").focus(); return; }
+  if (!wa) { toast("Escribe tu número de WhatsApp"); $("#wWa").focus(); return; }
+  if (id.length < 3) { toast("Elige tu enlace (mínimo 3 letras)"); $("#wSlug").focus(); return; }
+  if (!navigator.onLine) { toast("📶 Necesitas internet para crear tu catálogo"); return; }
+  const b = $("#wCrear"); b.disabled = true; b.textContent = "Creando…";
+  const data = Object.assign(datosVacios(), { negocio: neg, wa });
+  try {
+    const r = await rpc("catalogo_crear", { p_id: id, p_data: data, p_dispositivo: S.device });
+    if (!r || !r.ok) { toast("❌ " + ((r && r.msg) || "No se pudo crear")); b.disabled = false; b.textContent = "🛍️ Crear mi catálogo gratis"; return; }
+    S.tienda = { id: r.id, clave: r.clave }; S.data = data; S.pend = false; guardarLocal();
+    visita("cuenta"); if (TOUR) endTour();
+    tab = "inicio"; render();
+    if (S.pro) publicar();
+    openSheet(`<div style="text-align:center;font-size:54px">🎉</div><h3 style="text-align:center">¡Tu catálogo ya existe!</h3>
+      <p class="hint" style="text-align:center">Este es tu enlace:<br><b>${esc(enlace().replace("https://", ""))}</b></p>
+      <div class="pend">🔑 <b>Guarda tu clave:</b> <span style="font-family:ui-monospace,Menlo,monospace;font-size:16px;font-weight:900;letter-spacing:1px">${esc(r.clave)}</span><br>La necesitas para entrar a tu catálogo desde otro celular. También la ves en <b>Mi tienda</b>.</div>
+      <button class="btn wa wide" data-yo>📲 Enviarme la clave a mi WhatsApp</button>
+      <button class="btn wide" style="margin-top:8px" data-x>Agregar mis productos</button>`, sh => {
+      sh.querySelector("[data-yo]").onclick = () => window.open(`https://wa.me/${S.data.wa}?text=${encodeURIComponent(msgClave())}`, "_blank", "noopener");
+      sh.querySelector("[data-x]").onclick = () => { closeSheet(); setTimeout(() => { if (!tourVisto("app")) startTour("app"); }, 300); };
+    }, () => setTimeout(() => { if (!tourVisto("app") && !TOUR) startTour("app"); }, 300));
+  } catch (e) { toast("⚠️ Sin conexión. Intenta de nuevo."); b.disabled = false; b.textContent = "🛍️ Crear mi catálogo gratis"; }
+}
+const msgClave = () => `🔑 *Mi catálogo DL CATÁLOGO*\n\n🏪 ${S.data.negocio}\n🔗 Enlace: ${enlace()}\n🔑 Clave: *${S.tienda.clave}*\n\nPara entrar desde otro celular: abre ${URL_PUBLICA} → "Ya tengo catálogo" → escribe el enlace y la clave.`;
+function recuperarTienda() {
+  openSheet(`<h3>🔑 Entrar a mi catálogo</h3><p class="hint">Escribe tu enlace (o solo el final, ej: <b>dulces-de-la-abuela</b>) y tu clave.</p>
+    <label class="fl" for="rId">Enlace</label><input class="in" id="rId" autocapitalize="off" placeholder="dulces-de-la-abuela">
+    <label class="fl" for="rCl">Clave</label><input class="in" id="rCl" autocapitalize="off" autocomplete="off" placeholder="Tu clave de 16 letras">
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Entrar</button></div>
+    <p class="hint" style="font-size:12px;margin:10px 0 0">¿Perdiste la clave? Escríbenos por <a target="_blank" rel="noopener" style="color:var(--teal)" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Perdí la clave de mi catálogo.`)}">WhatsApp</a>.</p>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    const b = sh.querySelector("[data-ok]");
+    b.onclick = async () => {
+      let id = sh.querySelector("#rId").value.trim(); const m = id.match(/[?&]t=([a-z0-9-]+)/i); if (m) id = m[1]; id = slugDe(id);
+      const cl = sh.querySelector("#rCl").value.trim().toLowerCase();
+      if (!id || !cl) { toast("Escribe el enlace y la clave"); return; }
+      b.disabled = true; b.textContent = "…";
+      try {
+        const r = await rpc("catalogo_dueno", { p_id: id, p_clave: cl });
+        if (!r || !r.ok) { toast("❌ " + ((r && r.msg) || "Enlace o clave incorrectos")); b.disabled = false; b.textContent = "Entrar"; return; }
+        S.tienda = { id: r.id, clave: cl }; S.data = Object.assign(datosVacios(), r.data || {}); S.srvPro = !!r.pro; S.stats = r; S.pend = false; S.pedidos = []; S.ultPedido = 0;
+        guardarLocal(); closeSheet(); tab = "inicio"; render(); traerPedidos(true);
+        toast(`✅ Bienvenido de nuevo a ${S.data.negocio || "tu catálogo"}`);
+        setTimeout(() => { if (!tourVisto("app")) startTour("app"); }, 600);
+      } catch (e) { toast("⚠️ Sin conexión"); b.disabled = false; b.textContent = "Entrar"; }
+    };
+  });
+}
+
+// ---------- Inicio ----------
+function saludo() { const h = new Date().getHours(); return h < 12 ? "Buenos días" : h < 19 ? "Buenas tardes" : "Buenas noches"; }
+function vistaInicio() {
+  const st = S.stats || {}, nuevos = S.pedidos.filter(p => p.estado === "nuevo"), ult = S.pedidos.slice(0, 4);
+  const pasos = [
+    [PR().length > 0, "Agrega tu primer producto", "productos"],
+    [PR().some(p => p.img), "Ponle foto a tus productos", "productos"],
+    [!!(S.data.pagos.nequi || S.data.pagos.llave || S.data.pagos.otro || S.cfgPagos), "Configura cómo te pagan y entregas", "tienda"],
+    [!!S.compartido, "Comparte tu enlace", "compartir"]
+  ];
+  const faltan = pasos.filter(p => !p[0]);
+  return `<div class="hello"><h2>${saludo()} 👋</h2><p>${esc(S.data.negocio)} · ${new Date().toLocaleDateString("es-CO", { weekday: "long", day: "numeric", month: "long" })}</p></div>
+  <div class="card hero" id="cLink"><small>🔗 Tu catálogo</small>
+    <div class="lnk">${esc(enlace().replace("https://", ""))}</div>
+    <div class="grid3"><button class="btn sm wa" id="iWa">📲 Compartir</button><button class="btn sm ghost2" id="iCp">📋 Copiar</button><a class="btn sm ghost2" href="${esc(enlace())}" target="_blank" rel="noopener" id="iVer">👀 Ver</a></div>
+    <small id="syncTxt" style="display:block;margin-top:8px;opacity:.9"></small></div>
+  <div class="kpis" id="kpis">
+    <button class="kpi b" type="button" data-go="pedidos"><div class="n">${nuevos.length}</div><div class="t">🛍️ Pedidos nuevos</div></button>
+    <button class="kpi g" type="button" id="kVis"><div class="n">${st.visitas_hoy || 0}</div><div class="t">👀 Visitas hoy · ${st.visitas_7d || 0} en 7 días</div></button>
+  </div>
+  <div class="quick" id="quick">
+    <button class="qb" id="qProd" type="button"><span>📸</span>Agregar producto</button>
+    <button class="qb" id="qPed" type="button"><span>📦</span>Ver pedidos</button>
+    <button class="qb" id="qEst" type="button"><span>📢</span>Publicar en estados</button>
+  </div>
+  ${faltan.length ? `<div class="card" id="cPasos"><h3>🚀 Deja listo tu catálogo <span class="tag b" style="margin-left:auto">${pasos.length - faltan.length}/${pasos.length}</span></h3>
+    ${pasos.map(([ok, t, a]) => `<div class="li paso ${ok ? "ok" : ""}" data-paso="${a}"><div class="em av">${ok ? "✅" : "⬜"}</div><div class="tx"><b>${t}</b></div>${ok ? "" : `<span style="color:var(--teal);font-weight:900">›</span>`}</div>`).join("")}</div>` : ""}
+  <div class="card"><h3>📦 Últimos pedidos <button class="more" data-go="pedidos">Ver todos ›</button></h3>
+    ${ult.length ? ult.map(filaPedido).join("") : `<p class="hint" style="margin:0">Aún no tienes pedidos. Comparte tu enlace en tus estados de WhatsApp y grupos: cuando alguien pida, aparece aquí y te llega a tu WhatsApp.</p>`}</div>`;
+}
+const ESTADOS = { nuevo: ["🆕", "Nuevo", "o"], confirmado: ["👍", "Confirmado", "b"], entregado: ["✅", "Entregado", "g"], cancelado: ["✖️", "Cancelado", "r"] };
+function filaPedido(p) {
+  const d = p.data || {}, e = ESTADOS[p.estado] || ESTADOS.nuevo, n = (d.items || []).reduce((s, x) => s + (x.q || 0), 0);
+  return `<div class="li" data-ped="${p.id}"><div class="em av">${e[0]}</div><div class="tx"><b>#${p.numero} · ${esc(d.cliente || "Cliente")}</b><small>${n} producto${n === 1 ? "" : "s"} · ${hace(p.creado)} <span class="tag ${e[2]}">${e[1]}</span></small></div><div class="mt">${plata(d.total)}</div></div>`;
+}
+
+// ---------- Productos ----------
+function vistaProductos() {
+  const q = norm(busca), cats = S.data.cats || [];
+  const lista = PR().filter(p => (!filtroCat || p.cat === filtroCat) && (!q || norm(p.n + " " + (p.d || "")).includes(q)));
+  return `<div class="search"><input class="in" id="busca" placeholder="🔎 Buscar producto" value="${esc(busca)}" autocomplete="off"></div>
+    <div class="chips"><button class="chip ${!filtroCat ? "on" : ""}" data-cat="">Todos · ${PR().length}</button>${cats.map(c => `<button class="chip ${filtroCat === c ? "on" : ""}" data-cat="${esc(c)}">${esc(c)} · ${PR().filter(p => p.cat === c).length}</button>`).join("")}<button class="chip" id="bCats">🏷️ Categorías</button></div>
+    <div class="card" id="cProds">${lista.length ? lista.map(p => `<div class="li"><div class="th" data-ep="${p.id}">${p.img ? `<img src="${esc(p.img)}" alt="" loading="lazy">` : "📦"}</div>
+      <div class="tx" data-ep="${p.id}"><b>${p.dest ? "⭐ " : ""}${esc(p.n)}</b><small>${p.cat ? esc(p.cat) + " · " : ""}${p.antes ? `<s>${plata(p.antes)}</s> ` : ""}<b style="color:var(--ink)">${plata(p.p)}</b>${p.ag ? ` <span class="tag r">Agotado</span>` : ""}</small></div>
+      <button class="sw ${p.ag ? "" : "on"}" data-ag="${p.id}" aria-label="Disponible"><i></i></button></div>`).join("")
+      : `<div class="empty"><div class="big">📸</div><p>${PR().length ? "No hay productos con ese filtro." : "Agrega tu primer producto con foto y precio. Toca <b>＋</b>."}</p></div>`}</div>
+    ${PR().length ? `<p class="hint" style="text-align:center;font-size:12.5px">El interruptor indica si está <b>disponible</b>. Apágalo cuando se agote.</p>` : ""}
+    ${!esPro() ? `<p class="hint" style="text-align:center">Plan Gratis: ${PR().length} de ${CFG.GRATIS.productos} productos.</p>` : ""}`;
+}
+function formProducto(id) {
+  const p0 = id ? prod(id) : null;
+  if (!p0 && PR().length >= limiteProd()) { if (esPro()) avisar("Límite", `Tu catálogo llegó a ${CFG.PRO_MAX} productos.`); else pedirPro(PRO_MSG.productos); return; }
+  const p = Object.assign({ n: "", p: "", antes: "", d: "", cat: filtroCat || "", img: "", ag: false, dest: false }, p0 || {});
+  let img = p.img, subiendo = false;
+  const cats = S.data.cats || [];
+  openSheet(`<h3>${p0 ? "✏️ Editar producto" : "📸 Nuevo producto"}</h3>
+    <div class="fotobox" id="pFoto">${img ? `<img src="${esc(img)}" alt="">` : `<div><span>📷</span><b>Toca para poner la foto</b><small>Desde la cámara o la galería</small></div>`}</div>
+    <label class="fl" for="pN">Nombre</label><input class="in" id="pN" maxlength="50" value="${esc(p.n)}" placeholder="Ej: Torta de chocolate">
+    <div class="grid2"><div><label class="fl" for="pP">Precio</label><input class="in" id="pP" inputmode="numeric" value="${p.p ? "$" + fmt(p.p) : ""}" placeholder="$0"></div>
+      <div><label class="fl" for="pA">Precio antes (oferta)</label><input class="in" id="pA" inputmode="numeric" value="${p.antes ? "$" + fmt(p.antes) : ""}" placeholder="Opcional"></div></div>
+    <label class="fl" for="pD">Descripción (opcional)</label><textarea class="in" id="pD" maxlength="300" style="min-height:70px" placeholder="Ej: Para 10 personas, con arequipe">${esc(p.d)}</textarea>
+    <label class="fl" for="pC">Categoría</label>
+    <select class="in" id="pC"><option value="">Sin categoría</option>${cats.map(c => `<option ${c === p.cat ? "selected" : ""}>${esc(c)}</option>`).join("")}<option value="__nueva">➕ Nueva categoría…</option></select>
+    <div class="chips" style="margin-top:10px"><button class="chip ${p.ag ? "" : "on"}" id="pAg">${p.ag ? "⛔ Agotado" : "✅ Disponible"}</button><button class="chip ${p.dest ? "on" : ""}" id="pDest">⭐ Destacado${esPro() ? "" : " 👑"}</button></div>
+    <div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>${p0 ? "Guardar" : "Agregar"}</button></div>
+    ${p0 ? `<button class="btn ghost wide sm" data-del style="margin-top:10px;color:var(--red)">🗑️ Borrar producto</button>` : ""}`, sh => {
+    const fmtIn = el => el.oninput = () => { const v = num(el.value); el.value = v ? "$" + fmt(v) : ""; };
+    fmtIn(sh.querySelector("#pP")); fmtIn(sh.querySelector("#pA"));
+    const fb = sh.querySelector("#pFoto");
+    fb.onclick = () => elegirFoto(async f => {
+      subiendo = true; fb.innerHTML = `<div><span class="spin">⏳</span><b>Subiendo foto…</b></div>`;
+      try { const u = await subirFoto(f); if (img && img !== p.img) borrarFotos([img]); img = u; fb.innerHTML = `<img src="${esc(u)}" alt="">`; }
+      catch (e) { toast("⚠️ " + e.message); fb.innerHTML = img ? `<img src="${esc(img)}" alt="">` : `<div><span>📷</span><b>Toca para poner la foto</b></div>`; }
+      subiendo = false;
+    });
+    const sc = sh.querySelector("#pC");
+    sc.onchange = () => { if (sc.value !== "__nueva") return; const n = prompt("Nombre de la nueva categoría (ej: Tortas)"); if (n && n.trim()) { const c = n.trim().slice(0, 30); if (!S.data.cats.includes(c)) S.data.cats.push(c); sc.insertAdjacentHTML("afterbegin", ""); sc.innerHTML = `<option value="">Sin categoría</option>${S.data.cats.map(x => `<option ${x === c ? "selected" : ""}>${esc(x)}</option>`).join("")}<option value="__nueva">➕ Nueva categoría…</option>`; } else sc.value = p.cat || ""; };
+    sh.querySelector("#pAg").onclick = e => { p.ag = !p.ag; e.target.classList.toggle("on", !p.ag); e.target.textContent = p.ag ? "⛔ Agotado" : "✅ Disponible"; };
+    sh.querySelector("#pDest").onclick = e => { if (!esPro()) { pedirPro(PRO_MSG.destacados); return; } p.dest = !p.dest; e.target.classList.toggle("on", p.dest); };
+    sh.querySelector("[data-x]").onclick = () => { if (img && img !== p.img) borrarFotos([img]); closeSheet(); };
+    sh.querySelector("[data-ok]").onclick = () => {
+      if (subiendo) { toast("Espera a que termine de subir la foto"); return; }
+      const n = sh.querySelector("#pN").value.trim(), pr = Math.round(num(sh.querySelector("#pP").value)), an = Math.round(num(sh.querySelector("#pA").value));
+      if (!n) { toast("Escribe el nombre del producto"); return; }
+      if (pr <= 0) { toast("Escribe el precio"); sh.querySelector("#pP").focus(); return; }
+      const o = p0 || { id: uid() };
+      if (p0 && p0.img && p0.img !== img) borrarFotos([p0.img]);
+      Object.assign(o, { n, p: pr, antes: an > pr ? an : 0, d: sh.querySelector("#pD").value.trim(), cat: sc.value === "__nueva" ? "" : sc.value, img, ag: !!p.ag, dest: !!p.dest });
+      if (!p0) S.data.productos.unshift(o);
+      guardar(); closeSheet(); render(); vibrar(15); toast(p0 ? "✅ Producto guardado" : `📸 ${n} ya está en tu catálogo`);
+    };
+    const del = sh.querySelector("[data-del]");
+    if (del) del.onclick = async () => {
+      if (!(await confirmar("🗑️ Borrar producto", `Se borra <b>${esc(p0.n)}</b> de tu catálogo.`, "Borrar", "red"))) { formProducto(id); return; }
+      S.data.productos = PR().filter(x => x.id !== id); if (p0.img) borrarFotos([p0.img]); guardar(); render(); toast("Producto borrado");
+    };
+  });
+}
+function gestionarCats() {
+  const cats = S.data.cats || [];
+  openSheet(`<h3>🏷️ Categorías</h3><p class="hint">Ayudan a tus clientes a encontrar rápido: Tortas, Postres, Bebidas…</p>
+    <div class="row"><input class="in" id="cN" maxlength="30" placeholder="Nueva categoría"><button class="btn" id="cOk" style="flex:none">＋</button></div>
+    <div style="margin-top:8px">${cats.map((c, i) => `<div class="li"><div class="tx"><b>${esc(c)}</b><small>${PR().filter(p => p.cat === c).length} productos</small></div><button class="btn ghost sm" data-up="${i}" ${i ? "" : "disabled"}>⬆️</button><button class="btn ghost sm" data-del="${i}" style="color:var(--red)">🗑️</button></div>`).join("") || `<p class="hint">Aún no tienes categorías.</p>`}</div>
+    <button class="btn ghost wide" style="margin-top:10px" data-x>Listo</button>`, sh => {
+    sh.querySelector("[data-x]").onclick = () => { closeSheet(); render(); };
+    sh.querySelector("#cOk").onclick = () => { const n = sh.querySelector("#cN").value.trim().slice(0, 30); if (!n) return; if (!cats.includes(n)) cats.push(n); S.data.cats = cats; guardar(); gestionarCats(); };
+    sh.querySelectorAll("[data-up]").forEach(b => b.onclick = () => { const i = +b.dataset.up; [cats[i - 1], cats[i]] = [cats[i], cats[i - 1]]; guardar(); gestionarCats(); });
+    sh.querySelectorAll("[data-del]").forEach(b => b.onclick = () => { const c = cats[+b.dataset.del]; cats.splice(+b.dataset.del, 1); PR().forEach(p => { if (p.cat === c) p.cat = ""; }); if (filtroCat === c) filtroCat = ""; guardar(); gestionarCats(); });
+  });
+}
+
+// ---------- Pedidos ----------
+function vistaPedidos() {
+  const n = k => S.pedidos.filter(p => k === "todos" || p.estado === k).length;
+  const lista = S.pedidos.filter(p => filtroPed === "todos" || p.estado === filtroPed);
+  const totalMes = S.pedidos.filter(p => p.estado !== "cancelado" && new Date(p.creado).getMonth() === new Date().getMonth() && new Date(p.creado).getFullYear() === new Date().getFullYear()).reduce((s, p) => s + num(p.data && p.data.total), 0);
+  return `<div class="card hero"><small>🛍️ Pedidos por tu catálogo este mes</small><div class="n">${plata(totalMes)}</div><small>${S.pedidos.length} pedido${S.pedidos.length === 1 ? "" : "s"} en total</small></div>
+    <div class="chips">${[["nuevo", "🆕 Nuevos"], ["confirmado", "👍 Confirmados"], ["entregado", "✅ Entregados"], ["cancelado", "✖️ Cancelados"], ["todos", "Todos"]].map(([k, t]) => `<button class="chip ${filtroPed === k ? "on" : ""}" data-fp="${k}">${t} · ${n(k)}</button>`).join("")}</div>
+    <div class="card" id="cPeds">${lista.length ? lista.map(filaPedido).join("") : `<div class="empty"><div class="big">📦</div><p>${S.pedidos.length ? "No hay pedidos con ese filtro." : "Cuando un cliente pida desde tu catálogo, el pedido aparece aquí y te llega a WhatsApp."}</p></div>`}</div>
+    <button class="btn ghost wide sm" id="pRef" style="margin-bottom:12px">🔄 Actualizar pedidos</button>`;
+}
+function verPedido(id) {
+  const p = S.pedidos.find(x => String(x.id) === String(id)); if (!p) return;
+  const d = p.data || {}, e = ESTADOS[p.estado] || ESTADOS.nuevo, tel = telWa(d.tel);
+  openSheet(`<h3>🧾 Pedido #${p.numero} <span class="tag ${e[2]}" style="margin-left:auto">${e[0]} ${e[1]}</span></h3>
+    <p class="hint" style="margin:0 0 8px">${new Date(p.creado).toLocaleString("es-CO", { weekday: "short", day: "numeric", month: "short", hour: "numeric", minute: "2-digit" })}</p>
+    ${(d.items || []).map(x => `<div class="mv"><div class="tx"><b>${x.q} × ${esc(x.n)}</b><small>${plata(x.p)} c/u</small></div><div class="v">${plata(x.q * x.p)}</div></div>`).join("")}
+    ${d.envio ? `<div class="mv"><div class="tx"><b>🛵 Domicilio</b></div><div class="v">${plata(d.envio)}</div></div>` : ""}
+    <div class="tot"><span>Total</span><b>${plata(d.total)}</b></div>
+    <div class="infobox">
+      <div>👤 <b>${esc(d.cliente || "")}</b>${d.tel ? ` · ${esc(d.tel)}` : ""}</div>
+      <div>${d.entrega === "recoger" ? "🏪 Recoge en el local" : `🛵 Domicilio: ${esc(d.dir || "")}${d.barrio ? ", " + esc(d.barrio) : ""}`}</div>
+      ${d.pago ? `<div>💳 Paga con: <b>${esc(d.pago)}</b></div>` : ""}
+      ${d.nota ? `<div>📝 ${esc(d.nota)}</div>` : ""}
+    </div>
+    ${tel ? `<a class="btn wa wide" target="_blank" rel="noopener" href="https://wa.me/${tel}?text=${encodeURIComponent(`Hola ${String(d.cliente || "").split(" ")[0]} 👋 Te escribe ${S.data.negocio}. Recibimos tu pedido #${p.numero} por ${plata(d.total)}. ¡Ya lo estamos preparando! 🙌`)}">📲 Escribirle al cliente</a>` : ""}
+    <div class="grid3" style="margin-top:8px">
+      <button class="btn sm ${p.estado === "confirmado" ? "" : "ghost"}" data-est="confirmado">👍 Confirmar</button>
+      <button class="btn sm ${p.estado === "entregado" ? "ok" : "ghost"}" data-est="entregado">✅ Entregado</button>
+      <button class="btn sm ghost" data-est="cancelado" style="color:var(--red)">✖️ Cancelar</button>
+    </div>
+    <div class="acts"><button class="btn ghost sm" data-del style="color:var(--red)">🗑️ Borrar</button><button class="btn" data-x>Cerrar</button></div>`, sh => {
+    sh.querySelector("[data-x]").onclick = closeSheet;
+    sh.querySelectorAll("[data-est]").forEach(b => b.onclick = () => cambiarEstado(p, b.dataset.est));
+    sh.querySelector("[data-del]").onclick = async () => { if (await confirmar("🗑️ Borrar pedido", `¿Borrar el pedido #${p.numero}?`, "Borrar", "red")) cambiarEstado(p, "borrado"); else verPedido(id); };
+  });
+}
+async function cambiarEstado(p, est) {
+  const antes = p.estado;
+  if (est === "borrado") S.pedidos = S.pedidos.filter(x => x !== p); else p.estado = est;
+  guardarLocal(); render(); if (est !== "borrado") verPedido(p.id); else closeSheet();
+  try { const r = await rpc("catalogo_pedido_estado", { p_id: S.tienda.id, p_clave: S.tienda.clave, p_pedido: p.id, p_estado: est }); if (!r || !r.ok) throw 0; }
+  catch (e) { if (est !== "borrado") { p.estado = antes; guardarLocal(); render(); } toast("⚠️ No se pudo guardar. Revisa tu internet."); }
+}
+// Trae pedidos nuevos y estadísticas
+let traendo = false;
+async function traerPedidos(todo) {
+  if (!S.tienda || traendo || !navigator.onLine) return;
+  traendo = true;
+  try {
+    const [r, st] = await Promise.all([
+      rpc("catalogo_pedidos_lista", { p_id: S.tienda.id, p_clave: S.tienda.clave, p_desde: 0 }),
+      rpc("catalogo_dueno", { p_id: S.tienda.id, p_clave: S.tienda.clave })
+    ]);
+    if (st && st.ok) { S.stats = st; S.srvPro = !!st.pro; }
+    if (r && r.ok) {
+      const antes = S.ultPedido || 0, lista = r.pedidos || [];
+      const nuevos = lista.filter(p => p.id > antes && p.estado === "nuevo");
+      S.pedidos = lista; S.ultPedido = Math.max(antes, ...lista.map(p => p.id), 0);
+      if (antes && nuevos.length && !todo) {
+        vibrar([60, 60, 60]); toast(`🛍️ ¡Nuevo pedido #${nuevos[0].numero} de ${(nuevos[0].data && nuevos[0].data.cliente) || "un cliente"}!`);
+        try { if (Notification.permission === "granted" && document.hidden) { const reg = await navigator.serviceWorker.ready; reg.showNotification(`🛍️ Nuevo pedido #${nuevos[0].numero}`, { body: `${(nuevos[0].data && nuevos[0].data.cliente) || "Cliente"} · ${plata(nuevos[0].data && nuevos[0].data.total)}`, icon: "icon-192.png", tag: "pedido", data: { url: "./" } }); } } catch (e) {}
+      }
+    }
+    guardarLocal();
+    if (!$("#scrim").classList.contains("on") && !TOUR && !$("#adm").classList.contains("on")) render();
+  } catch (e) {} finally { traendo = false; }
+}
+setInterval(() => { if (!document.hidden && S && S.tienda && !MODO_TIENDA) traerPedidos(); }, 45000);
+
+// ---------- Mi tienda ----------
+const COLORES = ["#9333ea", "#db2777", "#e11d48", "#ea580c", "#ca8a04", "#16a34a", "#0d9488", "#2563eb", "#1f2937"];
+function vistaTienda() {
+  const d = S.data, en = d.entrega, pg = d.pagos;
+  return `<div class="card"><h3>🏪 Datos del negocio</h3>
+    <div class="logorow"><div class="logo" id="tLogo">${d.logo ? `<img src="${esc(d.logo)}" alt="">` : "🏪"}</div><div style="flex:1"><b>${esc(d.negocio)}</b><small class="hint" style="display:block;margin:2px 0 0;font-size:12px">Toca el círculo para poner tu logo</small></div></div>
+    <label class="fl" for="tN">Nombre</label><input class="in" id="tN" maxlength="40" value="${esc(d.negocio)}">
+    <label class="fl" for="tW">WhatsApp donde recibes pedidos</label><input class="in" id="tW" type="tel" inputmode="tel" maxlength="20" value="${esc(d.wa)}">
+    <label class="fl" for="tD">Descripción corta</label><input class="in" id="tD" maxlength="120" value="${esc(d.desc)}" placeholder="Ej: Postres caseros por encargo en Medellín">
+    <label class="fl" for="tH">Horario (opcional)</label><input class="in" id="tH" maxlength="60" value="${esc(d.horario)}" placeholder="Ej: Lunes a sábado, 9 a. m. a 7 p. m.">
+    <label class="fl">Color de tu catálogo</label><div class="colores">${COLORES.map(c => `<button class="col ${d.color === c ? "on" : ""}" data-col="${c}" style="background:${c}" aria-label="Color"></button>`).join("")}</div></div>
+  <div class="card" id="cEntrega"><h3>🛵 Entrega</h3>
+    <div class="chips"><button class="chip ${en.dom ? "on" : ""}" id="tDom">🛵 Domicilio</button><button class="chip ${en.recoger ? "on" : ""}" id="tRec">🏪 Recoger en el local</button></div>
+    <div class="${en.dom ? "" : "hidden"}" id="boxDom"><label class="fl" for="tCo">Costo del domicilio (0 = gratis o por acordar)</label><input class="in" id="tCo" inputmode="numeric" value="${en.costo ? "$" + fmt(en.costo) : ""}" placeholder="$0">
+      <label class="fl" for="tZ">Zonas o nota (opcional)</label><input class="in" id="tZ" maxlength="100" value="${esc(en.zonas)}" placeholder="Ej: Solo Robledo y Castilla"></div>
+    <div class="${en.recoger ? "" : "hidden"}" id="boxRec"><label class="fl" for="tDir">Dirección del local</label><input class="in" id="tDir" maxlength="100" value="${esc(en.dir)}"></div></div>
+  <div class="card" id="cPagos"><h3>💳 Cómo te pagan</h3>
+    <label class="fl" for="tNq">Nequi</label><input class="in" id="tNq" inputmode="tel" maxlength="20" value="${esc(pg.nequi)}" placeholder="Número de Nequi (opcional)">
+    <label class="fl" for="tLl">Llave Bre-B</label><input class="in" id="tLl" maxlength="60" value="${esc(pg.llave)}" placeholder="Ej: @minegocio (opcional)">
+    <label class="fl" for="tOt">Otro medio</label><input class="in" id="tOt" maxlength="40" value="${esc(pg.otro)}" placeholder="Ej: Daviplata, datáfono (opcional)">
+    <div class="chips" style="margin-top:10px"><button class="chip ${pg.efectivo ? "on" : ""}" id="tEf">💵 Efectivo contra entrega</button></div></div>
+  <div class="card" id="cAviso"><h3>📢 Aviso destacado ${esPro() ? "" : `<span class="tag y" style="margin-left:auto">👑 PRO</span>`}</h3>
+    <p class="hint" style="margin:0 0 8px">Sale arriba de tu catálogo. Ej: "🔥 Hoy 2x1 en brownies" o "Pedidos con un día de anticipación".</p>
+    <input class="in" id="tAv" maxlength="90" value="${esc(d.aviso)}" ${esPro() ? "" : "readonly"} placeholder="Escribe tu aviso"></div>
+  <button class="btn wide" id="tGuardar" style="margin-bottom:12px">💾 Guardar cambios</button>
+  <div class="card" id="cRecup"><h3>🔑 Entrar desde otro celular</h3>
+    <p class="hint" style="margin:0 0 8px">Con tu enlace y esta clave entras a tu catálogo desde cualquier celular. No la compartas.</p>
+    <div class="tot" style="margin:0"><span>Clave</span><b style="font-family:ui-monospace,Menlo,monospace;letter-spacing:1px">${esc(S.tienda.clave)}</b></div>
+    <div class="grid2" style="margin-top:8px"><button class="btn ghost sm" id="kCp">📋 Copiar clave</button><button class="btn wa sm" id="kWa">📲 Enviármela</button></div></div>
+  <div class="card"><h3>⚙️ Ajustes</h3>
+    <button class="btn ghost wide hidden" id="aInstall" style="margin-bottom:8px">📲 Instalar la app en el celular</button>
+    <button class="btn ghost wide" id="aNoti" style="margin-bottom:8px">🔔 Avisarme de pedidos nuevos</button>
+    <button class="btn wa wide" id="aSoporte" style="margin-bottom:8px" type="button">💬 Soporte</button>
+    <button class="btn ghost wide sm" id="aSalir" style="color:var(--red)">🚪 Salir de la tienda en este celular</button></div>
+  ${esAdminCel() ? `<button class="btn wide" id="aAdmin" style="background:#1f2937;margin-bottom:12px">🛠️ Panel de administrador</button>` : ""}`;
+}
+function guardarTienda(silencio) {
+  const v = s => ($(s) ? $(s).value.trim() : "");
+  const d = S.data;
+  const wa = telWa(v("#tW"));
+  if (!v("#tN")) { toast("Escribe el nombre del negocio"); return false; }
+  if (!wa) { toast("Revisa tu número de WhatsApp"); return false; }
+  Object.assign(d, { negocio: v("#tN"), wa, desc: v("#tD"), horario: v("#tH"), aviso: esPro() ? v("#tAv") : d.aviso });
+  d.entrega.costo = Math.round(num(v("#tCo"))); d.entrega.zonas = v("#tZ"); d.entrega.dir = v("#tDir");
+  d.pagos.nequi = v("#tNq"); d.pagos.llave = v("#tLl"); d.pagos.otro = v("#tOt");
+  S.cfgPagos = true; guardar(); if (!silencio) { toast("💾 Cambios guardados y publicados"); render(); }
+  return true;
+}
+
+// ================= EVENTOS =================
+const PRO_MSG = {
+  productos: `El plan Gratis muestra hasta <b>${CFG.GRATIS.productos} productos</b>. Con <b>PRO</b> subes todos los que quieras, quitas el anuncio de DL CATÁLOGO y pones un aviso destacado.`,
+  destacados: "Con <b>PRO</b> marcas tus productos estrella con ⭐ y salen de primeros en tu catálogo.",
+  aviso: "Con <b>PRO</b> pones un aviso destacado arriba de tu catálogo (ofertas, horarios, promociones)."
+};
+function compartirTexto() {
+  const top = PR().filter(p => !p.ag).slice(0, 3).map(p => `• ${p.n} — ${plata(p.p)}`).join("\n");
+  return `🛍️ *${S.data.negocio}*${S.data.desc ? "\n" + S.data.desc : ""}\n\nMira mi catálogo y haz tu pedido aquí 👇\n${enlace()}${top ? "\n\n" + top + (PR().length > 3 ? "\n…y mucho más" : "") : ""}`;
+}
+function compartir() {
+  S.compartido = true; guardarLocal();
+  const t = compartirTexto();
+  if (navigator.share) navigator.share({ text: t }).catch(() => {}); else window.open("https://wa.me/?text=" + encodeURIComponent(t), "_blank", "noopener");
+  setTimeout(render, 800);
+}
+function montar() {
+  const V = $("#view"), q = s => V.querySelector(s);
+  V.querySelectorAll("[data-go]").forEach(b => b.onclick = () => go(b.dataset.go));
+  V.querySelectorAll("[data-ped]").forEach(b => b.onclick = () => verPedido(b.dataset.ped));
+  V.querySelectorAll("[data-ep]").forEach(b => b.onclick = () => formProducto(b.dataset.ep));
+  V.querySelectorAll("[data-ag]").forEach(b => b.onclick = () => { const p = prod(b.dataset.ag); if (!p) return; p.ag = !p.ag; guardar(); render(); toast(p.ag ? `⛔ ${p.n}: agotado` : `✅ ${p.n}: disponible`); });
+  V.querySelectorAll("[data-cat]").forEach(b => b.onclick = () => { filtroCat = b.dataset.cat; render(); });
+  V.querySelectorAll("[data-fp]").forEach(b => b.onclick = () => { filtroPed = b.dataset.fp; render(); });
+  V.querySelectorAll("[data-paso]").forEach(b => b.onclick = () => { const a = b.dataset.paso; if (a === "compartir") compartir(); else if (a === "productos") { if (!PR().length) formProducto(); else go("productos"); } else go(a); });
+  if (q("#iWa")) q("#iWa").onclick = compartir;
+  if (q("#iCp")) q("#iCp").onclick = () => { S.compartido = true; guardarLocal(); copiar(enlace(), "🔗 Enlace copiado"); };
+  if (q("#qProd")) q("#qProd").onclick = () => formProducto();
+  if (q("#qPed")) q("#qPed").onclick = () => go("pedidos");
+  if (q("#qEst")) q("#qEst").onclick = compartir;
+  if (q("#kVis")) q("#kVis").onclick = () => avisar("👀 Visitas a tu catálogo", `Hoy: <b>${(S.stats && S.stats.visitas_hoy) || 0}</b> · Últimos 7 días: <b>${(S.stats && S.stats.visitas_7d) || 0}</b> · En total: <b>${(S.stats && S.stats.visitas) || 0}</b>.<br><br>Mientras más compartas tu enlace, más visitas y pedidos.`);
+  if (q("#bCats")) q("#bCats").onclick = gestionarCats;
+  if (q("#pRef")) q("#pRef").onclick = async () => { await traerPedidos(); toast("🔄 Pedidos al día"); };
+  if (q("#busca")) { const i = q("#busca"); i.oninput = () => { busca = i.value; const pos = i.selectionStart; render(); const n = $("#busca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
+  // Mi tienda
+  if (q("#tLogo")) q("#tLogo").onclick = () => elegirFoto(async f => { toast("⏳ Subiendo logo…"); try { const u = await subirFoto(f, 400); if (S.data.logo) borrarFotos([S.data.logo]); S.data.logo = u; guardar(); render(); toast("✅ Logo actualizado"); } catch (e) { toast("⚠️ " + e.message); } });
+  V.querySelectorAll("[data-col]").forEach(b => b.onclick = () => { S.data.color = b.dataset.col; V.querySelectorAll("[data-col]").forEach(x => x.classList.toggle("on", x === b)); guardar(); });
+  if (q("#tDom")) q("#tDom").onclick = e => { S.data.entrega.dom = !S.data.entrega.dom; if (!S.data.entrega.dom && !S.data.entrega.recoger) S.data.entrega.recoger = true; guardarTienda(true); render(); };
+  if (q("#tRec")) q("#tRec").onclick = e => { S.data.entrega.recoger = !S.data.entrega.recoger; if (!S.data.entrega.dom && !S.data.entrega.recoger) S.data.entrega.dom = true; guardarTienda(true); render(); };
+  if (q("#tEf")) q("#tEf").onclick = () => { S.data.pagos.efectivo = !S.data.pagos.efectivo; guardarTienda(true); render(); };
+  if (q("#tCo")) { const c = q("#tCo"); c.oninput = () => { const v = num(c.value); c.value = v ? "$" + fmt(v) : ""; }; }
+  if (q("#tAv") && !esPro()) q("#tAv").onclick = () => pedirPro(PRO_MSG.aviso);
+  if (q("#tGuardar")) q("#tGuardar").onclick = () => guardarTienda();
+  // En "Mi tienda" cada cambio se guarda solo al salir del campo
+  ["#tN", "#tW", "#tD", "#tH", "#tCo", "#tZ", "#tDir", "#tNq", "#tLl", "#tOt", "#tAv"].forEach(s => { const el = q(s); if (el) el.addEventListener("change", () => { if (el.value.trim() || !["#tN", "#tW"].includes(s)) guardarTienda(true); }); });
+  if (q("#kCp")) q("#kCp").onclick = () => copiar(S.tienda.clave, "🔑 Clave copiada");
+  if (q("#kWa")) q("#kWa").onclick = () => window.open(`https://wa.me/${S.data.wa}?text=${encodeURIComponent(msgClave())}`, "_blank", "noopener");
+  if (q("#aNoti")) q("#aNoti").onclick = activarAvisos;
+  if (q("#aSoporte")) q("#aSoporte").onclick = () => window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Necesito ayuda con ${APP}`), "_blank", "noopener");
+  if (q("#aSalir")) q("#aSalir").onclick = salir;
+  if (q("#aAdmin")) q("#aAdmin").onclick = abrirAdmin;
+  if (q("#aInstall") && deferredInstall) { q("#aInstall").classList.remove("hidden"); q("#aInstall").onclick = instalar; }
+}
+$("#fab").onclick = () => formProducto();
+async function activarAvisos() {
+  if (!("Notification" in window)) { avisar("🔔 Avisos", "Este celular no permite notificaciones. Los pedidos nuevos te salen en la app y te llegan a tu WhatsApp."); return; }
+  let p = Notification.permission; if (p !== "granted") { try { p = await Notification.requestPermission(); } catch (e) {} }
+  if (p === "granted") avisar("🔔 Avisos activados", "Mientras la app esté abierta o en segundo plano, te avisamos cuando llegue un pedido. Recuerda que cada pedido también te llega directo a tu WhatsApp.");
+  else avisar("🔕 Notificaciones bloqueadas", "Permite las notificaciones de DL CATÁLOGO en los ajustes de tu celular y vuelve a intentarlo.");
+}
+async function salir() {
+  if (!(await confirmar("🚪 Salir de la tienda", `Tu catálogo sigue publicado. Para volver a entrar necesitas tu enlace y tu clave: <b>${esc(S.tienda.clave)}</b>`, "Salir", "red"))) return;
+  if (S.pend) await publicar();
+  const pro = S.pro, device = S.device, tema = S.ajustes.tema;
+  S = nuevoEstado(); S.pro = pro; S.device = device; S.ajustes.tema = tema; guardarLocal(); render();
+}
+
+// ================= TEMA CLARO / OSCURO =================
+function aplicarTema() {
+  const oscuro = S.ajustes.tema ? S.ajustes.tema === "oscuro" : (matchMedia && matchMedia("(prefers-color-scheme: dark)").matches);
+  document.body.classList.toggle("dark", oscuro);
+  $("#temaBtn").textContent = oscuro ? "☀️" : "🌙";
+}
+$("#temaBtn").onclick = () => { S.ajustes.tema = document.body.classList.contains("dark") ? "claro" : "oscuro"; guardarLocal(); aplicarTema(); };
+
+// =====================================================================
+// ================= MODO TIENDA (lo que ve el cliente) =================
+// =====================================================================
+const T = { id: "", data: null, pro: false, carro: {}, cat: "", q: "" };
+const keyCarro = () => "dlcat_carro_" + T.id;
+function cargarCarro() { try { T.carro = JSON.parse(localStorage.getItem(keyCarro())) || {}; } catch (e) { T.carro = {}; } }
+function guardarCarro() { try { localStorage.setItem(keyCarro(), JSON.stringify(T.carro)); } catch (e) {} }
+const tProd = id => (T.data.productos || []).find(p => p.id === id);
+const itemsCarro = () => Object.entries(T.carro).map(([id, q]) => ({ p: tProd(id), q })).filter(x => x.p && !x.p.ag && x.q > 0);
+const subtotal = () => itemsCarro().reduce((s, x) => s + x.q * num(x.p.p), 0);
+async function iniciarTienda(id) {
+  document.body.classList.add("tienda");
+  T.id = id;
+  $("#view").innerHTML = `<div class="empty" style="padding-top:80px"><div class="big spin">🛍️</div><p>Cargando catálogo…</p></div>`;
+  let r = null;
+  try { r = await rpc("catalogo_publico", { p_id: id }); } catch (e) {}
+  if (!r || !r.ok) {
+    $("#view").innerHTML = `<div class="empty" style="padding-top:60px"><div class="big">🔍</div><p><b>${r ? "Este catálogo no existe o ya no está disponible." : "No pudimos cargar el catálogo. Revisa tu internet."}</b></p>${r ? "" : `<button class="btn" onclick="location.reload()">Reintentar</button>`}</div>`;
+    return;
+  }
+  T.data = Object.assign(datosVacios(), r.data || {}); T.data.entrega = Object.assign(datosVacios().entrega, T.data.entrega || {}); T.data.pagos = Object.assign(datosVacios().pagos, T.data.pagos || {});
+  T.pro = !!r.pro;
+  document.title = `${T.data.negocio} · Catálogo`;
+  const mc = document.querySelector('meta[name="theme-color"]'); if (mc) mc.content = T.data.color || "#9333ea";
+  document.documentElement.style.setProperty("--tc", T.data.color || "#9333ea");
+  cargarCarro(); pintarTienda();
+}
+function pintarTienda() {
+  const d = T.data, q = norm(T.q);
+  let prods = (d.productos || []).slice();
+  if (T.pro) prods.sort((a, b) => (b.dest ? 1 : 0) - (a.dest ? 1 : 0));
+  const cats = (d.cats || []).filter(c => prods.some(p => p.cat === c));
+  const lista = prods.filter(p => (!T.cat || p.cat === T.cat) && (!q || norm(p.n + " " + (p.d || "")).includes(q)));
+  $("#view").innerHTML = `
+    <div class="shead"><div class="slogo">${d.logo ? `<img src="${esc(d.logo)}" alt="">` : "🛍️"}</div>
+      <h1>${esc(d.negocio)}</h1>${d.desc ? `<p>${esc(d.desc)}</p>` : ""}
+      <div class="sinfo">${d.horario ? `<span>🕘 ${esc(d.horario)}</span>` : ""}${d.entrega.dom ? `<span>🛵 Domicilio${d.entrega.costo ? " " + plata(d.entrega.costo) : ""}</span>` : ""}${d.entrega.recoger ? `<span>🏪 Recoger</span>` : ""}</div></div>
+    ${T.pro && d.aviso ? `<div class="saviso">📢 ${esc(d.aviso)}</div>` : ""}
+    <div class="search"><input class="in" id="tq" placeholder="🔎 ¿Qué estás buscando?" value="${esc(T.q)}" autocomplete="off"></div>
+    ${cats.length ? `<div class="chips"><button class="chip ${!T.cat ? "on" : ""}" data-tc="">Todo</button>${cats.map(c => `<button class="chip ${T.cat === c ? "on" : ""}" data-tc="${esc(c)}">${esc(c)}</button>`).join("")}</div>` : ""}
+    <div class="grid" id="sGrid">${lista.length ? lista.map(p => { const q = T.carro[p.id] || 0; return `<div class="pc ${p.ag ? "ag" : ""}" data-vp="${p.id}">
+        <div class="pimg">${p.img ? `<img src="${esc(p.img)}" alt="${esc(p.n)}" loading="lazy">` : `<span>🛍️</span>`}${p.ag ? `<em>Agotado</em>` : p.antes ? `<em class="of">Oferta</em>` : p.dest && T.pro ? `<em class="ds">⭐</em>` : ""}</div>
+        <div class="pinfo"><b>${esc(p.n)}</b><div>${p.antes ? `<s>${plata(p.antes)}</s>` : ""}<strong>${plata(p.p)}</strong></div></div>
+        ${p.ag ? "" : q ? `<div class="qty" data-stop><button data-menos="${p.id}">−</button><span>${q}</span><button data-mas="${p.id}">＋</button></div>` : `<button class="padd" data-mas="${p.id}" aria-label="Agregar">＋</button>`}
+      </div>`; }).join("") : `<div class="empty" style="grid-column:1/-1"><div class="big">🔍</div><p>${(d.productos || []).length ? "No encontramos productos con esa búsqueda." : "Este catálogo aún no tiene productos."}</p></div>`}</div>
+    ${T.pro ? "" : `<a class="dlbrand" href="${URL_PUBLICA}?utm_source=catalogo&utm_medium=${encodeURIComponent(T.id)}" target="_blank" rel="noopener"><img src="icon-192.png" alt=""><span>Catálogo creado con <b>DL CATÁLOGO</b><br><small>¿Tienes negocio? Crea el tuyo gratis →</small></span></a>`}
+    <div style="height:90px"></div>`;
+  const tq = $("#tq"); tq.oninput = () => { T.q = tq.value; const pos = tq.selectionStart; pintarTienda(); const n = $("#tq"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} };
+  document.querySelectorAll("[data-tc]").forEach(b => b.onclick = () => { T.cat = b.dataset.tc; pintarTienda(); });
+  document.querySelectorAll("[data-mas]").forEach(b => b.onclick = e => { e.stopPropagation(); sumar(b.dataset.mas, 1); });
+  document.querySelectorAll("[data-menos]").forEach(b => b.onclick = e => { e.stopPropagation(); sumar(b.dataset.menos, -1); });
+  document.querySelectorAll("[data-stop]").forEach(b => b.onclick = e => e.stopPropagation());
+  document.querySelectorAll("[data-vp]").forEach(b => b.onclick = () => verProductoTienda(b.dataset.vp));
+  pintarBarra();
+}
+function sumar(id, n) {
+  const p = tProd(id); if (!p || p.ag) return;
+  T.carro[id] = Math.max(0, Math.min(99, (T.carro[id] || 0) + n)); if (!T.carro[id]) delete T.carro[id];
+  guardarCarro(); vibrar(10);
+  if ($("#scrim").classList.contains("on") && $("#cartList")) pintarCarro(); else pintarTienda();
+}
+function pintarBarra() {
+  const it = itemsCarro(), n = it.reduce((s, x) => s + x.q, 0);
+  const b = $("#cartBar");
+  b.classList.toggle("hidden", !n);
+  b.innerHTML = `<span class="cb-n">${n}</span><b>Ver mi pedido</b><span>${plata(subtotal())}</span>`;
+  b.onclick = abrirCarro;
+}
+function verProductoTienda(id) {
+  const p = tProd(id); if (!p) return; let q = Math.max(1, T.carro[id] || 1);
+  openSheet(`${p.img ? `<img class="pbig" src="${esc(p.img)}" alt="${esc(p.n)}">` : ""}
+    <h3 style="margin-top:10px">${esc(p.n)}</h3>
+    <div class="pprice">${p.antes ? `<s>${plata(p.antes)}</s>` : ""}<strong>${plata(p.p)}</strong></div>
+    ${p.d ? `<p class="hint" style="white-space:pre-line">${esc(p.d)}</p>` : ""}
+    ${p.ag ? `<div class="pend">⛔ Este producto está agotado por ahora.</div><button class="btn ghost wide" data-x>Cerrar</button>` : `
+    <div class="qbig"><button data-q="-1">−</button><span id="qv">${q}</span><button data-q="1">＋</button></div>
+    <button class="btn wide tc" data-ok>Agregar · <span id="qt">${plata(q * p.p)}</span></button>
+    <button class="btn ghost wide" style="margin-top:8px" data-x>Seguir viendo</button>`}`, sh => {
+    sh.querySelectorAll("[data-x]").forEach(b => b.onclick = closeSheet);
+    sh.querySelectorAll("[data-q]").forEach(b => b.onclick = () => { q = Math.max(1, Math.min(99, q + +b.dataset.q)); sh.querySelector("#qv").textContent = q; sh.querySelector("#qt").textContent = plata(q * p.p); });
+    const ok = sh.querySelector("[data-ok]"); if (ok) ok.onclick = () => { T.carro[id] = q; guardarCarro(); closeSheet(); pintarTienda(); toast(`🛒 ${p.n} agregado`); vibrar(15); };
+  });
+}
+function datosCliente() { try { return JSON.parse(localStorage.getItem("dlcat_cliente")) || {}; } catch (e) { return {}; } }
+let entregaSel = "", pagoSel = "";
+function opcionesPago() {
+  const pg = T.data.pagos, o = [];
+  if (pg.nequi) o.push("Nequi"); if (pg.llave) o.push("Bre-B"); if (pg.otro) o.push(pg.otro); if (pg.efectivo) o.push("Efectivo");
+  return o;
+}
+function abrirCarro() {
+  const d = T.data, cli = datosCliente();
+  if (!entregaSel) entregaSel = d.entrega.dom ? "dom" : "recoger";
+  const pagos = opcionesPago(); if (!pagoSel || !pagos.includes(pagoSel)) pagoSel = pagos[0] || "";
+  openSheet(`<h3>🛒 Mi pedido</h3><div id="cartList"></div>
+    <label class="fl">¿Cómo lo recibes?</label>
+    <div class="chips">${d.entrega.dom ? `<button class="chip ${entregaSel === "dom" ? "on" : ""}" data-en="dom">🛵 Domicilio${d.entrega.costo ? " · " + plata(d.entrega.costo) : ""}</button>` : ""}${d.entrega.recoger ? `<button class="chip ${entregaSel === "recoger" ? "on" : ""}" data-en="recoger">🏪 Recoger</button>` : ""}</div>
+    ${d.entrega.dom && d.entrega.zonas ? `<p class="hint" style="font-size:12px;margin:4px 0 0">🛵 ${esc(d.entrega.zonas)}</p>` : ""}
+    ${d.entrega.recoger && d.entrega.dir ? `<p class="hint ${entregaSel === "recoger" ? "" : "hidden"}" id="dirLocal" style="font-size:12px;margin:4px 0 0">📍 ${esc(d.entrega.dir)}</p>` : ""}
+    <label class="fl" for="kN">Tu nombre</label><input class="in" id="kN" maxlength="40" value="${esc(cli.n || "")}" autocomplete="name">
+    <label class="fl" for="kT">Tu celular</label><input class="in" id="kT" type="tel" inputmode="tel" maxlength="20" value="${esc(cli.t || "")}" autocomplete="tel">
+    <div id="boxDir" class="${entregaSel === "dom" ? "" : "hidden"}"><label class="fl" for="kD">Dirección</label><input class="in" id="kD" maxlength="100" value="${esc(cli.d || "")}" autocomplete="street-address" placeholder="Ej: Cra 80 #45-20, apto 301">
+      <label class="fl" for="kB">Barrio</label><input class="in" id="kB" maxlength="50" value="${esc(cli.b || "")}"></div>
+    ${pagos.length ? `<label class="fl">¿Cómo vas a pagar?</label><div class="chips">${pagos.map(x => `<button class="chip ${pagoSel === x ? "on" : ""}" data-pg="${esc(x)}">${x === "Efectivo" ? "💵 " : "💳 "}${esc(x)}</button>`).join("")}</div>` : ""}
+    <label class="fl" for="kNo">Nota (opcional)</label><input class="in" id="kNo" maxlength="140" placeholder="Ej: sin cebolla, timbre dañado">
+    <button class="btn wa wide" id="kEnviar" style="margin-top:14px;font-size:16px">📲 Enviar pedido por WhatsApp</button>
+    <button class="btn ghost wide" style="margin-top:8px" data-x>Seguir comprando</button>`, sh => {
+    sh.querySelector("[data-x]").onclick = () => { closeSheet(); pintarTienda(); };
+    sh.querySelectorAll("[data-en]").forEach(b => b.onclick = () => { entregaSel = b.dataset.en; sh.querySelectorAll("[data-en]").forEach(x => x.classList.toggle("on", x === b)); sh.querySelector("#boxDir").classList.toggle("hidden", entregaSel !== "dom"); const dl = sh.querySelector("#dirLocal"); if (dl) dl.classList.toggle("hidden", entregaSel !== "recoger"); pintarCarro(); });
+    sh.querySelectorAll("[data-pg]").forEach(b => b.onclick = () => { pagoSel = b.dataset.pg; sh.querySelectorAll("[data-pg]").forEach(x => x.classList.toggle("on", x === b)); });
+    sh.querySelector("#kEnviar").onclick = enviarPedido;
+    pintarCarro();
+  }, () => pintarTienda());
+}
+function pintarCarro() {
+  const box = $("#cartList"); if (!box) return;
+  const it = itemsCarro(), env = entregaSel === "dom" ? num(T.data.entrega.costo) : 0;
+  if (!it.length) { closeSheet(); pintarTienda(); return; }
+  box.innerHTML = it.map(x => `<div class="mv"><div class="th sm2">${x.p.img ? `<img src="${esc(x.p.img)}" alt="">` : "🛍️"}</div><div class="tx"><b>${esc(x.p.n)}</b><small>${plata(x.p.p)} c/u</small></div>
+      <div class="qty sm"><button data-menos="${x.p.id}">−</button><span>${x.q}</span><button data-mas="${x.p.id}">＋</button></div></div>`).join("")
+    + `${env ? `<div class="mv"><div class="tx"><b>🛵 Domicilio</b></div><div class="v">${plata(env)}</div></div>` : ""}<div class="tot"><span>Total</span><b>${plata(subtotal() + env)}</b></div>`;
+  box.querySelectorAll("[data-mas]").forEach(b => b.onclick = () => sumar(b.dataset.mas, 1));
+  box.querySelectorAll("[data-menos]").forEach(b => b.onclick = () => sumar(b.dataset.menos, -1));
+}
+async function enviarPedido() {
+  const v = s => ($(s) ? $(s).value.trim() : "");
+  const nombre = v("#kN"), tel = v("#kT"), dir = v("#kD"), barrio = v("#kB"), nota = v("#kNo");
+  if (!nombre) { toast("Escribe tu nombre"); $("#kN").focus(); return; }
+  if (!telWa(tel)) { toast("Escribe tu celular"); $("#kT").focus(); return; }
+  if (entregaSel === "dom" && !dir) { toast("Escribe la dirección de entrega"); $("#kD").focus(); return; }
+  try { localStorage.setItem("dlcat_cliente", JSON.stringify({ n: nombre, t: tel, d: dir, b: barrio })); } catch (e) {}
+  const it = itemsCarro(), env = entregaSel === "dom" ? num(T.data.entrega.costo) : 0, total = subtotal() + env;
+  const pedido = { cliente: nombre, tel, entrega: entregaSel === "dom" ? "domicilio" : "recoger", dir, barrio, pago: pagoSel, nota, envio: env, total,
+    items: it.map(x => ({ id: x.p.id, n: x.p.n, p: num(x.p.p), q: x.q })) };
+  const b = $("#kEnviar"); b.disabled = true; b.textContent = "Enviando…";
+  // Se abre WhatsApp en el mismo toque (los celulares bloquean ventanas abiertas después de esperar)
+  const w = window.open("", "_blank");
+  let numero = null;
+  try { const r = await rpc("catalogo_pedir", { p_id: T.id, p_data: pedido }); if (r && r.ok) numero = r.numero; } catch (e) {}
+  const d = T.data, pg = d.pagos;
+  const lineas = it.map(x => `• ${x.q} x ${x.p.n} — ${plata(x.q * num(x.p.p))}`).join("\n");
+  const pagoInfo = pagoSel === "Nequi" && pg.nequi ? ` (Nequi ${pg.nequi})` : pagoSel === "Bre-B" && pg.llave ? ` (llave ${pg.llave})` : "";
+  const msg = `Hola ${d.negocio} 👋 Vengo de tu catálogo. Quiero hacer este pedido:\n\n🧾 *Pedido${numero ? " #" + numero : ""}*\n${lineas}\n${env ? `\nSubtotal: ${plata(subtotal())}\n🛵 Domicilio: ${plata(env)}` : ""}\n*Total: ${plata(total)}*\n\n👤 ${nombre} · ${tel}\n${entregaSel === "dom" ? `🛵 Domicilio: ${dir}${barrio ? ", " + barrio : ""}` : "🏪 Paso a recogerlo"}${pagoSel ? `\n💳 Pago: ${pagoSel}${pagoInfo}` : ""}${nota ? `\n📝 ${nota}` : ""}`;
+  const url = `https://wa.me/${telWa(d.wa)}?text=${encodeURIComponent(msg)}`;
+  if (w) w.location.href = url; else location.href = url;
+  T.carro = {}; guardarCarro(); closeSheet(); pintarTienda();
+  openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Pedido listo!</h3>
+    <p class="hint" style="text-align:center">Se abrió WhatsApp con tu pedido${numero ? ` <b>#${numero}</b>` : ""}. <b>Toca enviar</b> en WhatsApp para que ${esc(d.negocio)} lo reciba.</p>
+    <a class="btn wa wide" href="${esc(url)}" target="_blank" rel="noopener">📲 Abrir WhatsApp otra vez</a>
+    <button class="btn ghost wide" style="margin-top:8px" data-x>Volver al catálogo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+}
+
+// ================= PLANES Y CÓDIGOS PRO =================
+const urlApp = () => location.origin + location.pathname;
+function pedirPro(msg) {
+  openSheet(`<h3>👑 Función PRO</h3><p class="hint">${msg}</p><div class="acts"><button class="btn ghost" data-n>Ahora no</button><button class="btn gold" data-y>👑 Ver planes</button></div>`,
+    sh => { sh.querySelector("[data-n]").onclick = closeSheet; sh.querySelector("[data-y]").onclick = () => { closeSheet(); setTimeout(abrirPlanes, 150); }; });
+}
+function abrirPlanes() {
+  const pro = esPro();
+  openSheet(`<h3>👑 Planes de DL CATÁLOGO</h3><p class="hint">Empieza gratis. Pásate a PRO con un <b>pago único</b>, sin mensualidades. Con una o dos ventas por tu catálogo, ya se pagó solo.</p>
+    <div class="plans">
+      <div class="plan"><h5>Gratis</h5><div class="pr">$0<small>para siempre</small></div><ul><li>📸 Hasta ${CFG.GRATIS.productos} productos con foto</li><li>🔗 Tu enlace para compartir</li><li>🛒 Pedidos ilimitados por WhatsApp</li><li>📦 Control de pedidos</li><li>🏷️ Lleva el anuncio de DL CATÁLOGO</li></ul></div>
+      <div class="plan pro"><h5>PRO 👑</h5><div class="pr">${EN_CO ? `$${fmt(CFG.PRECIO_PRO)}<small>pago único · COP</small><small style="color:#b45309">🌎 Latinoamérica: US$${CFG.PRECIO_USD}</small>` : `US$${CFG.PRECIO_USD}<small>pago único · dólares</small><small style="color:#b45309">🇨🇴 Colombia: $${fmt(CFG.PRECIO_PRO)} COP</small>`}</div><ul><li>♾️ Hasta ${CFG.PRO_MAX} productos</li><li>✨ Catálogo sin anuncio de DL</li><li>📢 Aviso destacado arriba</li><li>⭐ Productos destacados</li><li>📲 Hasta ${CFG.MAX_CEL} celulares</li></ul></div>
+    </div>
+    ${S.pro && S.pro.dueno ? `<div class="okbox">👑 <b>Plan ilimitado de DL COMPANY</b> (dueño) activo en este celular.</div>` : pro ? `<div class="okbox">✅ PRO activo${S.pro ? ` · Código <b>${esc(S.pro.codigo)}</b>` : " en tu catálogo"}</div>` : ""}
+    ${pro ? "" : `
+    <label class="fl" for="paisPago">🌎 ¿Desde qué país pagas?</label>
+    <select class="in" id="paisPago">${PAISES.map(g => g[0] ? `<optgroup label="${g[0]}">${g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}</option>`).join("")}</optgroup>` : g[1].map(x => `<option value="${x[1]}" ${x[1] === paisGuardado() ? "selected" : ""}>${x[0]} ${x[1]}${x[1] === "Colombia" ? " (pago en pesos)" : ""}</option>`).join("")).join("")}</select>
+    <div id="pagoBox" style="margin-top:10px"></div>
+    <label class="fl" for="codIn">🎟️ ¿Ya pagaste? Activar membresía</label>
+    <div class="row"><input class="in" id="codIn" placeholder="XXXXX-XXXXXX" autocapitalize="characters" maxlength="14" style="text-transform:uppercase;letter-spacing:1px"><button class="btn gold" id="codBtn" style="flex:none">Activar</button></div>`}
+    <p class="hint" style="margin:12px 0 0;font-size:12px">Consulta la <a href="legal.html#reembolsos" target="_blank" rel="noopener" style="color:var(--teal)">política de reembolsos</a>.</p>
+    <button class="btn ghost wide" style="margin-top:12px" data-x>Cerrar</button>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      const sel = sh.querySelector("#paisPago");
+      if (sel) { sel.onchange = () => { try { localStorage.setItem("dlcat_pais", sel.value); } catch (e) {} pintarPago(sel.value); }; pintarPago(sel.value); }
+      const b = sh.querySelector("#codBtn");
+      if (b) b.onclick = async () => { b.disabled = true; b.textContent = "…"; const ok = await canjearCodigo(sh.querySelector("#codIn").value); if (!ok && $("#codBtn")) { $("#codBtn").disabled = false; $("#codBtn").textContent = "Activar"; } };
+    });
+}
+function pintarPago(pais) {
+  const box = $("#pagoBox"); if (!box) return;
+  if (pais === "Colombia") {
+    box.innerHTML = `<a class="btn wa wide" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en COLOMBIA y quiero el plan PRO ($${fmt(CFG.PRECIO_PRO)} COP pago único). ¿Cómo pago?`)}">🇨🇴 Quiero PRO · $${fmt(CFG.PRECIO_PRO)} COP</a>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>💳 ¿Cómo pagas desde Colombia?</b> Por <b>Nequi</b> o <b>llave Bre-B</b> (desde cualquier banco). Toca el botón, nos escribes por WhatsApp, te enviamos los datos de pago y apenas nos mandas el comprobante te enviamos tu <b>código de activación</b>. Escríbelo aquí abajo en <b>Activar membresía</b> y listo.</p>`;
+  } else {
+    box.innerHTML = `<button class="btn wide" type="button" id="payDodo" style="background:linear-gradient(135deg,#60a5fa,#8b5cf6)">💳 Pagar con tarjeta · US$${CFG.PRECIO_USD}${pais !== "Otro país" ? ` desde ${esc(pais)}` : ""}</button>
+      <p class="hint" style="margin:8px 0 0;font-size:12.5px"><b>¿Cómo pagar?</b> Pagas <b>US$${CFG.PRECIO_USD} una sola vez</b> con tarjeta de crédito o débito. Al terminar, <b>vuelve a la app y PRO se activa solo</b> en este celular.</p>`;
+    $("#payDodo").onclick = () => {
+      if (CFG.DODO_LINK) window.open(CFG.DODO_LINK + (CFG.DODO_LINK.includes("?") ? "&" : "?") + "metadata_app=DL_CATALOGO&metadata_ref=" + pagoRef(true).ref + "&metadata_pais=" + encodeURIComponent(pais) + "&redirect_url=" + encodeURIComponent(urlApp() + "?pago=ok"), "_blank", "noopener");
+      else window.open(waLink(`Hola DL Company 👋 Vengo de la app ${APP}. Estoy en ${pais.toUpperCase()} y quiero pagar con tarjeta el plan PRO (US$${CFG.PRECIO_USD} pago único).`), "_blank", "noopener");
+    };
+  }
+}
+async function canjearCodigo(codigo, callado) {
+  codigo = String(codigo || "").toUpperCase().replace(/\s/g, "");
+  if (/^[A-Z0-9]{11}$/.test(codigo)) codigo = codigo.slice(0, 5) + "-" + codigo.slice(5);
+  if (!/^[A-Z0-9]{5}-[A-Z0-9]{6}$/.test(codigo)) { toast("⚠️ El código tiene este formato: XXXXX-XXXXXX"); return false; }
+  if (!navigator.onLine) { toast("📶 Necesitas internet para activar PRO"); return false; }
+  try {
+    const r = await rpc("catalogo_canjear", { p_codigo: codigo, p_dispositivo: S.device });
+    if (r && r.ok) {
+      S.pro = { codigo, ts: Date.now(), check: Date.now() }; guardarLocal(); vibrar([30, 40, 30]);
+      if (callado) return true;
+      closeSheet(); render();
+      await publicar();
+      openSheet(`<div style="text-align:center;font-size:56px">👑</div><h3 style="text-align:center">¡Ya tienes DL CATÁLOGO PRO!</h3><p class="hint" style="text-align:center">Sube hasta ${CFG.PRO_MAX} productos, tu catálogo ya no lleva el anuncio de DL y puedes poner un aviso destacado.</p><button class="btn wide" data-x>¡Listo!</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+      return true;
+    }
+    toast("❌ " + ((r && r.msg) || "Código no válido."));
+  } catch (e) { toast("⚠️ Sin conexión. Intenta de nuevo."); }
+  return false;
+}
+async function revisarPro(ya) {
+  if (!S.pro || !navigator.onLine) return;
+  if (!ya && Date.now() - (S.pro.check || 0) < 3 * 864e5) return;
+  try {
+    const ok = await rpc("catalogo_verificar", { p_codigo: S.pro.codigo, p_dispositivo: S.device });
+    if (ok === true) { S.pro.check = Date.now(); guardarLocal(); }
+    else if (ok === false) { S.pro = null; guardarLocal(); render(); publicar(); toast("Tu código PRO ya no está activo en este celular"); }
+  } catch (e) {}
+}
+// ===== Pago con tarjeta (Dodo): activación automática =====
+// Antes de pagar se crea una referencia secreta en este celular; Dodo la devuelve a la
+// función de pagos, que crea el código PRO. La app lo pregunta y se activa sola.
+const PAGO_REF_KEY = "dl_pagoref_catalogo";
+function borrarPagoRef() { try { localStorage.removeItem(PAGO_REF_KEY); } catch (e) {} }
+function pagoRef(nuevo) {
+  let r = null; try { r = JSON.parse(localStorage.getItem(PAGO_REF_KEY) || "null"); } catch (e) {}
+  if (nuevo && (!r || !r.ref || Date.now() - r.ts > 30 * 864e5)) {
+    const a = new Uint8Array(18); crypto.getRandomValues(a);
+    r = { ref: Array.from(a, b => b.toString(16).padStart(2, "0")).join(""), ts: Date.now() };
+    try { localStorage.setItem(PAGO_REF_KEY, JSON.stringify(r)); } catch (e) {}
+  }
+  return r || { ref: "" };
+}
+let buscandoPago = false;
+async function buscarPagoTarjeta(intentos) {
+  const r = pagoRef(false);
+  if (!r.ref || buscandoPago || !navigator.onLine) return false;
+  if (S.pro || Date.now() - r.ts > 30 * 864e5) { borrarPagoRef(); return false; }
+  buscandoPago = true;
+  try {
+    for (let i = 0; i < (intentos || 1); i++) {
+      if (i) await new Promise(ok => setTimeout(ok, 5000));
+      let j = null; try { j = await rpc("pago_tarjeta_codigo", { p_app: "catalogo", p_ref: r.ref }); } catch (e) {}
+      if (j && j.ok && j.codigo) {
+        closeSheet();
+        const ok = await canjearCodigo(j.codigo);
+        if (ok) { borrarPagoRef(); setTimeout(() => toast("💳 Pago recibido · Tu código: " + j.codigo), 2800); }
+        return ok;
+      }
+    }
+  } finally { buscandoPago = false; }
+  return false;
+}
+// Al volver de la página de pago (?pago=ok) o al regresar a la app
+function revisarRegresoPago() {
+  let ok = false; try { ok = new URLSearchParams(location.search).get("pago") === "ok"; } catch (e) {}
+  document.addEventListener("visibilitychange", () => { if (document.visibilityState === "visible") buscarPagoTarjeta(3); });
+  if (!ok) { setTimeout(() => buscarPagoTarjeta(1), 2500); return; }
+  try { history.replaceState(null, "", location.pathname); } catch (e) {}
+  setTimeout(async () => {
+    openSheet(`<div style="text-align:center;font-size:56px">⏳</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+      <p class="hint" style="text-align:center">Estamos confirmando tu pago para activar <b>DL CATÁLOGO PRO</b> en este celular. Tarda unos segundos…</p>`, null);
+    if (await buscarPagoTarjeta(14)) return;
+    if (S.pro) { closeSheet(); return; }
+    closeSheet();
+    openSheet(`<div style="text-align:center;font-size:56px">🎉</div><h3 style="text-align:center">¡Gracias por tu pago!</h3>
+      <p class="hint" style="text-align:center">Tu pago aún se está confirmando. <b>DL CATÁLOGO PRO se activará solo</b> en unos minutos cuando vuelvas a abrir la app en este celular. Si no se activa, escríbenos y te ayudamos.</p>
+      <a class="btn wa wide" style="margin-bottom:8px" target="_blank" rel="noopener" href="${waLink(`Hola DL Company 👋 Vengo de la app DL CATÁLOGO. Ya pagué con tarjeta el plan PRO (US$${CFG.PRECIO_USD}) y no se activó solo. ¿Me ayudan?`)}">💬 Escribir por WhatsApp</a>
+      <button class="btn ghost wide" data-x>Listo</button>`, sh => { sh.querySelector("[data-x]").onclick = closeSheet; });
+  }, 1200);
+}
+$("#plansBtn").onclick = abrirPlanes;
+$("#fPlans").onclick = abrirPlanes;
+
+// ================= PANEL DE ADMINISTRADOR DL COMPANY =================
+// Se abre tocando 5 veces el logo de DL COMPANY (pie de página), con ?admin en el enlace,
+// o desde Más → Panel de administrador (aparece en el celular donde ya entraste una vez).
+let logoTaps = 0, logoT = 0;
+// Entrada secreta: 5 toques seguidos al logo de DL CATÁLOGO (encabezado) o al de DL COMPANY (pie de página)
+const tapsLogo = () => { if (Date.now() - logoT > 1500) logoTaps = 0; logoT = Date.now(); if (++logoTaps >= 5) { logoTaps = 0; abrirAdmin(); } };
+$("#dlfLogo").addEventListener("click", tapsLogo);
+$("#topLogo").addEventListener("click", tapsLogo);
+// Botón 🛠️ del encabezado: solo aparece en el celular donde el administrador ya ingresó
+function pintarAdmBtn() { $("#admBtn").classList.toggle("hidden", !esAdminCel()); }
+$("#admBtn").onclick = () => abrirAdmin();
+// Mensaje de entrega del código (mismo formato en todas las apps de DL COMPANY)
+function msgCodigo(c) {
+  return `¡Listo! ✅ Recibí tu pago, muchas gracias 🙌\n\nTu plan 👑 *PRO* de *DL CATÁLOGO* ya está listo 🎉 Este es tu código de activación:\n\n*${c}*\n\n👉 Abre la app (${urlApp()}), toca *👑 Ver planes* y escribe el código en *Activar membresía*. El plan PRO es de pago único: queda activo para siempre en tu catálogo.\n\nSi no ves el cambio, cierra y vuelve a abrir la app.\n\nGracias por confiar en nosotros 💚\n*DL COMPANY -TECHNOLOGY-*`;
+}
+function visita(ev, porDia) {
+  try {
+    if (localStorage.getItem("dl_notrack") === "1") return;
+    const d = new Date(Date.now() - 5 * 3600e3).toISOString().slice(0, 10), k = "dlcv_" + ev + (porDia ? "_" + d : ""), St = porDia ? localStorage : sessionStorage;
+    if (St.getItem(k)) return; St.setItem(k, "1");
+    rpc("anotar_visita", { p_app: "catalogo", p_evento: ev }).catch(() => {});
+  } catch (e) {}
+}
+// Si la nota tiene un celular colombiano, el botón Enviar abre el chat de ese cliente
+function telDe(nota) { const d = String(nota || "").replace(/\D/g, ""); const m = d.match(/(?:57)?(3\d{9})/); return m ? "57" + m[1] : ""; }
+function waA(tel, msg) { return `https://wa.me/${tel || ""}?text=${encodeURIComponent(msg)}`; }
+const fCorta = ts => ts ? new Date(ts).toLocaleDateString("es-CO", { day: "numeric", month: "short", year: "2-digit" }) : "—";
+const ADMIN_EMAIL = "d.l.company.2026@gmail.com";
+const ADM = { ses: null, vista: "resumen", codigos: null, filtro: "todos", busca: "", nuevos: [] };
+try { ADM.ses = JSON.parse(localStorage.getItem("dlcat_adm_ses")) || null; } catch (e) {}
+const esAdminCel = () => !!ADM.ses || (() => { try { return localStorage.getItem("dlcat_admin") === "1"; } catch (e) { return false; } })();
+function guardarSes(j) {
+  ADM.ses = { token: j.access_token, refresh: j.refresh_token, exp: Date.now() + (j.expires_in || 3600) * 1000 - 60000, email: (j.user && j.user.email) || ADMIN_EMAIL };
+  try { localStorage.setItem("dlcat_adm_ses", JSON.stringify(ADM.ses)); localStorage.setItem("dlcat_admin", "1"); localStorage.setItem("dl_notrack", "1"); } catch (e) {}
+}
+function borrarSes() { ADM.ses = null; try { localStorage.removeItem("dlcat_adm_ses"); } catch (e) {} }
+async function authPost(grant, body) {
+  const r = await fetch(`${CFG.SUPABASE_URL}/auth/v1/token?grant_type=${grant}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY }, body: JSON.stringify(body) });
+  const j = await r.json().catch(() => ({}));
+  if (!r.ok) throw new Error(/invalid/i.test(j.error_description || j.msg || j.error || "") ? "Correo o contraseña incorrectos." : (j.error_description || j.msg || "No se pudo ingresar."));
+  return j;
+}
+async function tokenAdmin() {
+  if (!ADM.ses) throw new Error("sesion");
+  if (Date.now() < ADM.ses.exp) return ADM.ses.token;
+  try { guardarSes(await authPost("refresh_token", { refresh_token: ADM.ses.refresh })); return ADM.ses.token; }
+  catch (e) { borrarSes(); loginAdmin("Tu sesión se venció. Ingresa de nuevo."); throw new Error("sesion"); }
+}
+async function admRpc(fn, args) {
+  const t = await tokenAdmin();
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/${fn}`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify(Object.assign({ p_clave: null }, args || {})) });
+  const tx = await r.text(); let j = null; try { j = JSON.parse(tx); } catch (e) {}
+  if (!r.ok) throw new Error((j && (j.message || j.hint)) || ("Error " + r.status));
+  if (j && j.ok === false && /Clave|Solo/.test(j.msg || "")) { borrarSes(); loginAdmin("Esta cuenta no es administradora de DL COMPANY."); throw new Error("sesion"); }
+  return j;
+}
+// Plan ilimitado del dueño en este celular
+async function activarProDueno() {
+  try {
+    const r = await admRpc("catalogo_admin_pro", { p_dispositivo: S.device });
+    if (r && r.ok) { const nuevo = !S.pro || S.pro.codigo !== r.codigo; S.pro = { codigo: r.codigo, ts: Date.now(), check: Date.now(), dueno: true }; guardarLocal(); if (nuevo) toast("👑 Plan ilimitado de DL COMPANY activo en este celular"); if (S.tienda) publicar(); }
+  } catch (e) {}
+}
+function abrirAdmin() {
+  if (TOUR) endTour();
+  if ($("#scrim").classList.contains("on")) closeSheet();
+  $("#adm").classList.add("on"); document.body.style.overflow = "hidden";
+  if (ADM.ses) { pintarAdmin(); activarProDueno(); } else loginAdmin();
+}
+function cerrarAdmin() { $("#adm").classList.remove("on"); document.body.style.overflow = ""; render(); pintarAdmBtn(); }
+$("#admClose").onclick = cerrarAdmin;
+function loginAdmin(msg) {
+  $("#admTabs").classList.add("hidden"); $("#admSalir").classList.add("hidden");
+  $("#admBody").innerHTML = `<div class="card" style="max-width:420px;margin:24px auto">
+    <img src="dl-company.png" alt="" style="width:86px;height:86px;border-radius:16px;margin:4px auto 10px;display:block">
+    <h3 style="justify-content:center">🔐 Ingreso de administrador</h3>
+    <p class="hint" style="text-align:center">Solo para DL COMPANY -TECHNOLOGY-. Usa el mismo correo y contraseña de tu cuenta de DL COMANDA PRO.</p>
+    ${msg ? `<div class="pend">${esc(msg)}</div>` : ""}
+    <label class="fl" for="amEmail">Correo</label>
+    <input class="in" id="amEmail" type="email" autocomplete="username" inputmode="email" value="${ADMIN_EMAIL}">
+    <label class="fl" for="amPass">Contraseña</label>
+    <div class="row"><input class="in" id="amPass" type="password" autocomplete="current-password" placeholder="Tu contraseña"><button class="btn ghost" id="amVer" type="button" style="flex:0 0 52px" aria-label="Ver contraseña">👁️</button></div>
+    <button class="btn wide" id="amBtn" style="margin-top:12px">Ingresar</button>
+    <p class="hint" style="font-size:12px;text-align:center;margin:10px 0 0">¿Olvidaste la contraseña? Cámbiala desde DL COMANDA PRO y úsala aquí.</p></div>`;
+  const e = $("#amEmail"), p = $("#amPass"), b = $("#amBtn");
+  $("#amVer").onclick = () => { p.type = p.type === "password" ? "text" : "password"; };
+  setTimeout(() => p.focus(), 200);
+  const entrar = async () => {
+    if (!e.value.trim() || !p.value) { toast("Escribe tu correo y contraseña"); return; }
+    if (!navigator.onLine) { toast("📶 Necesitas internet"); return; }
+    b.disabled = true; b.textContent = "Ingresando…";
+    try {
+      guardarSes(await authPost("password", { email: e.value.trim().toLowerCase(), password: p.value }));
+      const r = await admRpc("catalogo_admin_resumen");
+      ADM.resumen = r; ADM.vista = "resumen";
+      await activarProDueno();
+      pintarAdmin(true); pintarAdmBtn(); toast("👋 Bienvenido, administrador");
+    } catch (er) { if (er.message !== "sesion") loginAdmin(er.message || "Sin conexión"); }
+  };
+  b.onclick = entrar; p.onkeydown = ev => { if (ev.key === "Enter") entrar(); };
+}
+$("#admSalir").onclick = async () => { if (await confirmar("🚪 Cerrar sesión", "Sales del panel de administrador en este celular. Tu plan ilimitado sigue activo.", "Cerrar sesión")) { borrarSes(); ADM.codigos = null; loginAdmin(); } };
+document.querySelectorAll("#admTabs [data-av]").forEach(b => b.onclick = () => { ADM.vista = b.dataset.av; pintarAdmin(); });
+async function pintarAdmin(yaTengoResumen) {
+  $("#admTabs").classList.remove("hidden"); $("#admSalir").classList.remove("hidden");
+  document.querySelectorAll("#admTabs [data-av]").forEach(b => b.classList.toggle("on", b.dataset.av === ADM.vista));
+  const body = $("#admBody");
+  body.innerHTML = `<p class="hint" style="text-align:center;margin-top:30px">Cargando…</p>`;
+  try {
+    if (ADM.vista === "resumen") { if (!yaTengoResumen || !ADM.resumen) ADM.resumen = await admRpc("catalogo_admin_resumen"); body.innerHTML = admResumen(ADM.resumen); }
+    else if (ADM.vista === "codigos") { const r = await admRpc("catalogo_codigos_lista"); ADM.codigos = r.codigos || []; body.innerHTML = admCodigos(); }
+    else if (ADM.vista === "tiendas") { const r = await admRpc("catalogo_tiendas_lista"); ADM.tiendas = r.tiendas || []; body.innerHTML = admTiendas(); }
+    else if (ADM.vista === "visitas") body.innerHTML = `<div class="card">${await visitasHTML()}</div>`;
+    montarAdmin();
+  } catch (e) { if (e.message !== "sesion") body.innerHTML = `<div class="pend">⚠️ ${esc(e.message || "Sin conexión")}. <button class="btn sm" id="admReint">Reintentar</button></div>`; const b = $("#admReint"); if (b) b.onclick = () => pintarAdmin(); }
+}
+const tileA = (n, t, c) => `<div class="kpi ${c || ""}" style="cursor:default"><div class="n" style="font-size:22px">${n}</div><div class="t">${t}</div></div>`;
+function admResumen(r) {
+  const meses = r.por_mes || [], mx = Math.max(1, ...meses.map(m => m.n));
+  const nombreMes = k => new Date(k + "-15T12:00").toLocaleDateString("es-CO", { month: "short", year: "2-digit" });
+  return `<div class="card" style="background:linear-gradient(135deg,#16a34a,#0f766e);color:#fff;border:0">
+      <div style="font-size:12.5px;font-weight:800;opacity:.9">💰 Ventas de DL CATÁLOGO PRO (códigos activados)</div>
+      <div style="font-size:30px;font-weight:900;margin:2px 0">${plata(r.activados * CFG.PRECIO_PRO)}</div>
+      <div style="font-size:12.5px;opacity:.9">${r.activados} venta${r.activados === 1 ? "" : "s"} × ${plata(CFG.PRECIO_PRO)} · valor estimado en pesos${r.activados_hoy ? ` · <b>${r.activados_hoy} hoy</b>` : ""}</div>
+    </div>
+    <button class="btn gold wide" id="admNuevo" style="margin-bottom:12px">➕ Generar código para un cliente</button>
+    <div class="kpis">
+      ${tileA(r.codigos, "🎟️ Códigos generados" + (r.generados_hoy ? ` · ${r.generados_hoy} hoy` : ""), "b")}
+      ${tileA(r.activados, "✅ Activados (clientes PRO)", "g")}
+      ${tileA(r.sin_usar, "⏳ Entregados sin activar", r.sin_usar ? "o" : "")}
+      ${tileA(r.anulados, "⛔ Anulados", r.anulados ? "r" : "")}
+      ${tileA(r.celulares, "📲 Celulares con PRO", "b")}
+      ${tileA(`${r.tiendas}<small style="font-size:12px;color:var(--mid)"> · ${r.tiendas_7d} activas</small>`, "🏪 Catálogos creados", "g")}
+      ${tileA(`${r.pedidos}<small style="font-size:12px;color:var(--mid)"> · ${r.pedidos_hoy} hoy</small>`, "🛍️ Pedidos recibidos (todas las tiendas)", "b")}
+    </div>
+    <div class="card"><h3>📅 Activaciones por mes</h3>
+      ${meses.length ? meses.map(m => `<div style="margin:6px 0"><small style="font-weight:800;color:var(--mid)">${nombreMes(m.mes)}</small><b style="float:right">${m.n} · ${plata(m.n * CFG.PRECIO_PRO)}</b><div class="bar"><i style="width:${m.n * 100 / mx}%"></i></div></div>`).join("") : `<p class="hint" style="margin:0">Aún no hay códigos activados. Cuando un cliente active su código aparecerá aquí.</p>`}
+    </div>
+    <div class="card"><h3>🧾 Cómo vender un código</h3>
+      <p class="hint" style="margin:0">1) El cliente te escribe por WhatsApp desde la app. 2) Te paga por <b>Nequi</b> o <b>llave Bre-B</b>. 3) Aquí tocas <b>Generar código</b>, pones su nombre y celular en la nota y tocas <b>Enviar</b>: se abre su chat con el mensaje listo. 4) Él lo escribe en <b>Activar membresía</b>.</p>
+    </div>`;
+}
+function admCodigos() {
+  const q = norm(ADM.busca), f = ADM.filtro;
+  const est = c => !c.activo ? "anulado" : c.primer_uso ? "activado" : "sinusar";
+  const lista = (ADM.codigos || []).filter(c => (f === "todos" || est(c) === f) && (!q || norm(c.codigo + " " + (c.nota || "") + " " + (c.tienda || "")).includes(q)));
+  const n = k => (ADM.codigos || []).filter(c => k === "todos" || est(c) === k).length;
+  return `<div class="card"><h3>➕ Generar códigos</h3>
+      <div class="row"><input class="in" id="gNota" maxlength="80" placeholder="Cliente y celular (ej: Ana 3001234567)"><input class="in" id="gCant" type="number" min="1" max="50" value="1" style="flex:0 0 70px;text-align:center" aria-label="Cantidad"></div>
+      <button class="btn gold wide" id="gBtn" style="margin-top:8px">🎟️ Generar</button>
+      <div id="gOut">${ADM.nuevos.length ? nuevosHTML() : ""}</div>
+    </div>
+    <div class="search"><input class="in" id="cBusca" placeholder="🔎 Buscar por código, cliente o celular" value="${esc(ADM.busca)}"></div>
+    <div class="chips">${[["todos", "Todos"], ["sinusar", "⏳ Sin activar"], ["activado", "✅ Activados"], ["anulado", "⛔ Anulados"]].map(([k, t]) => `<button class="chip ${f === k ? "on" : ""}" data-cf="${k}">${t} · ${n(k)}</button>`).join("")}</div>
+    <div class="card">${lista.length ? lista.map(c => `<div class="li" style="align-items:flex-start">
+        <div class="tx" style="cursor:default"><b style="letter-spacing:1px">${esc(c.codigo)}</b>
+          <small>${esc(c.nota || "sin nota")}</small>
+          <small>${est(c) === "anulado" ? `<span class="tag r">⛔ Anulado</span>` : est(c) === "activado" ? `<span class="tag g">✅ Activado ${fCorta(c.primer_uso)}</span>` : `<span class="tag o">⏳ Sin activar</span>`}<span class="tag k">📲 ${c.usos}/${c.max_dispositivos}</span>${c.tienda ? `<span class="tag b">🏪 ${esc(c.tienda)}</span>` : ""}<span style="font-size:11px">Creado ${fCorta(c.creado)}</span></small>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px">
+            <a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(c.nota), msgCodigo(c.codigo))}">📤 Enviar</a>
+            <button class="btn ghost sm" data-cp="${esc(c.codigo)}">📋</button>
+            <button class="btn ghost sm" data-nt="${esc(c.codigo)}" title="Editar nota">✏️</button>
+            ${c.usos ? `<button class="btn ghost sm" data-lib="${esc(c.codigo)}" title="Liberar celulares">♻️ Liberar</button>` : ""}
+            <button class="btn ${c.activo ? "ghost" : ""} sm" data-act="${esc(c.codigo)}|${c.activo ? 0 : 1}" ${c.activo ? `style="color:var(--red)"` : ""}>${c.activo ? "⛔ Anular" : "✔ Reactivar"}</button>
+          </div></div></div>`).join("") : `<div class="empty"><div class="big">🎟️</div><p>${ADM.codigos.length ? "No hay códigos con ese filtro." : "Aún no has generado códigos."}</p></div>`}</div>`;
+}
+function nuevosHTML() {
+  return `<div class="okbox" style="margin-top:10px"><b>✅ Códigos nuevos</b> (ya copiados)</div>${ADM.nuevos.map(x => `<div class="li"><div class="tx" style="cursor:default"><b style="letter-spacing:1px;font-size:17px">${x.c}</b><small>${esc(x.nota || "")}</small></div><a class="btn wa sm" target="_blank" rel="noopener" href="${waA(telDe(x.nota), msgCodigo(x.c))}">📤 Enviar</a></div>`).join("")}`;
+}
+function admTiendas() {
+  const q = norm(ADM.buscaT || ""), l = (ADM.tiendas || []).filter(t => !q || norm(t.id + " " + (t.negocio || "") + " " + (t.wa || "")).includes(q));
+  return `<div class="search"><input class="in" id="tBusca" placeholder="🔎 Buscar tienda" value="${esc(ADM.buscaT || "")}"></div>
+    <div class="card">${l.length ? l.map(t => `<div class="li" style="align-items:flex-start"><div class="tx" style="cursor:default"><b>${esc(t.negocio || t.id)} ${t.pro ? `<span class="tag y">👑 PRO</span>` : ""}${t.activo ? "" : `<span class="tag r">⛔ Suspendida</span>`}</b>
+      <small>🔗 ${esc(t.id)} · 📸 ${t.productos} productos · 👀 ${t.visitas} visitas · 🛍️ ${t.pedidos} pedidos</small><small>Creada ${fCorta(t.creado)} · cambios ${hace(t.actualizado)}</small>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;margin-top:6px"><a class="btn ghost sm" href="${esc(enlace(t.id))}" target="_blank" rel="noopener">👀 Ver</a>${t.wa ? `<a class="btn wa sm" target="_blank" rel="noopener" href="https://wa.me/${esc(t.wa)}?text=${encodeURIComponent("Hola 👋 Te escribe DL COMPANY, de DL CATÁLOGO.")}">💬 Escribir</a>` : ""}
+      <button class="btn ghost sm" data-ta="${esc(t.id)}|${t.activo ? 0 : 1}" ${t.activo ? `style="color:var(--red)"` : ""}>${t.activo ? "⛔ Suspender" : "✔ Reactivar"}</button></div></div></div>`).join("") : `<div class="empty"><div class="big">🏪</div><p>Aún no hay catálogos.</p></div>`}</div>`;
+}
+function montarAdmin() {
+  const b = $("#admBody"), q = s => b.querySelector(s);
+  if (q("#admNuevo")) q("#admNuevo").onclick = () => { ADM.vista = "codigos"; pintarAdmin().then(() => { const n = $("#gNota"); n && n.focus(); }); };
+  if (q("#gBtn")) q("#gBtn").onclick = async () => {
+    const g = q("#gBtn"), nota = q("#gNota").value.trim();
+    g.disabled = true; g.textContent = "Generando…";
+    try {
+      const r = await admRpc("catalogo_generar", { p_cantidad: parseInt(q("#gCant").value) || 1, p_nota: nota });
+      if (!r.ok) { toast(r.msg || "No se pudo"); g.disabled = false; g.textContent = "🎟️ Generar"; return; }
+      ADM.nuevos = r.codigos.map(c => ({ c, nota })); ADM.resumen = null;
+      try { await navigator.clipboard.writeText(r.codigos.join("\n")); } catch (e) {}
+      vibrar(30); await pintarAdmin(); toast("🎟️ Código listo para enviar");
+    } catch (e) { if (e.message !== "sesion") { toast("⚠️ Sin conexión"); g.disabled = false; g.textContent = "🎟️ Generar"; } }
+  };
+  if (q("#tBusca")) { const i = q("#tBusca"); i.oninput = () => { ADM.buscaT = i.value; const pos = i.selectionStart; $("#admBody").innerHTML = admTiendas(); montarAdmin(); const n = $("#tBusca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
+  b.querySelectorAll("[data-ta]").forEach(x => x.onclick = async () => {
+    const [id, a] = x.dataset.ta.split("|");
+    if (a === "0" && !(await confirmar("⛔ Suspender catálogo", `El catálogo <b>${esc(id)}</b> deja de verse para los clientes. Úsalo solo si hay abuso.`, "Suspender", "red"))) return;
+    try { const r = await admRpc("catalogo_tienda_activa", { p_id: id, p_activo: a === "1" }); toast(r.ok ? "Listo" : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+  if (q("#cBusca")) { const i = q("#cBusca"); i.oninput = () => { ADM.busca = i.value; const pos = i.selectionStart; $("#admBody").innerHTML = admCodigos(); montarAdmin(); const n = $("#cBusca"); n.focus(); try { n.setSelectionRange(pos, pos); } catch (e) {} }; }
+  b.querySelectorAll("[data-cf]").forEach(x => x.onclick = () => { ADM.filtro = x.dataset.cf; $("#admBody").innerHTML = admCodigos(); montarAdmin(); });
+  b.querySelectorAll("[data-cp]").forEach(x => x.onclick = async () => { try { await navigator.clipboard.writeText(x.dataset.cp); toast("📋 Copiado"); } catch (e) { toast(x.dataset.cp); } });
+  b.querySelectorAll("[data-nt]").forEach(x => x.onclick = () => {
+    const c = ADM.codigos.find(k => k.codigo === x.dataset.nt);
+    openSheet(`<h3>✏️ Nota de ${esc(c.codigo)}</h3><p class="hint">Nombre y celular del cliente. Si pones el celular, el botón Enviar abre su chat directo.</p><input class="in" id="ntIn" maxlength="80" value="${esc(c.nota || "")}"><div class="acts"><button class="btn ghost" data-x>Cancelar</button><button class="btn" data-ok>Guardar</button></div>`, sh => {
+      sh.querySelector("[data-x]").onclick = closeSheet;
+      sh.querySelector("[data-ok]").onclick = async () => { try { await admRpc("catalogo_nota", { p_codigo: c.codigo, p_nota: sh.querySelector("#ntIn").value.trim() }); closeSheet(); pintarAdmin(); } catch (e) { toast("No se pudo"); } };
+    });
+  });
+  b.querySelectorAll("[data-lib]").forEach(x => x.onclick = async () => {
+    if (!(await confirmar("♻️ Liberar celulares", `El código <b>${esc(x.dataset.lib)}</b> se podrá activar de nuevo en ${CFG.MAX_CEL} celulares (útil si el cliente cambió de celular).`, "Liberar"))) return;
+    try { const r = await admRpc("catalogo_liberar", { p_codigo: x.dataset.lib }); toast(r.ok ? "♻️ Celulares liberados" : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+  b.querySelectorAll("[data-act]").forEach(x => x.onclick = async () => {
+    const [c, a] = x.dataset.act.split("|");
+    if (a === "0" && !(await confirmar("⛔ Anular código", `El cliente con el código <b>${esc(c)}</b> vuelve al plan Gratis y su catálogo vuelve a mostrar máximo ${CFG.GRATIS.productos} productos. Úsalo si se reembolsó o se compartió el código.`, "Anular", "red"))) return;
+    try { const r = await admRpc("catalogo_desactivar", { p_codigo: c, p_activo: a === "1" }); ADM.resumen = null; toast(r.ok ? (a === "1" ? "✔ Reactivado" : "⛔ Anulado") : "No se pudo"); pintarAdmin(); } catch (e) {}
+  });
+}
+async function visitasHTML() {
+  const t = await tokenAdmin();
+  const r = await fetch(`${CFG.SUPABASE_URL}/rest/v1/rpc/visitas_resumen`, { method: "POST", headers: { "Content-Type": "application/json", apikey: CFG.SUPABASE_KEY, Authorization: "Bearer " + t }, body: JSON.stringify({ p_app: "catalogo", p_dias: 30 }) });
+  if (!r.ok) return `<div class="pend">No se pudieron cargar las visitas. Revisa tu conexión.</div>`;
+  const data = await r.json(), by = {}, K = ["visitas", "anuncio", "cuenta", "activos"], tot = { visitas: 0, anuncio: 0, cuenta: 0, activos: 0 };
+  (data || []).forEach(x => { (by[x.dia] = by[x.dia] || {})[x.evento] = x.n; if (x.evento in tot) tot[x.evento] += x.n; });
+  const dias = Object.keys(by).sort().reverse(), fd = d => new Date(d + "T12:00").toLocaleDateString("es-CO", { weekday: "short", day: "numeric", month: "short" });
+  const tile = (n, t) => `<div class="kpi" style="text-align:center;padding:8px 4px;cursor:default"><div class="n" style="font-size:19px">${n}</div><div class="t" style="font-size:11px">${t}</div></div>`;
+  return `<h3>📈 Visitas y registros · 30 días</h3><p class="hint">Tus visitas como administrador no se cuentan. <b>Registros</b> = negocios que crearon su catálogo.</p>
+    <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:6px;margin:0 0 10px">${tile(tot.visitas, "Visitas")}${tile(tot.anuncio, "De anuncios")}${tile(tot.cuenta, "Registros")}${tile(tot.activos, "Activos")}</div>
+    ${dias.length ? `<div style="overflow-x:auto"><table style="width:100%;border-collapse:collapse;font-size:12.5px;text-align:center"><thead><tr style="color:var(--mid);font-size:11px"><th style="text-align:left">Día</th><th>Visitas</th><th>Anuncio</th><th>Registros</th><th>Activos</th></tr></thead><tbody>${dias.map(d => `<tr style="border-top:1px solid var(--line)"><td style="text-align:left;padding:6px 0">${fd(d)}</td>${K.map(k => `<td>${by[d][k] || 0}</td>`).join("")}</tr>`).join("")}</tbody></table></div>` : `<p class="hint">Aún no hay visitas registradas.</p>`}`;
+}
+
+// ================= GUÍA (se activa sola la primera vez) =================
+const GUIAS = {
+  inicio: () => [
+    { big: "🛍️", t: "¡Bienvenido a DL CATÁLOGO!", p: "En un minuto creas el catálogo de tu negocio. Tus clientes ven tus productos y te piden por WhatsApp. No necesitas cuenta ni correo." },
+    { el: "#wNegocio", t: "🏪 Nombre de tu negocio", p: "Así se va a ver arriba de tu catálogo. Por ejemplo <b>Dulces de la Abuela</b>." },
+    { el: "#wWa", t: "📱 Tu WhatsApp", p: "A este número te llegan los pedidos, ya organizados con el total y la dirección." },
+    { el: "#wSlugBox", t: "🔗 Tu enlace", p: "Es la dirección de tu catálogo. Se arma sola con el nombre, pero puedes cambiarla." },
+    { el: "#wCrear", t: "🛍️ Crea tu catálogo", p: "Toca aquí y listo. Después agregas tus productos con foto y precio." },
+    { el: "#wRecuperar", t: "🔑 ¿Ya tienes catálogo?", p: "Si lo creaste en otro celular, entra con tu enlace y tu clave." },
+    { el: "#guiaBtn", t: "🧭 La guía siempre a la mano", p: "Cuando quieras volver a ver esta guía, toca <b>🧭 Guía</b> aquí arriba.", fin: "¡Empezar!" }
+  ],
+  app: () => [
+    { big: "🎉", t: "¡Tu catálogo ya está en internet!", p: "Ahora te muestro cómo vender con él." },
+    { el: "#cLink", before: () => go("inicio"), t: "🔗 Tu enlace", p: "Este es tu catálogo. Compártelo en tus <b>estados de WhatsApp</b>, grupos, Instagram y Facebook. Con <b>👀 Ver</b> lo miras como lo ven tus clientes." },
+    { el: "#kpis", t: "📊 Pedidos y visitas", p: "Aquí ves los pedidos nuevos y cuántas personas visitaron tu catálogo hoy." },
+    { el: "#quick", t: "⚡ Botones rápidos", p: "<b>Agregar producto</b>, ver tus <b>pedidos</b> y <b>publicar en estados</b> con un texto listo y tu enlace." },
+    { el: "#tabProductos", before: () => go("productos"), t: "📸 Productos", p: "Todos tus productos. Con el interruptor marcas cuando algo se <b>agota</b>, y deja de poderse pedir." },
+    { el: "#fab", t: "➕ Agregar producto", p: "Toma la foto con la cámara o elígela de la galería, pon el nombre y el precio. Si está en oferta, pon el precio de antes." },
+    { el: "#tabPedidos", before: () => go("pedidos"), t: "📦 Pedidos", p: "Cada pedido te llega a <b>WhatsApp</b> y también queda aquí. Márcalo como <b>confirmado</b> y <b>entregado</b> para no perder ninguno." },
+    { el: "#cEntrega", before: () => go("tienda"), t: "🛵 Entrega y pagos", p: "En <b>Mi tienda</b> pones si haces domicilio y cuánto cuesta, y si te pagan por <b>Nequi</b>, <b>Bre-B</b> o efectivo." },
+    { el: "#cRecup", t: "🔑 Tu clave", p: "Con tu enlace y esta clave entras a tu catálogo desde otro celular. Envíatela a tu WhatsApp para no perderla." },
+    { el: "#planBar", t: "👑 Planes", p: `Con <b>Gratis</b> muestras hasta ${CFG.GRATIS.productos} productos. Con <b>PRO</b> subes hasta ${CFG.PRO_MAX}, quitas el anuncio de DL y pones avisos destacados, por un pago único de <b>${precioTxt()}</b>.`, fin: "Ver planes", finAct: () => { go("inicio"); abrirPlanes(); } }
+  ]
+};
+// ================= VOZ DE LA GUÍA =================
+// Lee cada paso en voz alta y avanza sola al terminar. Sin voz (silenciada o sin permiso del celular) avanza al ritmo de lectura.
+const GV = { ok: "speechSynthesis" in window && "SpeechSynthesisUtterance" in window, on: true, voz: null, tok: 0, t: null, bloq: false };
+try { GV.on = localStorage.getItem("dlcat_tour_voz") !== "0"; } catch (e) {}
+function elegirVoz() { if (!GV.ok) return; const L = speechSynthesis.getVoices() || []; for (const p of ["es-co", "es-us", "es-419", "es-mx", "es-es", "es"]) { const v = L.find(x => (x.lang || "").replace("_", "-").toLowerCase().startsWith(p)); if (v) { GV.voz = v; return; } } }
+if (GV.ok) { elegirVoz(); try { speechSynthesis.addEventListener("voiceschanged", elegirVoz); } catch (e) {} }
+function guiaCallar() { GV.tok++; clearTimeout(GV.t); try { if (GV.ok) speechSynthesis.cancel(); } catch (e) {} }
+function guiaVoz(s, i, last) {
+  guiaCallar(); const tok = GV.tok;
+  const texto = (s.t + ". " + s.p).replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/[\u{1F300}-\u{1FAFF}\u{2600}-\u{27BF}\uFE0F\u200D]/gu, "").replace(/[›‹·•]/g, ", ").replace(/\s+/g, " ").replace(/\s+([,.;:])/g, "$1").trim();
+  const palabras = texto.split(" ").length, bar = document.querySelector("#tour .tbar i");
+  const sig = (ms, barra) => {
+    if (last) return; clearTimeout(GV.t);
+    if (bar && barra) { bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; bar.style.transition = "width " + ms + "ms linear"; bar.style.width = "100%"; }
+    GV.t = setTimeout(() => { if (tok === GV.tok && TOUR && TOUR.i === i) { TOUR.i++; showStep(); } }, ms);
+  };
+  const porLectura = () => sig(Math.max(4000, palabras * 280 + 1500), true);
+  if (!GV.ok || !GV.on) { porLectura(); return; }
+  let empezo = false;
+  try {
+    const u = new SpeechSynthesisUtterance(texto); u.lang = GV.voz ? GV.voz.lang : "es-CO"; if (GV.voz) u.voice = GV.voz; u.rate = 1.02;
+    u.onstart = () => { if (tok !== GV.tok) return; empezo = true; const ms = palabras * 400 + 1200; if (bar) { bar.style.transition = "none"; bar.style.width = "0"; void bar.offsetWidth; bar.style.transition = "width " + ms + "ms linear"; bar.style.width = "100%"; } clearTimeout(GV.t); GV.t = setTimeout(() => { if (tok === GV.tok && TOUR && TOUR.i === i && !last) { TOUR.i++; showStep(); } }, palabras * 520 + 6000); };
+    u.onend = () => { if (tok === GV.tok && empezo) sig(900); };
+    u.onerror = e => { if (tok !== GV.tok || empezo) return; if (e && e.error === "not-allowed") GV.bloq = true; porLectura(); };
+    speechSynthesis.speak(u);
+  } catch (e) { porLectura(); return; }
+  setTimeout(() => { if (tok === GV.tok && !empezo) { GV.bloq = true; porLectura(); } }, 1800);
+}
+// El celular solo deja hablar después de un toque: al primer toque se lee el paso actual
+document.addEventListener("pointerdown", () => { if (!GV.bloq || !TOUR) return; GV.bloq = false; const i = TOUR.i; setTimeout(() => { if (TOUR && TOUR.i === i) guiaVoz(TOUR.steps[i], i, i === TOUR.steps.length - 1); }, 60); }, true);
+let TOUR = null;
+const tourVisto = k => { try { return localStorage.getItem("dlcat_tour_" + k) === "1"; } catch (e) { return false; } };
+function startTour(kind) {
+  if ($("#scrim").classList.contains("on")) closeSheet();
+  TOUR = { kind, steps: GUIAS[kind](), i: 0 };
+  $("#tour").classList.add("on"); showStep();
+}
+function endTour() {
+  if (!TOUR) return;
+  try { localStorage.setItem("dlcat_tour_" + TOUR.kind, "1"); } catch (e) {}
+  TOUR = null; $("#tour").classList.remove("on");
+  guiaCallar();
+}
+function showStep() {
+  const { steps, i } = TOUR, s = steps[i], n = steps.length, last = i === n - 1;
+  if (s.before) s.before();
+  const spot = $("#tour .tspot"), tip = $("#tour .ttip");
+  tip.innerHTML = `${GV.ok ? `<button class="tvoz" type="button" data-tv aria-label="${GV.on ? "Silenciar la guía" : "Activar la voz"}">${GV.on ? "🔊" : "🔇"}</button>` : ""}<div class="tstep">Guía · ${i + 1} de ${n}</div>${s.big ? `<div class="big">${s.big}</div>` : ""}<h5>${s.t}</h5><p>${s.p}</p>
+    <div class="tacts">${last ? "" : `<button class="tskip" type="button" data-ts>Saltar guía</button>`}${i > 0 ? `<button class="tb" type="button" data-tp>‹</button>` : ""}<button class="tb tn" type="button" data-tn>${last ? (s.fin || "¡Listo!") : "Siguiente ›"}</button></div>
+    <div class="tdots">${steps.map((_, j) => `<i class="${j === i ? "on" : ""}"></i>`).join("")}</div>${last ? "" : `<div class="tbar"><i></i></div>`}`;
+  const pintar = () => {
+    const el = s.el && document.querySelector(s.el);
+    if (el && el.offsetParent !== null || (el && getComputedStyle(el).position === "fixed")) {
+      const r = el.getBoundingClientRect(), pad = 6;
+      Object.assign(spot.style, { left: r.left - pad + "px", top: r.top - pad + "px", width: r.width + pad * 2 + "px", height: r.height + pad * 2 + "px" });
+      spot.classList.remove("none");
+      const abajo = r.bottom + 14, alto = tip.offsetHeight || 200;
+      tip.style.top = (abajo + alto < innerHeight - 10 ? abajo : Math.max(10, r.top - alto - 14)) + "px";
+    } else { spot.classList.add("none"); spot.removeAttribute("style"); tip.style.top = Math.max(20, (innerHeight - (tip.offsetHeight || 220)) / 2) + "px"; }
+  };
+  const el = s.el && document.querySelector(s.el);
+  if (el && getComputedStyle(el).position !== "fixed" && !el.closest("header")) { const r = el.getBoundingClientRect(); if (r.top < 70 || r.bottom > innerHeight - 90) el.scrollIntoView({ block: "center" }); }
+  pintar(); setTimeout(pintar, 350);
+  tip.querySelector("[data-tn]").onclick = () => { if (last) { const f = s.finAct, k = TOUR.kind; endTour(); if (f) setTimeout(f, 200); } else { TOUR.i++; showStep(); } };
+  const tp = tip.querySelector("[data-tp]"); if (tp) tp.onclick = () => { TOUR.i--; showStep(); };
+  const ts = tip.querySelector("[data-ts]"); if (ts) ts.onclick = endTour;
+  const tv = tip.querySelector("[data-tv]"); if (tv) tv.onclick = () => { GV.on = !GV.on; try { localStorage.setItem("dlcat_tour_voz", GV.on ? "1" : "0"); } catch (e) {} showStep(); };
+  guiaVoz(s, i, last);
+}
+addEventListener("resize", () => { if (TOUR) showStep(); });
+$("#guiaBtn").onclick = () => { if (!TOUR) startTour(S.tienda ? "app" : "inicio"); };
+
+// ================= INSTALAR APP =================
+let deferredInstall = null;
+addEventListener("beforeinstallprompt", e => { e.preventDefault(); deferredInstall = e; $("#fInstall").classList.remove("hidden"); const a = $("#aInstall"); if (a) { a.classList.remove("hidden"); a.onclick = instalar; } });
+async function instalar() { if (!deferredInstall) return; deferredInstall.prompt(); try { await deferredInstall.userChoice; } catch (e) {} deferredInstall = null; $("#fInstall").classList.add("hidden"); const a = $("#aInstall"); if (a) a.classList.add("hidden"); }
+$("#fInstall").onclick = instalar;
+if ("serviceWorker" in navigator && location.protocol === "https:") addEventListener("load", () => navigator.serviceWorker.register("sw.js").catch(() => {}));
+
+// ================= INICIO =================
+cargar();
+$("#year").textContent = new Date().getFullYear();
+if (MODO_TIENDA) {
+  aplicarTema();
+  iniciarTienda(MODO_TIENDA);
+} else {
+  render(); pintarAdmBtn();
+  if (S.tienda) { traerPedidos(true); if (S.pend) publicar(); }
+  addEventListener("visibilitychange", () => { if (!document.hidden && S.tienda) { traerPedidos(); if (S.pend) publicar(); } });
+  (() => {
+    let adm = false; try { adm = new URLSearchParams(location.search).has("admin"); } catch (e) {}
+    if (adm) { try { history.replaceState(null, "", location.pathname); } catch (e) {} setTimeout(abrirAdmin, 300); return; }
+    setTimeout(() => {
+      if (TOUR || $("#scrim").classList.contains("on")) return;
+      if (!S.tienda && !tourVisto("inicio")) startTour("inicio");
+      else if (S.tienda && !tourVisto("app")) startTour("app");
+    }, 900);
+  })();
+  setTimeout(() => revisarPro(), 2500);
+  revisarRegresoPago();
+  visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
+  // ARIA · asistente de soporte de DL COMPANY (solo para el dueño, no en el catálogo del cliente)
+  window.DL_CHAT_APP = "catalogo";
+  const s = document.createElement("script"); s.src = "https://dl-company-technology.github.io/chat/dl-chat.js?v=2"; s.async = true; document.body.appendChild(s);
+}
+
+</script>
+</body>
+</html>

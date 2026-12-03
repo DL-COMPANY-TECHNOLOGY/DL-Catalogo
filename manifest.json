@@ -1,0 +1,18 @@
+{
+  "name": "DL CATÁLOGO · Vende más por WhatsApp",
+  "short_name": "DL CATÁLOGO",
+  "description": "Crea el catálogo de tu negocio, compártelo con un enlace y recibe los pedidos organizados por WhatsApp. Una app de DL COMPANY -TECHNOLOGY-.",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#f7f5fb",
+  "theme_color": "#9333ea",
+  "lang": "es-CO",
+  "categories": ["business", "shopping", "productivity"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png" },
+    { "src": "icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
