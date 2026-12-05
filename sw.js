@@ -1,5 +1,5 @@
 // DL CATÁLOGO: funciona sin internet para el dueño. Sube la versión al publicar cambios.
-const CACHE = "dl-catalogo-v1.3-tarjeta";
+const CACHE = "dl-catalogo-v1.3-tarjeta-arr";
 const SHELL = ["./", "index.html", "manifest.json", "icon-192.png", "icon-512.png", "icon-maskable-512.png", "apple-touch-icon.png", "dl-company.png", "legal.html"];
 self.addEventListener("install", e => {
   e.waitUntil(caches.open(CACHE).then(c => c.addAll(SHELL)).then(() => self.skipWaiting()));

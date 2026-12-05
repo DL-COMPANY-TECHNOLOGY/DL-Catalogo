@@ -1815,9 +1815,43 @@ if (MODO_TIENDA) {
   setTimeout(() => revisarPro(), 2500);
   revisarRegresoPago();
   visita("visitas"); if (/[?&](utm_source|fbclid)/i.test(location.search)) visita("anuncio"); visita("activos", true);
+  // ARIA: arranque guiado del dueño (mismos pasos de "Deja listo tu catálogo" + primer pedido) y resumen
+  window.DL_ARRANQUE = function () {
+    if (!S || !S.tienda || TOUR || $("#adm").classList.contains("on")) return null;
+    const ped = S.pedidos || [];
+    const pasos = [
+      { id: "producto", t: "Agrega tu primer producto", hecho: PR().length > 0, irTexto: "Agregar un producto", ir: () => formProducto(),
+        ayuda: "Toca *📸 Agregar producto*: nombre, precio y categoría. Si vendes comida, agrega tamaños, adiciones o bebida y el precio se suma solo." },
+      { id: "foto", t: "Ponle foto a tus productos", hecho: PR().some(p => p.img), irTexto: "Ir a mis productos", ir: () => go("productos"),
+        ayuda: "Los productos con *foto* se venden mucho más: el cliente ve lo que compra. Toma la foto con buena luz y fondo limpio, la app la ajusta sola." },
+      { id: "pagos", t: "Configura cómo te pagan y entregas", hecho: !!(S.data.pagos.nequi || S.data.pagos.llave || S.data.pagos.otro || S.cfgPagos), irTexto: "Configurar mi tienda", ir: () => go("tienda"),
+        ayuda: "En *Mi tienda* pon tu *Nequi o llave Bre-B*, si haces domicilio (y cuánto cuesta) o si recogen en el local, y tu horario. Así el pedido te llega completo, sin preguntas." },
+      { id: "compartir", t: "Comparte tu enlace", hecho: !!S.compartido, irTexto: "Compartir mi catálogo", ir: () => compartir(),
+        ayuda: "Publica tu enlace en tus *estados de WhatsApp*, en grupos y en tu Instagram o Facebook. Si tienes local, imprime el *código QR* para el mostrador o las mesas." },
+      { id: "pedido", t: "Recibe tu primer pedido", hecho: ped.length > 0, irTexto: "Compartir otra vez", ir: () => compartir(),
+        ayuda: "Cuando alguien pida, te llega *organizado a tu WhatsApp* y aparece en *Pedidos*. Mientras llega el primero, comparte en tus estados cada día: la constancia trae los pedidos." }
+    ];
+    let resumen = null;
+    if (PR().length) {
+      const st = S.stats || {}, l = [], hoyK = new Date().toDateString();
+      const nuevos = ped.filter(p => p.estado === "nuevo").length;
+      const deHoy = ped.filter(p => p.estado !== "cancelado" && new Date(p.creado).toDateString() === hoyK);
+      const mes = ped.filter(p => p.estado !== "cancelado" && new Date(p.creado).getMonth() === new Date().getMonth() && new Date(p.creado).getFullYear() === new Date().getFullYear());
+      if (nuevos) l.push("🆕 Tienes *" + nuevos + "* pedido(s) nuevo(s) por confirmar");
+      l.push("🛍️ Hoy: *" + deHoy.length + "* pedido(s)" + (deHoy.length ? " por *" + plata(deHoy.reduce((a, p) => a + num(p.data && p.data.total), 0)) + "*" : ""));
+      l.push("📅 Este mes: *" + plata(mes.reduce((a, p) => a + num(p.data && p.data.total), 0)) + "* en " + mes.length + " pedido(s)");
+      l.push("👀 Visitas a tu catálogo: *" + (st.visitas_hoy || 0) + "* hoy · " + (st.visitas_7d || 0) + " en 7 días");
+      if (!(st.visitas_7d > 0)) l.push("💡 Nadie ha visto tu catálogo esta semana: compártelo en tus estados hoy.");
+      const acciones = [];
+      if (nuevos) acciones.push({ t: "📦 Ver pedidos", ir: () => go("pedidos") });
+      acciones.push({ t: "📢 Compartir mi catálogo", ir: () => compartir() });
+      resumen = { texto: l.join("\n"), acciones };
+    }
+    return { titulo: "Tu catálogo vendiendo en 5 pasos", que: "catálogo", pasos, resumen };
+  };
   // ARIA · asistente de soporte de DL COMPANY (solo para el dueño, no en el catálogo del cliente)
   window.DL_CHAT_APP = "catalogo";
-  const s = document.createElement("script"); s.src = "https://dl-company-technology.github.io/chat/dl-chat.js?v=2"; s.async = true; document.body.appendChild(s);
+  const s = document.createElement("script"); s.src = "https://dl-company-technology.github.io/chat/dl-chat.js?v=3"; s.async = true; document.body.appendChild(s);
 }
 
 </script>
